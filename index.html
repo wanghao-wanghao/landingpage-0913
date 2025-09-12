@@ -530,10 +530,10 @@ He argued that the sprawling system isn't meant to help people truly become lean
 
 </style>
 
-<!-- ===== Quiz + check + lottery（） ===== -->
+<!-- ===== Quiz + check ===== -->
 <section class="wl-wrap" id="wl-entry">
   <h3 class="wl-title">Get Purchase Eligibility · Quick Questionnaire</h3>
-  <p class="wl-sub">Answer 3 short questions → Auto check → Get 3 scratch-card chances.</p>
+  <p class="wl-sub">Answer 3 short questions → Auto verification → Get purchase qualification.</p>
 
   <!-- Q1 -->
   <div class="wl-q active" data-step="1">
@@ -577,41 +577,21 @@ He argued that the sprawling system isn't meant to help people truly become lean
     <div class="wl-meta">Question 3 / 3</div>
   </div>
 
-  <!--  -->
-  <div class="wl-check" id="wl-check">
-    <div class="wl-spinner"></div>
-    <p><span id="wl-check-text">Checking whether your answers are eligible for the draw…</span></p>
-  </div>
-
-  <!--  -->
-  <div class="wl-lotto" id="wl-lotto">
-    <div class="wl-lotto-head">
-      <strong>Scratch-card Draw</strong>
-      <div class="wl-counter" id="wl-counter">Draw #1 · 2 chances left</div>
-    </div>
-
-    <div class="wl-card">
-      <!-- /  -->
-      <div class="wl-prize" id="wl-prize">Scratch the area to reveal</div>
-      <!-- （canvas ） -->
-      <canvas class="wl-cover" id="wl-cover" width="320" height="140"></canvas>
-    </div>
-
-    <div class="wl-tip">Tip: Use your mouse or finger on <strong>the gray covered area</strong>  to scratch and see whether you're eligible to purchase.</div>
-    <div class="wl-reveal">
-      <button class="wl-btn" id="wl-reset">Scratch Again</button>
-    </div>
-  </div>
-
-
-  <!-- Winning modal -->
+  <!-- Verification modal -->
 <div class="wl-modal" id="wl-modal" aria-hidden="true">
   <div class="wl-modal__mask"></div>
   <div class="wl-modal__panel">
-    <h4 class="wl-title" style="margin-bottom:8px;">Congrats—you’re eligible to purchase!</h4>
-    <p class="wl-sub" style="margin:0 0 16px;">You can now view and purchase our product.</p>
-    <div class="wl-actions" style="justify-content:flex-end;">
-      <button class="wl-btn" id="wl-modal-ok">OK, take me there</button>
+    <div id="wl-verification-step">
+      <div class="wl-spinner"></div>
+      <h4 class="wl-title" style="margin-bottom:8px;">Verifying your information</h4>
+      <p class="wl-sub" style="margin:0 0 16px;">Please wait while we verify your eligibility...</p>
+    </div>
+    <div id="wl-success-step" style="display:none;">
+      <h4 class="wl-title" style="margin-bottom:8px;">Congratulations!</h4>
+      <p class="wl-sub" style="margin:0 0 16px;">You have qualified for purchase eligibility!</p>
+      <div class="wl-actions" style="justify-content:flex-end;">
+        <button class="wl-btn" id="wl-modal-ok">View Product</button>
+      </div>
     </div>
   </div>
 </div>
