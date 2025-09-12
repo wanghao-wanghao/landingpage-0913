@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>预览修改后的效果</title>
+
+<style>
+  /* ===== 基础样式 ===== */
+  :root{
+    --news-red:#c6081b; --text:#111; --muted:#555; --border:#e6e6e6; --bg:#fff;
+    --link:#0b57d0; --chip:#f5f5f5;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.75 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",Arial}
+  a{color:var(--link);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .container{max-width:1180px;margin:0 auto;padding:0 16px}
+
+  /* ===== 问卷样式 ===== */
+  .wl-wrap{
+  width:100%;
+  max-width:100%;
+  box-sizing:border-box;
+  margin:24px 0;
+  border:1px solid #e6e6e6;
+  border-radius:12px;
+  padding:16px;
+  background:#fff;
+}
+
+  .wl-title{font-size:20px;font-weight:800;margin:0 0 10px}
+  .wl-sub{font-size:14px;color:#666;margin:0 0 16px}
+  .wl-q{display:none}
+  .wl-q.active{display:block}
+  .wl-q h4{margin:0 0 10px;font-size:18px}
+  .wl-opts{display:grid;gap:10px}
+  .wl-opt{display:flex;align-items:center;gap:8px;border:1px solid #ddd;border-radius:8px;padding:10px;cursor:pointer}
+  .wl-opt input{accent-color:#0a7e32}
+  .wl-actions{display:flex;gap:10px;margin-top:16px}
+  .wl-btn{background:#0b57d0;color:#fff;border:0;border-radius:8px;padding:10px 16px;font-weight:700;cursor:pointer}
+  .wl-btn[disabled]{opacity:.5;cursor:not-allowed}
+  .wl-ghost{background:#f5f5f5;color:#333}
+  .wl-meta{font-size:13px;color:#555;margin-top:8px}
+
+  /* 加载动画 */
+  .wl-spinner{width:22px;height:22px;border-radius:50%;border:3px solid #a7e3b7;border-top-color:#19b15e;animation:wlspin 0.8s linear infinite}
+  @keyframes wlspin{to{transform:rotate(360deg)}}
+
+  /* 过渡动画 */
+  .wl-q { opacity:0; transform:translateY(8px); transition:opacity .28s ease, transform .28s ease; }
+  .wl-q.active { opacity:1; transform:none; }
+
+  /* 弹窗样式 */
+.wl-modal{position:fixed; inset:0; display:none; align-items:center; justify-content:center; z-index:9999;}
+.wl-modal.active{display:flex;}
+.wl-modal__mask{position:absolute; inset:0; background:rgba(0,0,0,.45);}
+.wl-modal__panel{
+  position:relative; background:#fff; border-radius:12px; padding:20px 24px;
+  max-width:480px; width:min(92vw,480px); box-shadow:0 12px 32px rgba(0,0,0,.25);
+}
+.wl-modal__panel h4{margin:0 0 8px;}
+
+/* 产品样式 */
+[data-wl-product]{display:none}
+[data-wl-product].wl-pop{ display:block !important; opacity:0; transform:translateY(10px); transition:opacity .32s ease, transform .32s ease; }
+[data-wl-product].wl-pop.wl-in{ opacity:1; transform:none; }
+
+</style>
+</head>
+<body>
+
+<div class="container" style="padding-top: 40px;">
+  <h1 style="text-align: center; color: #c6081b;">修改后效果预览</h1>
+  
+  <!-- ===== 问卷部分 ===== -->
+  <section class="wl-wrap" id="wl-entry">
+    <h3 class="wl-title">Get Purchase Eligibility · Quick Questionnaire</h3>
+    <p class="wl-sub">Answer 3 short questions → Auto verification → Get purchase qualification.</p>
+
+    <!-- Q1 -->
+    <div class="wl-q active" data-step="1">
+      <h4>1) Are you a U.S. resident?</h4>
+      <div class="wl-opts">
+        <label class="wl-opt"><input type="radio" name="wl-q1" value="yes"> Yes</label>
+        <label class="wl-opt"><input type="radio" name="wl-q1" value="no"> No</label>
+      </div>
+      <div class="wl-actions">
+        <button class="wl-btn" id="wl-next-1" disabled>Next</button>
+      </div>
+      <div class="wl-meta">Question 1 / 3</div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="wl-q" data-step="2">
+      <h4>2) How old are you today?</h4>
+      <div class="wl-opts">
+        <label class="wl-opt"><input type="radio" name="wl-q2" value="18-30"> 18–30</label>
+        <label class="wl-opt"><input type="radio" name="wl-q2" value="30-50"> 30–50</label>
+        <label class="wl-opt"><input type="radio" name="wl-q2" value="50-80"> 50–80</label>
+      </div>
+      <div class="wl-actions">
+        <button class="wl-btn wl-ghost" id="wl-back-2">Back</button>
+        <button class="wl-btn" id="wl-next-2" disabled>Next</button>
+      </div>
+      <div class="wl-meta">Question 2 / 3</div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="wl-q" data-step="3">
+      <h4>3) Have you tried other weight-loss methods?</h4>
+      <div class="wl-opts">
+        <label class="wl-opt"><input type="radio" name="wl-q3" value="yes"> Yes</label>
+        <label class="wl-opt"><input type="radio" name="wl-q3" value="no"> No</label>
+      </div>
+      <div class="wl-actions">
+        <button class="wl-btn wl-ghost" id="wl-back-3">Back</button>
+        <button class="wl-btn" id="wl-submit" disabled>Submit & Check</button>
+      </div>
+      <div class="wl-meta">Question 3 / 3</div>
+    </div>
+
+    <!-- 验证弹窗 -->
+    <div class="wl-modal" id="wl-modal" aria-hidden="true">
+      <div class="wl-modal__mask"></div>
+      <div class="wl-modal__panel">
+        <div id="wl-verification-step">
+          <div class="wl-spinner"></div>
+          <h4 class="wl-title" style="margin-bottom:8px;">Verifying your information</h4>
+          <p class="wl-sub" style="margin:0 0 16px;">Please wait while we verify your eligibility...</p>
+        </div>
+        <div id="wl-success-step" style="display:none;">
+          <h4 class="wl-title" style="margin-bottom:8px;">Congratulations!</h4>
+          <p class="wl-sub" style="margin:0 0 16px;">You have qualified for purchase eligibility!</p>
+          <div class="wl-actions" style="justify-content:flex-end;">
+            <button class="wl-btn" id="wl-modal-ok">View Product</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ===== 产品部分 ===== -->
+  <section data-wl-product="1" style="margin: 40px 0; padding: 30px; background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); border: 2px solid #c6081b; border-radius: 15px; text-align: center;">
+    <h2 style="color: #c6081b; margin-bottom: 20px;">🎉 产品购买区域</h2>
+    <p style="font-size: 18px; margin: 20px 0;">恭喜！你已获得购买资格</p>
+    <button style="background: linear-gradient(135deg, #c6081b 0%, #900614 100%); color: white; border: none; padding: 15px 40px; font-size: 18px; font-weight: bold; border-radius: 8px; cursor: pointer;">
+      立即购买
+    </button>
+  </section>
+
+</div>
+
+<script>
+(function(){
+  const $ = (sel, root=document) => root.querySelector(sel);
+  const $$ = (sel, root=document) => Array.from(root.querySelectorAll(sel));
+
+  // 产品模块初始隐藏
+  const productSec = document.querySelector('[data-wl-product]');
+  if (localStorage.getItem('wlQualified') === '1') {
+    if (productSec) {
+      productSec.style.setProperty('display','block','important');
+      productSec.classList.add('wl-pop');
+      requestAnimationFrame(()=>productSec.classList.add('wl-in'));
+    }
+    const entry = document.getElementById('wl-entry');
+    if (entry) entry.remove();
+    return;
+  }
+
+  if (productSec) {
+    productSec.style.display = 'none';
+  }
+
+  // 问卷逻辑
+  const step1 = $('.wl-q[data-step="1"]');
+  const step2 = $('.wl-q[data-step="2"]');
+  const step3 = $('.wl-q[data-step="3"]');
+  const next1 = $('#wl-next-1');
+  const next2 = $('#wl-next-2');
+  const back2 = $('#wl-back-2');
+  const back3 = $('#wl-back-3');
+  const submit = $('#wl-submit');
+
+  // 各题选择后才可下一步
+  $$('input[name="wl-q1"]').forEach(i=>i.addEventListener('change', ()=> next1.disabled=false));
+  $$('input[name="wl-q2"]').forEach(i=>i.addEventListener('change', ()=> next2.disabled=false));
+  $$('input[name="wl-q3"]').forEach(i=>i.addEventListener('change', ()=> submit.disabled=false));
+
+  next1.addEventListener('click', ()=>{
+    step1.classList.remove('active');
+    step2.classList.add('active');
+  });
+  back2.addEventListener('click', ()=>{
+    step2.classList.remove('active');
+    step1.classList.add('active');
+  });
+  next2.addEventListener('click', ()=>{
+    step2.classList.remove('active');
+    step3.classList.add('active');
+  });
+  back3.addEventListener('click', ()=>{
+    step3.classList.remove('active');
+    step2.classList.add('active');
+  });
+
+  // 提交后：显示验证弹窗，5秒后显示成功并展示产品
+  submit.addEventListener('click', ()=>{
+    step3.classList.remove('active');
+    
+    // 显示验证弹窗
+    const modal = document.getElementById('wl-modal');
+    const verificationStep = document.getElementById('wl-verification-step');
+    const successStep = document.getElementById('wl-success-step');
+    
+    modal.classList.add('active');
+    verificationStep.style.display = 'block';
+    successStep.style.display = 'none';
+    
+    // 5秒后显示成功消息
+    setTimeout(() => {
+      verificationStep.style.display = 'none';
+      successStep.style.display = 'block';
+      
+      // 绑定确认按钮事件
+      const okBtn = document.getElementById('wl-modal-ok');
+      if (okBtn) {
+        okBtn.onclick = function() {
+          modal.classList.remove('active');
+          // 显示产品并移除问卷模块
+          const productSec = document.querySelector('[data-wl-product]');
+          if (productSec) {
+            productSec.style.setProperty('display','block','important');
+            productSec.classList.add('wl-pop');
+            requestAnimationFrame(()=>productSec.classList.add('wl-in'));
+          }
+          const entry = document.getElementById('wl-entry');
+          if (entry) entry.remove();
+          try { localStorage.setItem('wlQualified','1'); } catch(e){}
+        };
+      }
+    }, 5000);
+  });
+
+})();
+</script>
+
+</body>
+</html>
