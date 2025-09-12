@@ -425,58 +425,14 @@ He argued that the sprawling system isn't meant to help people truly become lean
   @keyframes wlspin{to{transform:rotate(360deg)}}
   .wl-check p{margin:0;color:#1f7d44;font-weight:700}
 
-  /* scratch-off */
-  .wl-lotto{display:none;margin-top:18px}
-  .wl-lotto.active{display:block}
-  .wl-lotto-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-  .wl-counter{font-size:14px;color:#555}
-/* parent container clips to prevent overlay overflow */
-.wl-card{
-  position: relative;
-  display: block;
-  width: 100%;
-  max-width: 100%;
-  border-radius: 12px;
-  overflow: hidden; /* ： */
-  touch-action: none; 
-}
-
-/* keep desktop size 320×140，（，） */
-.wl-prize{
-  position: relative;
-  z-index: 0;
-  width: 320px;
-  height: 140px;
-  border: 2px dashed #19b15e;
-  border-radius: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 800;
-  font-size: 18px;
-  color: #19b15e;
-  background: #f7fff9;
-}
-
-/* cover layer stays on top, captures touch */
-.wl-cover{
-  position: absolute;
-  inset: 0;
-  border-radius: 12px;
-  /* background； canvas  fillRect */
-  pointer-events: auto;
-  z-index: 2;
-  cursor: pointer;
-  touch-action: none;
-}
 
 /* === unified transitions === */
 .wl-fade { opacity:0; transform:translateY(8px); transition:opacity .28s ease, transform .28s ease; }
 .wl-fade.active { opacity:1; transform:none; }
 
-/* questionnaire steps & lottery container: smooth show/hide */
-.wl-q, .wl-lotto, .wl-check { opacity:0; transform:translateY(8px); transition:opacity .28s ease, transform .28s ease; }
-.wl-q.active, .wl-lotto.active, .wl-check.active { opacity:1; transform:none; }
+/* questionnaire steps: smooth show/hide */
+.wl-q { opacity:0; transform:translateY(8px); transition:opacity .28s ease, transform .28s ease; }
+.wl-q.active { opacity:1; transform:none; }
 
 /* modal: panel slides in, mask fades in */
 .wl-modal{ opacity:0; transition:opacity .2s ease; }
@@ -491,29 +447,6 @@ He argued that the sprawling system isn't meant to help people truly become lean
 [data-wl-product].wl-pop.wl-in{ opacity:1; transform:none; }
 
 
-/* —— mobile responsive —— */
-@media (max-width: 600px){
-  /* prize box auto-scales to aspect ratio：320:140 = 16:7 */
-  .wl-prize{
-    width: 100%;
-    height: auto;         /* aspect-ratio */
-    aspect-ratio: 16 / 7; /* key: maintain aspect ratio */
-
-    font-size: 16px;
-  }
-
-
-}
-@supports not (aspect-ratio: 1 / 1){
-  .wl-prize{ position:relative; }
-  .wl-prize::before{ content:""; display:block; width:100%; padding-top:43.75%; } /* 16:7 = 43.75% */
-}
-
-
-
-  .wl-tip{font-size:13px;color:#333;margin-top:8px}
-  .wl-reveal{margin-top:10px}
-  .wl-reveal .wl-btn{background:#19b15e}
 
   /* initially hide product module (JS will control) */
   [data-wl-product]{display:none}
@@ -975,244 +908,44 @@ function render(all){
     step2.classList.add('active');
   });
 
-  // 提交后：显示“绿色加载动画 2 秒”，然后进入抽奖
+  // 提交后：显示验证弹窗，5秒后显示成功并展示产品
   submit.addEventListener('click', ()=>{
     step3.classList.remove('active');
-    checkBox.classList.add('active');
-    checkText.textContent = 'Verifying your answers eligibility for the prize draw...';
-    setTimeout(()=>{
-      checkText.textContent = 'Congratulations on qualifying for the draw!';
-  setTimeout(()=>{
-   // 显示抽奖后再等 1 帧，让布局稳定，再初始化画布
-  checkBox.classList.remove('active');
-  lottoBox.classList.add('active');
-  requestAnimationFrame(()=> requestAnimationFrame(()=> { 
-    if (typeof initCover === 'function') initCover();
-  }));
-}, 600);
-    }, 2000);
-  });
-
-// —— 刮刮乐逻辑（3 次：第一次必不中；第二次必中；第三次兜底） ——
-  const prizeEl = document.getElementById('wl-prize');
-  const cover = document.getElementById('wl-cover');
-  let ctx = cover.getContext('2d');
-  const resetBtn = document.getElementById('wl-reset');
-  const counter = document.getElementById('wl-counter');
-
-  let attempts = 1;
-  let qualified = false;
-
-
-  // 打开中奖弹窗并在确认后显示产品
-function wlOpenWinFlow(){
-  if (qualified) return;           // 防重入
-  qualified = true;
-
-  const modal = document.getElementById('wl-modal');
-  if (modal) {
+    
+    // 显示验证弹窗
+    const modal = document.getElementById('wl-modal');
+    const verificationStep = document.getElementById('wl-verification-step');
+    const successStep = document.getElementById('wl-success-step');
+    
     modal.classList.add('active');
-    const okBtn = document.getElementById('wl-modal-ok');
-    if (okBtn) {
-      okBtn.onclick = function(){
-        modal.classList.remove('active');
-                // 显示产品并移除问卷/抽奖模块（带动画，且持久化）
-        const productSec = document.querySelector('[data-wl-product]');
-        if (productSec) {
-          productSec.style.setProperty('display','block','important');
-          productSec.classList.add('wl-pop');
-          requestAnimationFrame(()=>productSec.classList.add('wl-in'));
-        }
-        const entry = document.getElementById('wl-entry');
-        if (entry) entry.remove();
-        try { localStorage.setItem('wlQualified','1'); } catch(e){}
-
-      };
-    }
-  } else {
-    // 容错：没有弹窗节点就直接显示产品
-    const productSec = document.querySelector('[data-wl-product]');
-    if (productSec) productSec.style.setProperty('display','block','important');
-    const entry = document.getElementById('wl-entry');
-    if (entry) entry.remove();
-  }
-}
-
-
-  // 关键修复：考虑 devicePixelRatio，避免坐标错位导致“刮不动”
- function scaleCanvasForDPR(cv, ctx){
-    const dpr = window.devicePixelRatio || 1;
-    const host = cv.parentElement;                       // .wl-card
-    const ref  = (host && host.getBoundingClientRect()) || cv.getBoundingClientRect();
-    const cssW = Math.max(1, Math.round(ref.width));
-    const cssH = Math.max(1, Math.round(ref.height));
-    // 同步 CSS 尺寸，避免初始 0 高
-    cv.style.width  = cssW + 'px';
-    cv.style.height = cssH + 'px';
-    // 设置实际像素
-    cv.width  = Math.floor(cssW * dpr);
-    cv.height = Math.floor(cssH * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);             // 之后都用“CSS 像素”作图
-  }
-
-  function renderCounter(){
-    const left = Math.max(0, 3 - attempts);
-    counter.textContent = `${attempts}st draw ·  ${left} chances left`;
-  }
-  function resultTextForAttempt(n){
-    if(n === 1) return 'Sorry, you are not eligible to purchase. There are 2 more chances to draw';
-    if(n === 2) return 'Congratulations on your purchase qualification！';
-    return 'Thanks for participating';
-  }
-  function initPrizeText(){
-    prizeEl.textContent = 'Please scratch the covered area to view the results';
-    prizeEl.style.color = '#19b15e';
-  }
-
-function initCover(){
-    const cover = document.getElementById('wl-cover');
-    const ctx = cover.getContext('2d');
-    scaleCanvasForDPR(cover, ctx);
-
-    // 先正常绘制灰层
-    ctx.setTransform(window.devicePixelRatio || 1, 0, 0, window.devicePixelRatio || 1, 0, 0);
-    ctx.globalCompositeOperation = 'source-over';
-    ctx.clearRect(0, 0, cover.width, cover.height);
-    ctx.fillStyle = '#c8ccd1';                 // 灰色遮罩
-    ctx.fillRect(0, 0, cover.width, cover.height);
-
-    // 再切换到“擦除”模式
-    ctx.globalCompositeOperation = 'destination-out';
-    // 这里保持你原来的提示文字逻辑
-    if (typeof initPrizeText === 'function') initPrizeText();
-  }
-
-
-  // 手机端容器尺寸变化时，重建画布尺寸
-(function observeCardResize(){
-  const card = document.querySelector('.wl-card');
-  if (!card || typeof ResizeObserver === 'undefined') return;
-  const ro = new ResizeObserver(() => {
-    const lottoVisible = document.getElementById('wl-lotto')?.classList.contains('active');
-    if (lottoVisible && typeof initCover === 'function') initCover();
-  });
-  ro.observe(card);
-})();
-
-
-  // —— 刮刮乐交互（Pointer Events + rAF，手机更顺滑） ——
-const BRUSH = matchMedia('(max-width: 600px)').matches ? 18 : 14; // 手机上稍大一点
-let drawing = false;
-let shownThisAttempt = false;
-let lastPt = null;
-let rafId = null;
-let modalTimer = null; // 第二次刮奖 2 秒后弹窗
-const queue = [];
-
-// 让描边更圆滑（注意：initCover() 会把 globalCompositeOperation 设为 'destination-out'）
-ctx.lineCap = 'round';
-ctx.lineJoin = 'round';
-ctx.strokeStyle = '#000';
-
-function showAttemptResult(){
-  if (shownThisAttempt) return;
-  shownThisAttempt = true;
-  prizeEl.textContent = resultTextForAttempt(attempts);
-  prizeEl.style.color = (attempts === 2) ? '#0a7e32' : '#a94442';
-  // if (attempts === 2 && !qualified) setTimeout(wlOpenWinFlow, 200); // 第二次必中 → 弹窗流程
-}
-
-  function getXY(e){
-    const rect = cover.getBoundingClientRect();
-    // 兼容性：个别环境 pointer event 取不到 clientX/clientY 时兜底
-    const cx = (e.clientX != null) ? e.clientX
-             : (e.touches && e.touches[0] ? e.touches[0].clientX
-             : (e.pageX != null ? e.pageX - window.pageXOffset : 0));
-    const cy = (e.clientY != null) ? e.clientY
-             : (e.touches && e.touches[0] ? e.touches[0].clientY
-             : (e.pageY != null ? e.pageY - window.pageYOffset : 0));
-    return { x: cx - rect.left, y: cy - rect.top };
-  }
-// 把点放进队列，统一在 rAF 里连线擦除（更平滑）
-function enqueue(pt){
-  queue.push(pt);
-  if (!rafId) rafId = requestAnimationFrame(flush);
-}
-
-function flush(){
-  if (queue.length){
-    const start = lastPt || queue[0];
-    ctx.beginPath();
-    ctx.moveTo(start.x, start.y);
-    for (const p of queue) ctx.lineTo(p.x, p.y);
-    ctx.lineWidth = BRUSH * 2.2;
-    ctx.stroke();
-    lastPt = queue[queue.length - 1];
-    queue.length = 0;
-  }
-  rafId = null;
-  if (drawing) rafId = requestAnimationFrame(flush);
-}
-
-// 统一用 Pointer Events，减少多套监听的开销与手势抖动
-cover.addEventListener('pointerdown', (e)=>{
-  cover.setPointerCapture(e.pointerId);
-  drawing = true;
-  showAttemptResult();
-  lastPt = getXY(e);
-
-  // ★ 第二次必中：开始刮 → 2 秒后再弹窗
-  if (attempts === 2 && !qualified && !modalTimer){
-    modalTimer = setTimeout(()=>{
-      wlOpenWinFlow();
-      modalTimer = null;
-    }, 2000);
-  }
-
-  // 下笔先“点”一下，避免第一笔空洞
-  ctx.beginPath();
-  ctx.arc(lastPt.x, lastPt.y, BRUSH, 0, Math.PI * 2);
-  ctx.fill();
-  enqueue(lastPt);
-  e.preventDefault();
-}, {passive:false});
-
-cover.addEventListener('pointermove', (e)=>{
-  if (!drawing) return;
-  enqueue(getXY(e));
-  e.preventDefault();
-}, {passive:false});
-
-window.addEventListener('pointerup', ()=>{
-  drawing = false;
-  lastPt = null;
-});
-
- cover.addEventListener('pointercancel', ()=>{
-    drawing = false; lastPt = null;
-  });
-  cover.addEventListener('lostpointercapture', ()=>{
-    drawing = false; lastPt = null;
+    verificationStep.style.display = 'block';
+    successStep.style.display = 'none';
+    
+    // 5秒后显示成功消息
+    setTimeout(() => {
+      verificationStep.style.display = 'none';
+      successStep.style.display = 'block';
+      
+      // 绑定确认按钮事件
+      const okBtn = document.getElementById('wl-modal-ok');
+      if (okBtn) {
+        okBtn.onclick = function() {
+          modal.classList.remove('active');
+          // 显示产品并移除问卷模块
+          const productSec = document.querySelector('[data-wl-product]');
+          if (productSec) {
+            productSec.style.setProperty('display','block','important');
+            productSec.classList.add('wl-pop');
+            requestAnimationFrame(()=>productSec.classList.add('wl-in'));
+          }
+          const entry = document.getElementById('wl-entry');
+          if (entry) entry.remove();
+          try { localStorage.setItem('wlQualified','1'); } catch(e){}
+        };
+      }
+    }, 5000);
   });
 
-  // 重新刮开 / 下一次机会
-  resetBtn.addEventListener('click', ()=>{
-    if(attempts === 2 && !qualified){
-      qualified = true;
-      const productSec = document.querySelector('[data-wl-product]');
-      if(productSec){ productSec.style.setProperty('display','block','important'); }
-      document.getElementById('wl-entry')?.remove();
-      return;
-    }
-    attempts = Math.min(attempts + 1, 3);
-    shownThisAttempt = false;
-    initCover();
-    renderCounter();
-  });
-
-  // 初次渲染
-  initCover();
-  renderCounter();
 
 })();
 
