@@ -478,37 +478,135 @@ He argued that the sprawling system isn't meant to help people truly become lean
     <div class="wl-actions">
       <button class="wl-btn" id="wl-next-1" disabled>Next</button>
     </div>
-    <div class="wl-meta">Question 1 / 3</div>
+      <div class="wl-meta">Question 1 / 10</div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="wl-q" data-step="2">
+      <h4>2) How old are you today?</h4>
+      <div class="wl-opts">
+        <label class="wl-opt"><input type="radio" name="wl-q2" value="18-30"> 18–30</label>
+        <label class="wl-opt"><input type="radio" name="wl-q2" value="30-50"> 30–50</label>
+        <label class="wl-opt"><input type="radio" name="wl-q2" value="50-80"> 50–80</label>
+      </div>
+      <div class="wl-actions">
+        <button class="wl-btn wl-ghost" id="wl-back-2">Back</button>
+        <button class="wl-btn" id="wl-next-2" disabled>Next</button>
+      </div>
+      <div class="wl-meta">Question 2 / 10</div>
   </div>
 
-  <!-- Q2 -->
-  <div class="wl-q" data-step="2">
-    <h4>2) How old are you today?</h4>
-    <div class="wl-opts">
-      <label class="wl-opt"><input type="radio" name="wl-q2" value="18-30"> 18–30</label>
-      <label class="wl-opt"><input type="radio" name="wl-q2" value="30-50"> 30–50</label>
-      <label class="wl-opt"><input type="radio" name="wl-q2" value="50-80"> 50–80</label>
+    <!-- Q3 -->
+    <div class="wl-q" data-step="3">
+      <h4>3) Have you tried other weight-loss methods?</h4>
+      <div class="wl-opts">
+        <label class="wl-opt"><input type="radio" name="wl-q3" value="yes"> Yes</label>
+        <label class="wl-opt"><input type="radio" name="wl-q3" value="no"> No</label>
+      </div>
+      <div class="wl-actions">
+        <button class="wl-btn wl-ghost" id="wl-back-3">Back</button>
+        <button class="wl-btn" id="wl-next-3" disabled>Next</button>
+      </div>
+      <div class="wl-meta">Question 3 / 10</div>
     </div>
-    <div class="wl-actions">
-      <button class="wl-btn wl-ghost" id="wl-back-2">Back</button>
-      <button class="wl-btn" id="wl-next-2" disabled>Next</button>
-    </div>
-    <div class="wl-meta">Question 2 / 3</div>
-  </div>
 
-  <!-- Q3 -->
-  <div class="wl-q" data-step="3">
-    <h4>3) Have you tried other weight-loss methods?</h4>
-    <div class="wl-opts">
-      <label class="wl-opt"><input type="radio" name="wl-q3" value="yes"> Yes</label>
-      <label class="wl-opt"><input type="radio" name="wl-q3" value="no"> No</label>
+    <!-- Q4 -->
+    <div class="wl-q" data-step="4">
+      <h4>4) 你之前使用过的减肥方式是否带给了你正向反馈？</h4>
+      <div class="wl-opts">
+        <label class="wl-opt"><input type="radio" name="wl-q4" value="yes"> 是</label>
+        <label class="wl-opt"><input type="radio" name="wl-q4" value="no"> 不是</label>
+      </div>
+      <div class="wl-actions">
+        <button class="wl-btn wl-ghost" id="wl-back-4">Back</button>
+        <button class="wl-btn" id="wl-next-4" disabled>Next</button>
+      </div>
+      <div class="wl-meta">Question 4 / 10</div>
     </div>
-    <div class="wl-actions">
-      <button class="wl-btn wl-ghost" id="wl-back-3">Back</button>
-      <button class="wl-btn" id="wl-submit" disabled>Submit & Check</button>
+
+    <!-- Q5 -->
+    <div class="wl-q" data-step="5">
+      <h4>5) 你是否一直在积极探寻新的有效的减肥方式？</h4>
+      <div class="wl-opts">
+        <label class="wl-opt"><input type="radio" name="wl-q5" value="yes"> 是</label>
+        <label class="wl-opt"><input type="radio" name="wl-q5" value="no"> 不是</label>
+      </div>
+      <div class="wl-actions">
+        <button class="wl-btn wl-ghost" id="wl-back-5">Back</button>
+        <button class="wl-btn" id="wl-next-5" disabled>Next</button>
+      </div>
+      <div class="wl-meta">Question 5 / 10</div>
     </div>
-    <div class="wl-meta">Question 3 / 3</div>
-  </div>
+
+    <!-- Q6 -->
+    <div class="wl-q" data-step="6">
+      <h4>6) 你的体重多少？</h4>
+      <div class="wl-opts">
+        <input type="number" id="wl-weight" class="wl-input" placeholder="请输入体重" min="30" max="300" style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 16px;">
+        <div style="margin-top: 8px; color: #666; font-size: 14px;">单位：KG</div>
+      </div>
+      <div class="wl-actions">
+        <button class="wl-btn wl-ghost" id="wl-back-6">Back</button>
+        <button class="wl-btn" id="wl-next-6" disabled>Next</button>
+      </div>
+      <div class="wl-meta">Question 6 / 10</div>
+    </div>
+
+    <!-- Q7 -->
+    <div class="wl-q" data-step="7">
+      <h4>7) 你的身高多少？</h4>
+      <div class="wl-opts">
+        <input type="number" id="wl-height" class="wl-input" placeholder="请输入身高" min="120" max="250" style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 16px;">
+        <div style="margin-top: 8px; color: #666; font-size: 14px;">单位：cm</div>
+      </div>
+      <div class="wl-actions">
+        <button class="wl-btn wl-ghost" id="wl-back-7">Back</button>
+        <button class="wl-btn" id="wl-next-7" disabled>Next</button>
+      </div>
+      <div class="wl-meta">Question 7 / 10</div>
+    </div>
+
+    <!-- Q8 -->
+    <div class="wl-q" data-step="8">
+      <h4>8) 你的目标体重是多少？</h4>
+      <div class="wl-opts">
+        <input type="number" id="wl-target-weight" class="wl-input" placeholder="请输入目标体重" min="30" max="300" style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 16px;">
+        <div style="margin-top: 8px; color: #666; font-size: 14px;">单位：KG</div>
+      </div>
+      <div class="wl-actions">
+        <button class="wl-btn wl-ghost" id="wl-back-8">Back</button>
+        <button class="wl-btn" id="wl-next-8" disabled>Next</button>
+      </div>
+      <div class="wl-meta">Question 8 / 10</div>
+    </div>
+
+    <!-- Q9 -->
+    <div class="wl-q" data-step="9">
+      <h4>9) 你愿意为了健康的生活做出新的尝试吗？</h4>
+      <div class="wl-opts">
+        <label class="wl-opt"><input type="radio" name="wl-q9" value="willing"> 愿意</label>
+        <label class="wl-opt"><input type="radio" name="wl-q9" value="not-willing"> 不愿意</label>
+      </div>
+      <div class="wl-actions">
+        <button class="wl-btn wl-ghost" id="wl-back-9">Back</button>
+        <button class="wl-btn" id="wl-next-9" disabled>Next</button>
+      </div>
+      <div class="wl-meta">Question 9 / 10</div>
+    </div>
+
+    <!-- Q10 -->
+    <div class="wl-q" data-step="10">
+      <h4>10) 你是否有家族遗传病或需要持续治疗的生理性疾病？</h4>
+      <div class="wl-opts">
+        <label class="wl-opt"><input type="radio" name="wl-q10" value="yes"> 是</label>
+        <label class="wl-opt"><input type="radio" name="wl-q10" value="no"> 不是</label>
+      </div>
+      <div class="wl-actions">
+        <button class="wl-btn wl-ghost" id="wl-back-10">Back</button>
+        <button class="wl-btn" id="wl-submit" disabled>Submit & Check</button>
+      </div>
+      <div class="wl-meta">Question 10 / 10</div>
+    </div>
 
   <!-- Verification modal -->
 <div class="wl-modal" id="wl-modal" aria-hidden="true">
@@ -877,19 +975,62 @@ function render(all){
   const step1 = $('.wl-q[data-step="1"]');
   const step2 = $('.wl-q[data-step="2"]');
   const step3 = $('.wl-q[data-step="3"]');
+  const step4 = $('.wl-q[data-step="4"]');
+  const step5 = $('.wl-q[data-step="5"]');
+  const step6 = $('.wl-q[data-step="6"]');
+  const step7 = $('.wl-q[data-step="7"]');
+  const step8 = $('.wl-q[data-step="8"]');
+  const step9 = $('.wl-q[data-step="9"]');
+  const step10 = $('.wl-q[data-step="10"]');
+  
   const next1 = $('#wl-next-1');
   const next2 = $('#wl-next-2');
+  const next3 = $('#wl-next-3');
+  const next4 = $('#wl-next-4');
+  const next5 = $('#wl-next-5');
+  const next6 = $('#wl-next-6');
+  const next7 = $('#wl-next-7');
+  const next8 = $('#wl-next-8');
+  const next9 = $('#wl-next-9');
+  
   const back2 = $('#wl-back-2');
   const back3 = $('#wl-back-3');
+  const back4 = $('#wl-back-4');
+  const back5 = $('#wl-back-5');
+  const back6 = $('#wl-back-6');
+  const back7 = $('#wl-back-7');
+  const back8 = $('#wl-back-8');
+  const back9 = $('#wl-back-9');
+  const back10 = $('#wl-back-10');
+  
   const submit = $('#wl-submit');
   const checkBox = $('#wl-check');
   const checkText = $('#wl-check-text');
   const lottoBox = $('#wl-lotto');
 
-  // 各题“已选择”才可下一步
+  // 各题"已选择"才可下一步
   $$('input[name="wl-q1"]').forEach(i=>i.addEventListener('change', ()=> next1.disabled=false));
   $$('input[name="wl-q2"]').forEach(i=>i.addEventListener('change', ()=> next2.disabled=false));
-  $$('input[name="wl-q3"]').forEach(i=>i.addEventListener('change', ()=> submit.disabled=false));
+  $$('input[name="wl-q3"]').forEach(i=>i.addEventListener('change', ()=> next3.disabled=false));
+  $$('input[name="wl-q4"]').forEach(i=>i.addEventListener('change', ()=> next4.disabled=false));
+  $$('input[name="wl-q5"]').forEach(i=>i.addEventListener('change', ()=> next5.disabled=false));
+  $$('input[name="wl-q9"]').forEach(i=>i.addEventListener('change', ()=> next9.disabled=false));
+  $$('input[name="wl-q10"]').forEach(i=>i.addEventListener('change', ()=> submit.disabled=false));
+  
+  // 填空题验证
+  const weightInput = $('#wl-weight');
+  const heightInput = $('#wl-height');
+  const targetWeightInput = $('#wl-target-weight');
+  
+  if(weightInput) weightInput.addEventListener('input', ()=> {
+    next6.disabled = !weightInput.value || weightInput.value < 30 || weightInput.value > 300;
+  });
+  if(heightInput) heightInput.addEventListener('input', ()=> {
+    next7.disabled = !heightInput.value || heightInput.value < 120 || heightInput.value > 250;
+  });
+  if(targetWeightInput) targetWeightInput.addEventListener('input', ()=> {
+    next8.disabled = !targetWeightInput.value || targetWeightInput.value < 30 || targetWeightInput.value > 300;
+  });
 
   next1.addEventListener('click', ()=>{
     step1.classList.remove('active');
@@ -907,10 +1048,66 @@ function render(all){
     step3.classList.remove('active');
     step2.classList.add('active');
   });
+  next3.addEventListener('click', ()=>{
+    step3.classList.remove('active');
+    step4.classList.add('active');
+  });
+  back4.addEventListener('click', ()=>{
+    step4.classList.remove('active');
+    step3.classList.add('active');
+  });
+  next4.addEventListener('click', ()=>{
+    step4.classList.remove('active');
+    step5.classList.add('active');
+  });
+  back5.addEventListener('click', ()=>{
+    step5.classList.remove('active');
+    step4.classList.add('active');
+  });
+  next5.addEventListener('click', ()=>{
+    step5.classList.remove('active');
+    step6.classList.add('active');
+  });
+  back6.addEventListener('click', ()=>{
+    step6.classList.remove('active');
+    step5.classList.add('active');
+  });
+  next6.addEventListener('click', ()=>{
+    step6.classList.remove('active');
+    step7.classList.add('active');
+  });
+  back7.addEventListener('click', ()=>{
+    step7.classList.remove('active');
+    step6.classList.add('active');
+  });
+  next7.addEventListener('click', ()=>{
+    step7.classList.remove('active');
+    step8.classList.add('active');
+  });
+  back8.addEventListener('click', ()=>{
+    step8.classList.remove('active');
+    step7.classList.add('active');
+  });
+  next8.addEventListener('click', ()=>{
+    step8.classList.remove('active');
+    step9.classList.add('active');
+  });
+  back9.addEventListener('click', ()=>{
+    step9.classList.remove('active');
+    step8.classList.add('active');
+  });
+  next9.addEventListener('click', ()=>{
+    step9.classList.remove('active');
+    step10.classList.add('active');
+  });
+  back10.addEventListener('click', ()=>{
+    step10.classList.remove('active');
+    step9.classList.add('active');
+  });
 
   // 提交后：显示验证弹窗，5秒后显示成功并展示产品
   submit.addEventListener('click', ()=>{
-    step3.classList.remove('active');
+    step10.classList.remove('active');
     
     // 显示验证弹窗
     const modal = document.getElementById('wl-modal');
