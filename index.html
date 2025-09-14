@@ -97,28 +97,41 @@
   .badge{display:inline-block;font-size:12px;color:#fff;background:var(--news-red);padding:1px 6px;border-radius:6px;margin-left:6px}
 
   /* 页脚 */
-  /* CNN风格页脚 */
-footer{background:#000;color:#ccc;margin-top:40px;padding:0}
-.footer-main{padding:40px 0 30px}
-.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:40px;max-width:1180px;margin:0 auto;padding:0 20px}
-.footer-section h3{color:#fff;font-size:14px;font-weight:700;margin:0 0 16px;text-transform:uppercase;letter-spacing:0.5px}
-.footer-section ul{list-style:none;padding:0;margin:0}
-.footer-section li{margin:0 0 8px}
-.footer-section a{color:#ccc;font-size:13px;text-decoration:none;transition:color 0.2s}
-.footer-section a:hover{color:#fff}
-.footer-social{display:flex;gap:12px;margin-top:16px}
-.footer-social a{display:inline-block;width:32px;height:32px;background:#333;border-radius:50%;text-align:center;line-height:32px;font-size:16px}
-.footer-social a:hover{background:#c6081b}
-.footer-bottom{border-top:1px solid #333;padding:20px 0;text-align:center}
-.footer-bottom-content{max-width:1180px;margin:0 auto;padding:0 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
-.footer-bottom p{margin:0;font-size:12px;color:#999}
-.footer-bottom-links{display:flex;gap:20px;flex-wrap:wrap}
-.footer-bottom-links a{color:#999;font-size:12px;text-decoration:none}
-.footer-bottom-links a:hover{color:#fff}
+  /* 真正的CNN页脚样式 */
+footer{background:#000;color:#ccc;margin-top:40px;padding:0;font-family:'CNN Sans',Helvetica,Arial,sans-serif}
+.cnn-footer-content{max-width:1180px;margin:0 auto;padding:0 20px}
+
+/* 内容分类区域 */
+.footer-categories{padding:40px 0 30px;border-bottom:1px solid #333}
+.footer-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:30px}
+.footer-column h3{color:#fff;font-size:13px;font-weight:700;margin:0 0 12px;letter-spacing:0.5px}
+.footer-column ul{list-style:none;padding:0;margin:0}
+.footer-column li{margin:0 0 6px}
+.footer-column a{color:#ccc;font-size:12px;text-decoration:none;line-height:1.4}
+.footer-column a:hover{color:#fff}
+
+/* CNN Business + 社交媒体区域 */
+.footer-business{padding:20px 0;border-bottom:1px solid #333;display:flex;justify-content:space-between;align-items:center}
+.cnn-business-logo{color:#fff;font-size:16px;font-weight:700;letter-spacing:-0.5px}
+.cnn-business-logo .cnn-red{color:#c6081b}
+.footer-social{display:flex;gap:16px;align-items:center}
+.footer-social a{color:#ccc;font-size:18px;text-decoration:none;transition:color 0.2s}
+.footer-social a:hover{color:#fff}
+
+/* 法律声明区域 */
+.footer-legal{padding:20px 0;font-size:11px;line-height:1.5;color:#999}
+.footer-legal p{margin:0 0 15px}
+.footer-links{display:flex;flex-wrap:wrap;gap:15px;margin:15px 0}
+.footer-links a{color:#999;text-decoration:none}
+.footer-links a:hover{color:#fff}
+.footer-copyright{margin:15px 0 0}
+
+/* 响应式设计 */
 @media(max-width:768px){
-  .footer-grid{grid-template-columns:repeat(2,1fr);gap:30px}
-  .footer-bottom-content{flex-direction:column;text-align:center}
-  .footer-bottom-links{justify-content:center}
+  .footer-grid{grid-template-columns:1fr;gap:20px}
+  .footer-business{flex-direction:column;gap:15px;text-align:center}
+  .footer-social{justify-content:center}
+  .footer-links{justify-content:center}
 }
 
   /* ======= 嵌入式信息图（SVG）样式 ======= */
@@ -1445,102 +1458,115 @@ function render(all){
 </main>
 
 <footer>
-  <div class="footer-main">
-    <div class="footer-grid">
-      <!-- 新闻分类 -->
-      <div class="footer-section">
-        <h3>News</h3>
-        <ul>
-          <li><a href="#">US Politics</a></li>
-          <li><a href="#">World News</a></li>
-          <li><a href="#">Business</a></li>
-          <li><a href="#">Health</a></li>
-          <li><a href="#">Entertainment</a></li>
-          <li><a href="#">Tech</a></li>
-          <li><a href="#">Style</a></li>
-          <li><a href="#">Travel</a></li>
-        </ul>
-      </div>
-
-      <!-- 观点和分析 -->
-      <div class="footer-section">
-        <h3>Opinion</h3>
-        <ul>
-          <li><a href="#">Political Op-Eds</a></li>
-          <li><a href="#">Social Commentary</a></li>
-          <li><a href="#">Health Analysis</a></li>
-          <li><a href="#">Economic Outlook</a></li>
-          <li><a href="#">Global Perspectives</a></li>
-          <li><a href="#">Fact Check</a></li>
-        </ul>
-      </div>
-
-      <!-- 服务和产品 -->
-      <div class="footer-section">
-        <h3>More</h3>
-        <ul>
-          <li><a href="#">Weather</a></li>
-          <li><a href="#">Climate</a></li>
-          <li><a href="#">Wildfire Tracker</a></li>
-          <li><a href="#">Video</a></li>
-          <li><a href="#">Photos</a></li>
-          <li><a href="#">Longform</a></li>
-          <li><a href="#">Investigations</a></li>
-          <li><a href="#">CNN Profiles</a></li>
-        </ul>
-      </div>
-
-      <!-- 音频和视频 -->
-      <div class="footer-section">
-        <h3>Audio & Video</h3>
-        <ul>
-          <li><a href="#">Live TV</a></li>
-          <li><a href="#">Digital Studios</a></li>
-          <li><a href="#">CNN Films</a></li>
-          <li><a href="#">HLN</a></li>
-          <li><a href="#">TV Schedule</a></li>
-          <li><a href="#">TV Shows A-Z</a></li>
-          <li><a href="#">CNNVR</a></li>
-        </ul>
-      </div>
-
-      <!-- 关注我们 -->
-      <div class="footer-section">
-        <h3>Follow CNN</h3>
-        <div class="footer-social">
-          <a href="#" aria-label="Facebook">📘</a>
-          <a href="#" aria-label="Twitter">🐦</a>
-          <a href="#" aria-label="Instagram">📷</a>
-          <a href="#" aria-label="YouTube">📺</a>
-          <a href="#" aria-label="TikTok">🎵</a>
-          <a href="#" aria-label="LinkedIn">💼</a>
+  <div class="cnn-footer-content">
+    
+    <!-- 内容分类区域 -->
+    <div class="footer-categories">
+      <div class="footer-grid">
+        <div class="footer-column">
+          <h3>US</h3>
+          <ul>
+            <li><a href="#">Crime + Justice</a></li>
+            <li><a href="#">Energy + Environment</a></li>
+            <li><a href="#">Extreme Weather</a></li>
+            <li><a href="#">Space + Science</a></li>
+          </ul>
         </div>
-        <ul style="margin-top: 20px;">
-          <li><a href="#">Terms of Use</a></li>
-          <li><a href="#">Privacy Policy</a></li>
-          <li><a href="#">Cookie Settings</a></li>
-          <li><a href="#">Ad Choices</a></li>
-          <li><a href="#">Accessibility & CC</a></li>
-          <li><a href="#">About</a></li>
-          <li><a href="#">Newsletters</a></li>
-          <li><a href="#">Transcripts</a></li>
-        </ul>
+        
+        <div class="footer-column">
+          <h3>World</h3>
+          <ul>
+            <li><a href="#">Africa</a></li>
+            <li><a href="#">Americas</a></li>
+            <li><a href="#">Asia</a></li>
+            <li><a href="#">Australia</a></li>
+            <li><a href="#">China</a></li>
+            <li><a href="#">Europe</a></li>
+            <li><a href="#">India</a></li>
+            <li><a href="#">Middle East</a></li>
+            <li><a href="#">United Kingdom</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-column">
+          <h3>Politics</h3>
+          <ul>
+            <li><a href="#">The Biden Presidency</a></li>
+            <li><a href="#">Facts First</a></li>
+            <li><a href="#">US Elections</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-column">
+          <h3>Business</h3>
+          <ul>
+            <li><a href="#">Markets</a></li>
+            <li><a href="#">Tech</a></li>
+            <li><a href="#">Media</a></li>
+            <li><a href="#">Calculators</a></li>
+            <li><a href="#">Videos</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-column">
+          <h3>Opinion</h3>
+          <ul>
+            <li><a href="#">Political Op-Eds</a></li>
+            <li><a href="#">Social Commentary</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-column">
+          <h3>Health</h3>
+          <ul>
+            <li><a href="#">Life, But Better</a></li>
+            <li><a href="#">Fitness</a></li>
+            <li><a href="#">Food</a></li>
+            <li><a href="#">Sleep</a></li>
+            <li><a href="#">Mindfulness</a></li>
+            <li><a href="#">Relationships</a></li>
+          </ul>
+        </div>
       </div>
     </div>
-  </div>
 
-  <!-- 页脚底部 -->
-  <div class="footer-bottom">
-    <div class="footer-bottom-content">
-      <p>© 2025 Cable News Network. A Warner Bros. Discovery Company. All Rights Reserved.</p>
-      <div class="footer-bottom-links">
-        <a href="#">CNN Store</a>
-        <a href="#">Newsletters</a>
-        <a href="#">CNN Mobile</a>
-        <a href="#">Sitemap</a>
-        <a href="#">Feedback</a>
+    <!-- CNN Business + 社交媒体区域 -->
+    <div class="footer-business">
+      <div class="cnn-business-logo">
+        <span class="cnn-red">CNN</span> Business
+      </div>
+      <div class="footer-social">
+        <a href="#" aria-label="Facebook">f</a>
+        <a href="#" aria-label="Twitter">𝕏</a>
+        <a href="#" aria-label="YouTube">▶</a>
+        <a href="#" aria-label="Instagram">📷</a>
+        <a href="#" aria-label="LinkedIn">in</a>
       </div>
     </div>
+
+    <!-- 法律声明区域 -->
+    <div class="footer-legal">
+      <p>Most stock quote data provided by BATS. US market indices are shown in real time, except for the S&P 500 which is refreshed every two minutes. All times are ET. Factset: FactSet Research Systems Inc. All rights reserved. Chicago Mercantile: Certain market data is the property of Chicago Mercantile Exchange Inc. and its licensors. All rights reserved. Dow Jones: The Dow Jones branded indices are proprietary to and are calculated, distributed and marketed by DJI Opco, a subsidiary of S&P Dow Jones Indices LLC and have been licensed for use to S&P Opco, LLC and CNN. Standard & Poor's and S&P are registered trademarks of Standard & Poor's Financial Services LLC and Dow Jones is a registered trademark of Dow Jones Trademark Holdings LLC. All content of the Dow Jones branded indices Copyright S&P Dow Jones Indices LLC and/or its affiliates. Fair value provided by IndexArb.com. Market holidays and trading hours provided by Copp Clark Limited.</p>
+
+      <div class="footer-links">
+        <a href="#">Terms of Use</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Do Not Sell Or Share My Personal Information</a>
+        <a href="#">Ad Choices</a>
+        <a href="#">Accessibility & CC</a>
+        <a href="#">About</a>
+        <a href="#">Subscribe</a>
+        <a href="#">Newsletters</a>
+        <a href="#">Transcripts</a>
+        <a href="#">Help Center</a>
+      </div>
+
+      <div class="footer-copyright">
+        © 2025 Cable News Network. A Warner Bros. Discovery Company. All Rights Reserved.<br>
+        CNN Sans ™ & © 2016 Cable News Network.
+      </div>
+    </div>
+
   </div>
 </footer>
 
