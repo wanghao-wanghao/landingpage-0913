@@ -446,6 +446,202 @@ He argued that the sprawling system isn't meant to help people truly become lean
 [data-wl-product].wl-pop{ display:block !important; opacity:0; transform:translateY(10px); transition:opacity .32s ease, transform .32s ease; }
 [data-wl-product].wl-pop.wl-in{ opacity:1; transform:none; }
 
+/* ===== 验证弹窗美化样式 ===== */
+.wl-verify-steps {
+  margin: 20px 0;
+}
+
+.wl-step {
+  display: flex;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid #f0f0f0;
+  transition: all 0.3s ease;
+}
+
+.wl-step:last-child {
+  border-bottom: none;
+}
+
+.wl-step-icon {
+  width: 24px;
+  height: 24px;
+  margin-right: 12px;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wl-step-text {
+  flex: 1;
+  font-size: 14px;
+  color: #666;
+}
+
+.wl-step-status {
+  width: 20px;
+  height: 20px;
+  margin-left: 8px;
+}
+
+.wl-step.processing .wl-step-icon {
+  animation: wl-pulse 1s infinite;
+}
+
+.wl-step.completed {
+  background: rgba(40, 167, 69, 0.1);
+  border-radius: 6px;
+  padding: 10px 12px;
+}
+
+.wl-step.completed .wl-step-icon {
+  color: #28a745;
+}
+
+.wl-step.completed .wl-step-text {
+  color: #28a745;
+  font-weight: 600;
+}
+
+@keyframes wl-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.1); opacity: 0.7; }
+}
+
+/* 进度条 */
+.wl-progress-bar {
+  width: 100%;
+  height: 6px;
+  background: #f0f0f0;
+  border-radius: 3px;
+  overflow: hidden;
+  margin: 16px 0 8px;
+}
+
+.wl-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #28a745, #20c997);
+  border-radius: 3px;
+  width: 0%;
+  transition: width 0.5s ease;
+}
+
+.wl-progress-text {
+  text-align: center;
+  font-size: 13px;
+  color: #666;
+  margin: 0;
+}
+
+/* 成功图标 */
+.wl-success-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+  animation: wl-bounce 0.6s ease;
+}
+
+@keyframes wl-bounce {
+  0%, 20%, 53%, 80%, 100% { transform: translate3d(0,0,0); }
+  40%, 43% { transform: translate3d(0,-15px,0); }
+  70% { transform: translate3d(0,-7px,0); }
+  90% { transform: translate3d(0,-3px,0); }
+}
+
+/* 紧迫性警告框 */
+.wl-urgency-box {
+  background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+  border: 2px solid #ffc107;
+  border-radius: 10px;
+  padding: 16px;
+  margin: 16px 0;
+  box-shadow: 0 4px 12px rgba(255, 193, 7, 0.3);
+}
+
+.wl-urgency-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 14px;
+  color: #856404;
+  margin-bottom: 12px;
+}
+
+.wl-blink-dot {
+  margin-right: 8px;
+  animation: wl-blink 1s infinite;
+}
+
+@keyframes wl-blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0.3; }
+}
+
+.wl-urgency-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 12px 0;
+}
+
+.wl-stat {
+  text-align: center;
+}
+
+.wl-stat-number {
+  display: block;
+  font-size: 24px;
+  font-weight: 800;
+  color: #dc3545;
+  line-height: 1;
+}
+
+.wl-stat-label {
+  display: block;
+  font-size: 12px;
+  color: #856404;
+  margin-top: 4px;
+}
+
+.wl-urgency-warning {
+  text-align: center;
+  font-weight: 600;
+  color: #856404;
+  margin: 12px 0 0;
+  font-size: 14px;
+}
+
+.wl-btn-primary {
+  background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+  color: white;
+  font-weight: 700;
+  font-size: 16px;
+  padding: 14px 28px;
+  border-radius: 8px;
+  border: none;
+  box-shadow: 0 4px 12px rgba(220, 53, 69, 0.3);
+  transform: translateY(0);
+  transition: all 0.2s ease;
+}
+
+.wl-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(220, 53, 69, 0.4);
+}
+
+/* 响应式调整 */
+@media (max-width: 600px) {
+  .wl-urgency-stats {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  
+  .wl-stat-number {
+    font-size: 20px;
+  }
+}
+
 
 
   /* initially hide product module (JS will control) */
@@ -613,15 +809,66 @@ He argued that the sprawling system isn't meant to help people truly become lean
   <div class="wl-modal__mask"></div>
   <div class="wl-modal__panel">
     <div id="wl-verification-step">
-      <div class="wl-spinner"></div>
-      <h4 class="wl-title" style="margin-bottom:8px;">Verifying your information</h4>
-      <p class="wl-sub" style="margin:0 0 16px;">Please wait while we verify your eligibility...</p>
+      <h4 class="wl-title" style="margin-bottom:16px; text-align: center;">🔍 Eligibility Verification in Progress</h4>
+      
+      <!-- Verification Steps -->
+      <div class="wl-verify-steps">
+        <div class="wl-step" id="step-ip">
+          <div class="wl-step-icon">⏳</div>
+          <span class="wl-step-text">Verifying IP location...</span>
+          <div class="wl-step-status"></div>
+        </div>
+        <div class="wl-step" id="step-device">
+          <div class="wl-step-icon">⏳</div>
+          <span class="wl-step-text">Checking device compatibility...</span>
+          <div class="wl-step-status"></div>
+        </div>
+        <div class="wl-step" id="step-health">
+          <div class="wl-step-icon">⏳</div>
+          <span class="wl-step-text">Analyzing health profile...</span>
+          <div class="wl-step-status"></div>
+        </div>
+        <div class="wl-step" id="step-eligibility">
+          <div class="wl-step-icon">⏳</div>
+          <span class="wl-step-text">Confirming eligibility status...</span>
+          <div class="wl-step-status"></div>
+        </div>
+      </div>
+      
+      <div class="wl-progress-bar">
+        <div class="wl-progress-fill" id="progress-fill"></div>
+      </div>
+      <p class="wl-progress-text" id="progress-text">Processing... 0%</p>
     </div>
+    
     <div id="wl-success-step" style="display:none;">
-      <h4 class="wl-title" style="margin-bottom:8px;">Congratulations!</h4>
-      <p class="wl-sub" style="margin:0 0 16px;">You have qualified for purchase eligibility!</p>
-      <div class="wl-actions" style="justify-content:flex-end;">
-        <button class="wl-btn" id="wl-modal-ok">View Product</button>
+      <div style="text-align: center; margin-bottom: 20px;">
+        <div class="wl-success-icon">✅</div>
+        <h4 class="wl-title" style="margin-bottom:8px; color: #28a745;">Verification Complete!</h4>
+        <p class="wl-sub" style="margin:0 0 16px; font-size: 16px;">You have successfully qualified for purchase access!</p>
+      </div>
+      
+      <!-- Urgency Section -->
+      <div class="wl-urgency-box">
+        <div class="wl-urgency-header">
+          <span class="wl-blink-dot">🔴</span>
+          <strong>LIMITED AVAILABILITY ALERT</strong>
+        </div>
+        <div class="wl-urgency-stats">
+          <div class="wl-stat">
+            <span class="wl-stat-number" id="spots-left">55</span>
+            <span class="wl-stat-label">Purchase qualifications remaining</span>
+          </div>
+          <div class="wl-stat">
+            <span class="wl-stat-number" id="current-applicants">108</span>
+            <span class="wl-stat-label">Currently applying</span>
+          </div>
+        </div>
+        <p class="wl-urgency-warning">⚡ Spots are filling up fast - Secure yours now!</p>
+      </div>
+      
+      <div class="wl-actions" style="justify-content:center; margin-top: 20px;">
+        <button class="wl-btn wl-btn-primary" id="wl-modal-ok">🎯 Claim My Spot Now</button>
       </div>
     </div>
   </div>
@@ -1105,7 +1352,7 @@ function render(all){
     step9.classList.add('active');
   });
 
-  // 提交后：显示验证弹窗，5秒后显示成功并展示产品
+  // 提交后：显示美化的验证弹窗，多步验证动画
   submit.addEventListener('click', ()=>{
     step10.classList.remove('active');
     
@@ -1118,30 +1365,103 @@ function render(all){
     verificationStep.style.display = 'block';
     successStep.style.display = 'none';
     
-    // 5秒后显示成功消息
-    setTimeout(() => {
-      verificationStep.style.display = 'none';
-      successStep.style.display = 'block';
-      
-      // 绑定确认按钮事件
-      const okBtn = document.getElementById('wl-modal-ok');
-      if (okBtn) {
-        okBtn.onclick = function() {
-          modal.classList.remove('active');
-          // 显示产品并移除问卷模块
-          const productSec = document.querySelector('[data-wl-product]');
-          if (productSec) {
-            productSec.style.setProperty('display','block','important');
-            productSec.classList.add('wl-pop');
-            requestAnimationFrame(()=>productSec.classList.add('wl-in'));
-          }
-          const entry = document.getElementById('wl-entry');
-          if (entry) entry.remove();
-          try { localStorage.setItem('wlQualified','1'); } catch(e){}
-        };
-      }
-    }, 5000);
+    // 开始多步验证动画
+    startVerificationAnimation();
   });
+  
+  // 多步验证动画函数
+  function startVerificationAnimation() {
+    const steps = [
+      { id: 'step-ip', text: 'IP location verified ✓', delay: 1200 },
+      { id: 'step-device', text: 'Device compatibility confirmed ✓', delay: 1800 },
+      { id: 'step-health', text: 'Health profile analysis complete ✓', delay: 2400 },
+      { id: 'step-eligibility', text: 'Eligibility status approved ✓', delay: 3200 }
+    ];
+    
+    const progressFill = document.getElementById('progress-fill');
+    const progressText = document.getElementById('progress-text');
+    const modal = document.getElementById('wl-modal');
+    const verificationStep = document.getElementById('wl-verification-step');
+    const successStep = document.getElementById('wl-success-step');
+    
+    let completedSteps = 0;
+    
+    steps.forEach((step, index) => {
+      setTimeout(() => {
+        const stepElement = document.getElementById(step.id);
+        if (stepElement) {
+          // 标记为处理中
+          stepElement.classList.add('processing');
+          
+          setTimeout(() => {
+            // 完成验证
+            stepElement.classList.remove('processing');
+            stepElement.classList.add('completed');
+            stepElement.querySelector('.wl-step-icon').textContent = '✅';
+            stepElement.querySelector('.wl-step-text').textContent = step.text;
+            
+            completedSteps++;
+            const progress = (completedSteps / steps.length) * 100;
+            progressFill.style.width = progress + '%';
+            progressText.textContent = `Processing... ${Math.round(progress)}%`;
+            
+            // 所有步骤完成后显示成功页面
+            if (completedSteps === steps.length) {
+              setTimeout(() => {
+                verificationStep.style.display = 'none';
+                successStep.style.display = 'block';
+                
+                // 启动紧迫性数字动画
+                animateUrgencyNumbers();
+                
+                // 绑定确认按钮事件
+                const okBtn = document.getElementById('wl-modal-ok');
+                if (okBtn) {
+                  okBtn.onclick = function() {
+                    modal.classList.remove('active');
+                    // 显示产品并移除问卷模块
+                    const productSec = document.querySelector('[data-wl-product]');
+                    if (productSec) {
+                      productSec.style.setProperty('display','block','important');
+                      productSec.classList.add('wl-pop');
+                      requestAnimationFrame(()=>productSec.classList.add('wl-in'));
+                    }
+                    const entry = document.getElementById('wl-entry');
+                    if (entry) entry.remove();
+                    try { localStorage.setItem('wlQualified','1'); } catch(e){}
+                  };
+                }
+              }, 800);
+            }
+          }, 400);
+        }
+      }, step.delay);
+    });
+  }
+  
+  // 紧迫性数字动画
+  function animateUrgencyNumbers() {
+    const spotsLeftEl = document.getElementById('spots-left');
+    const currentApplicantsEl = document.getElementById('current-applicants');
+    
+    if (spotsLeftEl && currentApplicantsEl) {
+      // 模拟剩余名额递减
+      let spotsLeft = 58;
+      const spotsInterval = setInterval(() => {
+        spotsLeft = Math.max(54, spotsLeft - 1);
+        spotsLeftEl.textContent = spotsLeft;
+        if (spotsLeft <= 54) clearInterval(spotsInterval);
+      }, 800);
+      
+      // 模拟申请人数增加
+      let applicants = 105;
+      const applicantsInterval = setInterval(() => {
+        applicants = Math.min(112, applicants + 1);
+        currentApplicantsEl.textContent = applicants;
+        if (applicants >= 112) clearInterval(applicantsInterval);
+      }, 1200);
+    }
+  }
 
 
 })();
