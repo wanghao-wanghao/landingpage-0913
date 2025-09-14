@@ -1315,13 +1315,13 @@ function render(all){
     startVerificationAnimation();
   });
   
-  // 多步验证动画函数
+  // 更慢的验证动画函数 - 增加真实感
   function startVerificationAnimation() {
     const steps = [
-      { id: 'step-ip', text: 'IP location verified ✓', delay: 1200 },
-      { id: 'step-device', text: 'Device compatibility confirmed ✓', delay: 1800 },
-      { id: 'step-health', text: 'Health profile analysis complete ✓', delay: 2400 },
-      { id: 'step-eligibility', text: 'Eligibility status approved ✓', delay: 3200 }
+      { id: 'step-ip', text: 'IP location verified ✓', delay: 2000 },
+      { id: 'step-device', text: 'Device compatibility confirmed ✓', delay: 4500 },
+      { id: 'step-health', text: 'Health profile analysis complete ✓', delay: 7000 },
+      { id: 'step-eligibility', text: 'Eligibility status approved ✓', delay: 9500 }
     ];
     
     const progressFill = document.getElementById('progress-fill');
@@ -1377,9 +1377,9 @@ function render(all){
                     try { localStorage.setItem('wlQualified','1'); } catch(e){}
                   };
                 }
-              }, 800);
+              }, 1200);
             }
-          }, 400);
+          }, 800);
         }
       }, step.delay);
     });
