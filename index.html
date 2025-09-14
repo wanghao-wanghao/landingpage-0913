@@ -17,11 +17,12 @@
   }
   *{box-sizing:border-box}
   html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.75 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",Arial}
+  body{padding-top:60px}
   a{color:var(--link);text-decoration:none}
   a:hover{text-decoration:underline}
   .container{max-width:1180px;margin:0 auto;padding:0 16px}
-  /* 顶栏 */
-  .topbar{background:#fff;color:#000;border-bottom:1px solid #e6e6e6;height:60px}
+  /* 顶栏 - 固定在顶部 */
+  .topbar{background:#fff;color:#000;border-bottom:1px solid #e6e6e6;height:60px;position:fixed;top:0;left:0;right:0;z-index:1000;box-shadow:0 2px 4px rgba(0,0,0,0.1)}
   .topbar .container{display:flex;align-items:center;justify-content:space-between;height:60px;padding:0 20px}
   
   /* 左侧区域 */
