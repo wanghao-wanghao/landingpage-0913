@@ -97,7 +97,29 @@
   .badge{display:inline-block;font-size:12px;color:#fff;background:var(--news-red);padding:1px 6px;border-radius:6px;margin-left:6px}
 
   /* 页脚 */
-  footer{border-top:1px solid var(--border);color:#666;font-size:12px;padding:18px 0;margin-top:30px}
+  /* CNN风格页脚 */
+footer{background:#000;color:#ccc;margin-top:40px;padding:0}
+.footer-main{padding:40px 0 30px}
+.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:40px;max-width:1180px;margin:0 auto;padding:0 20px}
+.footer-section h3{color:#fff;font-size:14px;font-weight:700;margin:0 0 16px;text-transform:uppercase;letter-spacing:0.5px}
+.footer-section ul{list-style:none;padding:0;margin:0}
+.footer-section li{margin:0 0 8px}
+.footer-section a{color:#ccc;font-size:13px;text-decoration:none;transition:color 0.2s}
+.footer-section a:hover{color:#fff}
+.footer-social{display:flex;gap:12px;margin-top:16px}
+.footer-social a{display:inline-block;width:32px;height:32px;background:#333;border-radius:50%;text-align:center;line-height:32px;font-size:16px}
+.footer-social a:hover{background:#c6081b}
+.footer-bottom{border-top:1px solid #333;padding:20px 0;text-align:center}
+.footer-bottom-content{max-width:1180px;margin:0 auto;padding:0 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+.footer-bottom p{margin:0;font-size:12px;color:#999}
+.footer-bottom-links{display:flex;gap:20px;flex-wrap:wrap}
+.footer-bottom-links a{color:#999;font-size:12px;text-decoration:none}
+.footer-bottom-links a:hover{color:#fff}
+@media(max-width:768px){
+  .footer-grid{grid-template-columns:repeat(2,1fr);gap:30px}
+  .footer-bottom-content{flex-direction:column;text-align:center}
+  .footer-bottom-links{justify-content:center}
+}
 
   /* ======= 嵌入式信息图（SVG）样式 ======= */
   .svgwrap{display:block;width:100%;height:auto}
@@ -1423,8 +1445,102 @@ function render(all){
 </main>
 
 <footer>
-  <div class="container">
-    © 2025 Global News Desk 。
+  <div class="footer-main">
+    <div class="footer-grid">
+      <!-- 新闻分类 -->
+      <div class="footer-section">
+        <h3>News</h3>
+        <ul>
+          <li><a href="#">US Politics</a></li>
+          <li><a href="#">World News</a></li>
+          <li><a href="#">Business</a></li>
+          <li><a href="#">Health</a></li>
+          <li><a href="#">Entertainment</a></li>
+          <li><a href="#">Tech</a></li>
+          <li><a href="#">Style</a></li>
+          <li><a href="#">Travel</a></li>
+        </ul>
+      </div>
+
+      <!-- 观点和分析 -->
+      <div class="footer-section">
+        <h3>Opinion</h3>
+        <ul>
+          <li><a href="#">Political Op-Eds</a></li>
+          <li><a href="#">Social Commentary</a></li>
+          <li><a href="#">Health Analysis</a></li>
+          <li><a href="#">Economic Outlook</a></li>
+          <li><a href="#">Global Perspectives</a></li>
+          <li><a href="#">Fact Check</a></li>
+        </ul>
+      </div>
+
+      <!-- 服务和产品 -->
+      <div class="footer-section">
+        <h3>More</h3>
+        <ul>
+          <li><a href="#">Weather</a></li>
+          <li><a href="#">Climate</a></li>
+          <li><a href="#">Wildfire Tracker</a></li>
+          <li><a href="#">Video</a></li>
+          <li><a href="#">Photos</a></li>
+          <li><a href="#">Longform</a></li>
+          <li><a href="#">Investigations</a></li>
+          <li><a href="#">CNN Profiles</a></li>
+        </ul>
+      </div>
+
+      <!-- 音频和视频 -->
+      <div class="footer-section">
+        <h3>Audio & Video</h3>
+        <ul>
+          <li><a href="#">Live TV</a></li>
+          <li><a href="#">Digital Studios</a></li>
+          <li><a href="#">CNN Films</a></li>
+          <li><a href="#">HLN</a></li>
+          <li><a href="#">TV Schedule</a></li>
+          <li><a href="#">TV Shows A-Z</a></li>
+          <li><a href="#">CNNVR</a></li>
+        </ul>
+      </div>
+
+      <!-- 关注我们 -->
+      <div class="footer-section">
+        <h3>Follow CNN</h3>
+        <div class="footer-social">
+          <a href="#" aria-label="Facebook">📘</a>
+          <a href="#" aria-label="Twitter">🐦</a>
+          <a href="#" aria-label="Instagram">📷</a>
+          <a href="#" aria-label="YouTube">📺</a>
+          <a href="#" aria-label="TikTok">🎵</a>
+          <a href="#" aria-label="LinkedIn">💼</a>
+        </div>
+        <ul style="margin-top: 20px;">
+          <li><a href="#">Terms of Use</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Cookie Settings</a></li>
+          <li><a href="#">Ad Choices</a></li>
+          <li><a href="#">Accessibility & CC</a></li>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Newsletters</a></li>
+          <li><a href="#">Transcripts</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- 页脚底部 -->
+  <div class="footer-bottom">
+    <div class="footer-bottom-content">
+      <p>© 2025 Cable News Network. A Warner Bros. Discovery Company. All Rights Reserved.</p>
+      <div class="footer-bottom-links">
+        <a href="#">CNN Store</a>
+        <a href="#">Newsletters</a>
+        <a href="#">CNN Mobile</a>
+        <a href="#">Sitemap</a>
+        <a href="#">Feedback</a>
+      </div>
+    </div>
   </div>
 </footer>
 
