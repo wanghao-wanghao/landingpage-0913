@@ -739,7 +739,7 @@
               <div class="smartplayer-content"><div class="smartplayer-mask"></div>
 <div class="smartplayer-video-wrap">
     
-    <video class="smartplayer-video smartplayer-video-current" preload="metadata" playsinline="" poster="https://images.converteai.net/5e7c127d-cf1f-4bb4-a310-bdc774d294f5/players/68b937ec8a4dcec4719f3a06/cover.jpg" src="blob:https://almanacr.com/39980185-9083-46e7-9c1c-74fd58118864" loop="loop" autoplay="autoplay"></video><div class="smartplayer-subtitle smartplayer-subtitle-hide"></div>
+    <video class="smartplayer-video smartplayer-video-current" preload="metadata" playsinline="" poster="https://images.converteai.net/5e7c127d-cf1f-4bb4-a310-bdc774d294f5/players/68b937ec8a4dcec4719f3a06/cover.jpg" src="" loop="loop"></video><div class="smartplayer-subtitle smartplayer-subtitle-hide"></div>
     <div class="smartplayer-bezel">
         <span class="smartplayer-bezel-icon"></span>
         <span class="smartplayer-loading-icon"><svg class="lds-eclipse" preserveAspectRatio="xMidYMid" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M68.095 59.578A20 20 0 0031.14 44.27a22 20-67.5 0136.955 15.308" fill="#fff"><animatetransform attributeName="transform" begin="0s" calcMode="linear" dur="0.8s" keyTimes="0;1" repeatCount="indefinite" type="rotate" values="0 50 51;360 50 51"></animatetransform></path></svg></span>
@@ -751,7 +751,7 @@
 
 
 
-<div class="smartplayer-image-start" style="background-image: url(https://images.converteai.net/5e7c127d-cf1f-4bb4-a310-bdc774d294f5/players/68b937ec8a4dcec4719f3a06/cover.jpg);"></div>
+<div class="smartplayer-image-start" style="background-image: url(https://images.converteai.net/5e7c127d-cf1f-4bb4-a310-bdc774d294f5/players/68b937ec8a4dcec4719f3a06/cover.jpg); display: none;"></div>
 
 
 
@@ -761,8 +761,85 @@
 
 <div class="smartplayer-thumbnail smartplayer-thumbnail--ready" style="background-image: url(&quot;https://cdn.converteai.net/5e7c127d-cf1f-4bb4-a310-bdc774d294f5/2025/09/04/68b93dad600abc00017aa417.png&quot;);"></div>
 <style>
+/* 修复重复视频显示问题 */
+.smartplayer-image-start {
+  display: none !important;
+}
 
+/* 确保视频封面正常显示 */
+.smartplayer-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 添加播放按钮样式 */
+.smartplayer-thumbnail {
+  cursor: pointer;
+  position: relative;
+}
+
+.smartplayer-thumbnail::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 80px;
+  height: 80px;
+  background: rgba(0, 0, 0, 0.7);
+  border-radius: 50%;
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg>');
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 40px;
+}
+
+/* 点击效果 */
+.smartplayer-thumbnail:hover::after {
+  background: rgba(0, 0, 0, 0.9);
+  transform: translate(-50%, -50%) scale(1.1);
+  transition: all 0.3s ease;
+}
 </style>
+
+<script>
+// 修复视频点击功能
+document.addEventListener('DOMContentLoaded', function() {
+  const thumbnail = document.querySelector('.smartplayer-thumbnail');
+  const sectionForm = document.querySelector('.section-form');
+  const popupForm = document.querySelector('.div__popup-form');
+  const body = document.querySelector('body');
+  
+  if (thumbnail && sectionForm && popupForm) {
+    thumbnail.addEventListener('click', function() {
+      // 显示表单
+      sectionForm.classList.remove('none');
+      popupForm.classList.remove('none');
+      body.style.overflow = 'hidden';
+      
+      // 添加关闭按钮事件
+      const closeBtn = document.querySelector('.popup-form__btn-close');
+      if (closeBtn) {
+        closeBtn.addEventListener('click', function(e) {
+          e.preventDefault();
+          e.stopPropagation();
+          popupForm.classList.add('none');
+          body.style.overflow = 'auto';
+        });
+      }
+      
+      // 点击外部关闭
+      popupForm.addEventListener('click', function(e) {
+        if (e.target.classList.contains('div__popup-form')) {
+          popupForm.classList.add('none');
+          body.style.overflow = 'auto';
+        }
+      });
+    });
+  }
+});
+</script>
 
 
 <div class="smartplayer-controller-mask"></div>
