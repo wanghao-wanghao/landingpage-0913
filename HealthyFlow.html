@@ -805,40 +805,70 @@
 
 <script>
 // 修复视频显示问题 - 解决重复视频窗口问题
-// 修复视频点击功能
+// 修改为1分钟时触发弹窗
 document.addEventListener('DOMContentLoaded', function() {
+  // ===== 配置区域 =====
+  const POPUP_TRIGGER_TIME = 60; // 弹窗触发时间（秒）- 可修改此数值
+  // 例如: 30 = 30秒, 90 = 1.5分钟, 120 = 2分钟
+  // ==================
+  
   const thumbnail = document.querySelector('.smartplayer-thumbnail');
   const sectionForm = document.querySelector('.section-form');
   const popupForm = document.querySelector('.div__popup-form');
   const body = document.querySelector('body');
+  let formTriggered = false;
   
-  if (thumbnail && sectionForm && popupForm) {
-    thumbnail.addEventListener('click', function() {
-      // 显示表单
-      sectionForm.classList.remove('none');
-      popupForm.classList.remove('none');
-      body.style.overflow = 'hidden';
-      
-      // 添加关闭按钮事件
-      const closeBtn = document.querySelector('.popup-form__btn-close');
-      if (closeBtn) {
-        closeBtn.addEventListener('click', function(e) {
-          e.preventDefault();
-          e.stopPropagation();
-          popupForm.classList.add('none');
-          body.style.overflow = 'auto';
-        });
-      }
-      
-      // 点击外部关闭
-      popupForm.addEventListener('click', function(e) {
-        if (e.target.classList.contains('div__popup-form')) {
-          popupForm.classList.add('none');
-          body.style.overflow = 'auto';
-        }
+  // 显示表单的函数
+  function showForm() {
+    if (formTriggered) return;
+    formTriggered = true;
+    
+    sectionForm.classList.remove('none');
+    popupForm.classList.remove('none');
+    body.style.overflow = 'hidden';
+    
+    // 添加关闭按钮事件
+    const closeBtn = document.querySelector('.popup-form__btn-close');
+    if (closeBtn) {
+      closeBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        popupForm.classList.add('none');
+        body.style.overflow = 'auto';
       });
+    }
+    
+    // 点击外部关闭
+    popupForm.addEventListener('click', function(e) {
+      if (e.target.classList.contains('div__popup-form')) {
+        popupForm.classList.add('none');
+        body.style.overflow = 'auto';
+      }
     });
   }
+  
+  // 点击缩略图直接显示表单
+  if (thumbnail && sectionForm && popupForm) {
+    thumbnail.addEventListener('click', showForm);
+  }
+  
+  // 监听视频播放进度 - 1分钟后自动显示表单
+  function setupVideoTimeTracking() {
+    const video = document.querySelector('video');
+    if (video) {
+      video.addEventListener('timeupdate', function() {
+        if (!formTriggered && video.currentTime >= POPUP_TRIGGER_TIME) {
+          showForm();
+        }
+      });
+    } else {
+      // 如果视频还没加载，等待一下再检查
+      setTimeout(setupVideoTimeTracking, 1000);
+    }
+  }
+  
+  // 开始监听视频
+  setupVideoTimeTracking();
 });
 </script>
 

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>测试弹窗触发时间</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .test-video { width: 400px; height: 300px; background: #000; }
+        .popup { 
+            position: fixed; top: 50%; left: 50%; 
+            transform: translate(-50%, -50%);
+            background: white; padding: 20px; 
+            border: 2px solid #ccc; border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            display: none;
+        }
+        .popup.show { display: block; }
+        .close-btn { 
+            background: #ff4444; color: white; 
+            border: none; padding: 5px 10px; 
+            cursor: pointer; border-radius: 3px; 
+        }
+        .info { 
+            background: #f0f0f0; padding: 10px; 
+            margin: 10px 0; border-radius: 5px; 
+        }
+    </style>
+</head>
+<body>
+    <h1>🎬 弹窗触发时间测试</h1>
+    
+    <div class="info">
+        <strong>测试说明：</strong><br>
+        • 播放视频后，弹窗将在 <span id="trigger-time">60</span> 秒时自动出现<br>
+        • 您可以修改触发时间进行测试<br>
+        • 当前播放时间: <span id="current-time">0</span> 秒
+    </div>
+    
+    <label>触发时间设置: 
+        <input type="number" id="time-input" value="60" min="5" max="300"> 秒
+        <button onclick="updateTriggerTime()">更新</button>
+    </label>
+    
+    <br><br>
+    
+    <video class="test-video" controls>
+        <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+        您的浏览器不支持视频标签。
+    </video>
+    
+    <div class="popup" id="test-popup">
+        <h3>🎉 购物弹窗出现了！</h3>
+        <p>视频播放到指定时间，弹窗成功触发！</p>
+        <button class="close-btn" onclick="closePopup()">关闭</button>
+    </div>
+
+    <script>
+        let triggerTime = 60; // 默认60秒
+        let popupTriggered = false;
+        
+        const video = document.querySelector('video');
+        const popup = document.getElementById('test-popup');
+        const currentTimeSpan = document.getElementById('current-time');
+        const triggerTimeSpan = document.getElementById('trigger-time');
+        
+        // 更新触发时间
+        function updateTriggerTime() {
+            const newTime = document.getElementById('time-input').value;
+            triggerTime = parseInt(newTime);
+            triggerTimeSpan.textContent = triggerTime;
+            popupTriggered = false; // 重置状态
+            popup.classList.remove('show');
+            console.log('触发时间更新为:', triggerTime, '秒');
+        }
+        
+        // 关闭弹窗
+        function closePopup() {
+            popup.classList.remove('show');
+        }
+        
+        // 显示弹窗
+        function showPopup() {
+            if (popupTriggered) return;
+            popupTriggered = true;
+            popup.classList.add('show');
+            console.log('弹窗在', Math.floor(video.currentTime), '秒时触发');
+        }
+        
+        // 监听视频时间更新
+        video.addEventListener('timeupdate', function() {
+            const currentTime = Math.floor(video.currentTime);
+            currentTimeSpan.textContent = currentTime;
+            
+            // 检查是否到达触发时间
+            if (!popupTriggered && video.currentTime >= triggerTime) {
+                showPopup();
+            }
+        });
+        
+        // 视频加载完成
+        video.addEventListener('loadedmetadata', function() {
+            console.log('视频总长度:', Math.floor(video.duration), '秒');
+        });
+        
+        console.log('测试页面已加载，当前触发时间:', triggerTime, '秒');
+    </script>
+</body>
+</html>
