@@ -819,14 +819,36 @@ document.addEventListener('DOMContentLoaded', function() {
   const body = document.querySelector('body');
   let formTriggered = false;
   
-  // 显示表单的函数
+  // 显示表单的函数 - 增强版带调试
   function showForm() {
-    if (formTriggered) return;
+    console.log('🎪 准备显示弹窗...');
+    console.log('formTriggered:', formTriggered);
+    console.log('sectionForm:', sectionForm);
+    console.log('popupForm:', popupForm);
+    
+    if (formTriggered) {
+      console.log('⚠️ 弹窗已经触发过了');
+      return;
+    }
+    
     formTriggered = true;
     
-    sectionForm.classList.remove('none');
-    popupForm.classList.remove('none');
+    if (sectionForm) {
+      sectionForm.classList.remove('none');
+      console.log('✅ sectionForm 显示');
+    } else {
+      console.log('❌ sectionForm 元素未找到');
+    }
+    
+    if (popupForm) {
+      popupForm.classList.remove('none');
+      console.log('✅ popupForm 显示');
+    } else {
+      console.log('❌ popupForm 元素未找到');
+    }
+    
     body.style.overflow = 'hidden';
+    console.log('🎉 弹窗应该已经显示！');
     
     // 添加关闭按钮事件
     const closeBtn = document.querySelector('.popup-form__btn-close');
@@ -836,16 +858,20 @@ document.addEventListener('DOMContentLoaded', function() {
         e.stopPropagation();
         popupForm.classList.add('none');
         body.style.overflow = 'auto';
+        console.log('❌ 用户关闭了弹窗');
       });
     }
     
     // 点击外部关闭
-    popupForm.addEventListener('click', function(e) {
-      if (e.target.classList.contains('div__popup-form')) {
-        popupForm.classList.add('none');
-        body.style.overflow = 'auto';
-      }
-    });
+    if (popupForm) {
+      popupForm.addEventListener('click', function(e) {
+        if (e.target.classList.contains('div__popup-form')) {
+          popupForm.classList.add('none');
+          body.style.overflow = 'auto';
+          console.log('❌ 用户点击外部关闭弹窗');
+        }
+      });
+    }
   }
   
   // 点击缩略图直接显示表单
@@ -855,21 +881,113 @@ document.addEventListener('DOMContentLoaded', function() {
   
   // 监听视频播放进度 - 1分钟后自动显示表单
   function setupVideoTimeTracking() {
-    const video = document.querySelector('video');
+    // 尝试多种方式查找视频元素
+    const video = document.querySelector('video') || 
+                  document.querySelector('.smartplayer-video') ||
+                  document.querySelector('#smartplayer video');
+    
+    console.log('🔍 查找视频元素:', video);
+    console.log('🔍 所有视频元素:', document.querySelectorAll('video'));
+    console.log('🔍 SmartPlayer容器:', document.querySelector('#smartplayer'));
+    
     if (video) {
+      console.log('✅ 找到视频元素，开始监听时间更新');
+      console.log('视频属性:', {
+        src: video.src,
+        duration: video.duration,
+        currentTime: video.currentTime,
+        paused: video.paused
+      });
+      
       video.addEventListener('timeupdate', function() {
+        const currentTime = Math.floor(video.currentTime);
+        if (currentTime % 10 === 0 && currentTime > 0) {
+          console.log('⏰ 视频播放时间:', currentTime, '秒');
+        }
+        
         if (!formTriggered && video.currentTime >= POPUP_TRIGGER_TIME) {
+          console.log('🎯 触发弹窗! 播放时间:', Math.floor(video.currentTime), '秒');
           showForm();
         }
       });
+      
+      video.addEventListener('play', function() {
+        console.log('▶️ 视频开始播放');
+      });
+      
+      video.addEventListener('pause', function() {
+        console.log('⏸️ 视频暂停');
+      });
+      
+      video.addEventListener('loadedmetadata', function() {
+        console.log('📹 视频元数据加载完成，总时长:', Math.floor(video.duration), '秒');
+      });
+      
     } else {
-      // 如果视频还没加载，等待一下再检查
+      console.log('❌ 未找到视频元素，1秒后重试');
       setTimeout(setupVideoTimeTracking, 1000);
     }
   }
   
+  
+  // 添加测试按钮（开发调试用）
+  function addTestButton() {
+    const testBtn = document.createElement('button');
+    testBtn.innerHTML = '🧪 测试弹窗';
+    testBtn.style.cssText = `
+      position: fixed;
+      top: 10px;
+      right: 10px;
+      z-index: 99999;
+      padding: 10px;
+      background: #ff4444;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 14px;
+    `;
+    testBtn.onclick = function() {
+      console.log('🧪 手动测试弹窗');
+      formTriggered = false; // 重置状态
+      showForm();
+    };
+    document.body.appendChild(testBtn);
+    console.log('🧪 已添加测试按钮');
+  }
+  
+  // 添加MutationObserver监听动态创建的视频元素
+  function setupVideoObserver() {
+    const observer = new MutationObserver(function(mutations) {
+      mutations.forEach(function(mutation) {
+        if (mutation.type === 'childList') {
+          mutation.addedNodes.forEach(function(node) {
+            if (node.nodeType === 1) { // 元素节点
+              if (node.tagName === 'VIDEO' || node.querySelector('video')) {
+                console.log('🎬 检测到新的视频元素被添加');
+                setTimeout(setupVideoTimeTracking, 500); // 延迟一点确保视频完全加载
+              }
+            }
+          });
+        }
+      });
+    });
+    
+    observer.observe(document.body, {
+      childList: true,
+      subtree: true
+    });
+    
+    console.log('👀 MutationObserver 已启动，监听视频元素');
+  }
+  
   // 开始监听视频
+  console.log('🚀 开始设置视频监听，触发时间:', POPUP_TRIGGER_TIME, '秒');
   setupVideoTimeTracking();
+  setupVideoObserver();
+  
+  // 添加测试按钮
+  addTestButton();
 });
 </script>
 

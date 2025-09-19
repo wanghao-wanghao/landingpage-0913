@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>弹窗调试版本</title>
+    <style>
+        .none { display: none !important; }
+        .section-form, .div__popup-form {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 20px;
+            border: 2px solid #333;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            z-index: 10000;
+        }
+        .popup-form__btn-close {
+            background: #ff4444;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            cursor: pointer;
+            border-radius: 3px;
+            float: right;
+        }
+        video {
+            width: 400px;
+            height: 300px;
+        }
+        .debug-info {
+            position: fixed;
+            top: 10px;
+            left: 10px;
+            background: rgba(0,0,0,0.8);
+            color: white;
+            padding: 10px;
+            border-radius: 5px;
+            font-family: monospace;
+            font-size: 12px;
+            z-index: 99999;
+        }
+    </style>
+</head>
+<body>
+    <h1>弹窗调试版本</h1>
+    
+    <div class="debug-info" id="debug-info">
+        <div>调试信息:</div>
+        <div id="video-status">视频状态: 未检测</div>
+        <div id="time-status">播放时间: 0秒</div>
+        <div id="trigger-status">触发状态: 等待中</div>
+    </div>
+    
+    <video controls>
+        <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+        您的浏览器不支持视频标签。
+    </video>
+    
+    <div class="section-form none">
+        <div class="div__popup-form">
+            <button class="popup-form__btn-close">×</button>
+            <h2>🎉 弹窗成功显示！</h2>
+            <p>视频播放到1分钟时触发了弹窗</p>
+        </div>
+    </div>
+
+    <script>
+        const POPUP_TRIGGER_TIME = 10; // 设置为10秒便于测试
+        let formTriggered = false;
+        
+        const sectionForm = document.querySelector('.section-form');
+        const popupForm = document.querySelector('.div__popup-form');
+        const body = document.body;
+        
+        // 调试信息更新
+        function updateDebugInfo(videoStatus, timeStatus, triggerStatus) {
+            document.getElementById('video-status').textContent = `视频状态: ${videoStatus}`;
+            document.getElementById('time-status').textContent = `播放时间: ${timeStatus}`;
+            document.getElementById('trigger-status').textContent = `触发状态: ${triggerStatus}`;
+        }
+        
+        function showForm() {
+            console.log('🎪 显示弹窗');
+            if (formTriggered) return;
+            formTriggered = true;
+            
+            sectionForm.classList.remove('none');
+            body.style.overflow = 'hidden';
+            updateDebugInfo('已检测', '已触发', '弹窗显示');
+            
+            // 关闭按钮
+            const closeBtn = document.querySelector('.popup-form__btn-close');
+            if (closeBtn) {
+                closeBtn.addEventListener('click', function() {
+                    sectionForm.classList.add('none');
+                    body.style.overflow = 'auto';
+                    updateDebugInfo('已检测', '已关闭', '弹窗关闭');
+                });
+            }
+        }
+        
+        // 视频监听
+        function setupVideo() {
+            const video = document.querySelector('video');
+            if (video) {
+                updateDebugInfo('已找到', '0秒', '监听中');
+                
+                video.addEventListener('timeupdate', function() {
+                    const currentTime = Math.floor(video.currentTime);
+                    updateDebugInfo('播放中', `${currentTime}秒`, formTriggered ? '已触发' : '监听中');
+                    
+                    if (!formTriggered && video.currentTime >= POPUP_TRIGGER_TIME) {
+                        showForm();
+                    }
+                });
+                
+                video.addEventListener('play', function() {
+                    updateDebugInfo('播放中', '开始播放', '监听中');
+                });
+                
+            } else {
+                updateDebugInfo('未找到', '0秒', '等待中');
+                setTimeout(setupVideo, 1000);
+            }
+        }
+        
+        // 启动
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🚀 调试版本启动');
+            setupVideo();
+        });
+    </script>
+</body>
+</html>
