@@ -1,0 +1,296 @@
+const sectionForm = document.querySelector(".section-form");
+
+//тут указываем на какой секунде нужна форма
+const timing = 1275;
+
+let video = null;
+let smartPlayer = null;
+
+// 查找VTurb SmartPlayer
+function findSmartPlayer() {
+  smartPlayer = document.querySelector("vturb-smartplayer");
+  if (smartPlayer) {
+    console.log("VTurb SmartPlayer найден:", smartPlayer);
+    setupSmartPlayerEvents(smartPlayer);
+    return true;
+  }
+  return false;
+}
+
+// 查找普通video标签
+function findVideo() {
+  video = document.querySelector("video");
+  if (video) {
+    console.log("video найден при загрузке:", video);
+    setupVideoEvents(video);
+    return true;
+  }
+  return false;
+}
+
+// 初始查找
+if (!findSmartPlayer() && !findVideo()) {
+  // 如果都没找到，使用观察器等待元素加载
+  const observer = new MutationObserver(function (mutationsList) {
+    mutationsList.forEach(function (mutation) {
+      if (mutation.type === "childList") {
+        mutation.addedNodes.forEach(function (node) {
+          // 检查VTurb SmartPlayer
+          if (node.tagName === "VTURB-SMARTPLAYER") {
+            console.log("VTurb SmartPlayer было добавлено:", node);
+            smartPlayer = node;
+            setupSmartPlayerEvents(smartPlayer);
+            observer.disconnect(); // 停止观察
+          }
+          // 检查普通video标签
+          else if (node.tagName === "VIDEO") {
+            console.log("video было добавлено:", node);
+            video = node;
+            setupVideoEvents(video);
+            observer.disconnect(); // 停止观察
+          }
+        });
+      }
+    });
+  });
+
+  // 观察整个页面的变化
+  observer.observe(document.body, { childList: true, subtree: true });
+}
+
+// 为普通video标签设置事件
+function setupVideoEvents(video) {
+  video.addEventListener("ended", handleVideoEnd);
+}
+
+// 为VTurb SmartPlayer设置事件
+function setupSmartPlayerEvents(player) {
+  console.log("设置SmartPlayer事件监听器");
+  
+  // 方法1: 监听SmartPlayer的自定义事件
+  player.addEventListener('ended', handleVideoEnd);
+  player.addEventListener('smartplayer-ended', handleVideoEnd);
+  
+  // 方法2: 定期检查播放状态
+  let checkInterval = setInterval(() => {
+    // 查找SmartPlayer内部的video元素
+    const internalVideo = player.querySelector('video') || player.shadowRoot?.querySelector('video');
+    if (internalVideo) {
+      console.log("找到SmartPlayer内部video元素");
+      internalVideo.addEventListener('ended', handleVideoEnd);
+      clearInterval(checkInterval);
+    }
+  }, 1000);
+  
+  // 方法3: 使用全局SmartPlayer API (如果可用)
+  if (window.smartplayer && window.smartplayer.on) {
+    window.smartplayer.on('ended', handleVideoEnd);
+  }
+  
+  // 方法4: 监听ConvertAI的全局事件
+  window.addEventListener('message', function(event) {
+    if (event.data && event.data.type === 'smartplayer-ended') {
+      handleVideoEnd();
+    }
+  });
+}
+
+function handleVideoEnd() {
+  console.log("视频播放结束，显示产品购买部分");
+  if (sectionForm) {
+    sectionForm.classList.remove("none");
+    sectionForm.scrollIntoView({
+      behavior: "smooth",
+      block: "center",
+    });
+  } else {
+    console.error("找不到.section-form元素");
+  }
+}
+
+// video.addEventListener("timeupdate", function () {
+//   const timeVideo = Math.floor(video.currentTime);
+//   if (timeVideo > timing && flagFormTimeUpdate === false) {
+//     // popupForm.classList.remove("none");
+//     // const btnClose = document.querySelector(".popup-form__btn-close");
+//     // btnClose.addEventListener("click", function (e) {
+//     //   e.preventDefault();
+//     //   e.stopPropagation();
+
+//     //   popupForm.classList.add("none");
+//     // });
+//     // popupForm.addEventListener("click", function (e) {
+//     //   if (e.target.classList.contains("div__popup-form")) {
+//     //     popupForm.classList.add("none");
+//     //   }
+//     // });
+
+//     flagFormTimeUpdate = true;
+
+//     const sectionForm = document.querySelector(".section-form");
+//     sectionForm.classList.remove("none");
+
+//     //Запускаем таймер
+//     const timerElements = document.querySelectorAll(".my-timer-now");
+//     timerElements.forEach((element) => {
+//       createTimer(element);
+//     });
+//   }
+// });
+//}
+
+//Функция для комментов
+// const coments = Array.from(document.querySelectorAll(".coment"));
+// const placeComent = document.querySelector(".place-coment");
+
+// function showComent() {
+//   coments.forEach((elem) => {
+//     elem.style.display = "none";
+//   });
+
+//   placeComent.style.flexDirection = "column-reverse";
+
+//   let timeShow = 3000;
+//   coments.forEach((elem) => {
+//     setTimeout(() => {
+//       elem.style.display = "flex";
+//       elem.classList.add("animate-show");
+//       setTimeout(() => {
+//         elem.classList.remove("animate-show");
+//       }, 300);
+//     }, timeShow);
+//     timeShow = timeShow + 3000;
+//   });
+// }
+
+// showComent();
+//----------------------------------------------------------------------------------------------------------------------------
+
+//Таймер
+// function createTimer(element) {
+//   const startTime = Date.now();
+//   const endTime = startTime + 60 * 60 * 1000;
+//   function updateTimer() {
+//     const remainingTime = endTime - Date.now();
+//     const minutes = Math.floor((remainingTime / (1000 * 60)) % 60);
+//     const seconds = Math.floor((remainingTime / 1000) % 60);
+//     const formattedTime = `${minutes.toString().padStart(2, "0")}:${seconds
+//       .toString()
+//       .padStart(2, "0")}`;
+//     element.textContent = formattedTime;
+//     if (remainingTime <= 0) {
+//       clearInterval(timerInterval);
+//       element.textContent = "00:00";
+//     }
+//   }
+//   const timerInterval = setInterval(updateTimer, 1000);
+//   updateTimer();
+// }
+//----------------------------------------------------------------------------------------------------------------------------
+
+//Дата
+// function formatDate(date) {
+//   const day = date.getDate().toString().padStart(2, "0");
+//   const month = (date.getMonth() + 1).toString().padStart(2, "0");
+//   const year = date.getFullYear().toString();
+//   return `${day}/${month}/${year}`;
+// }
+
+// const currentDate = new Date();
+// const elements = document.querySelectorAll(".date-now");
+// elements.forEach((element) => {
+//   element.textContent = formatDate(currentDate);
+// });
+//----------------------------------------------------------------------------------------------------------------------------
+
+//Скролл
+// document.addEventListener("DOMContentLoaded", function () {
+//   const myHref = "form-wrapper";
+//   const lastForm = document.querySelector(`#${myHref}`);
+//   const allLinks = document.querySelectorAll("a");
+//   const elemsForScroll = document.querySelectorAll(".my-scroll");
+//   const stylesForBehavior = `<style>html { scroll-behavior: smooth; }</style>`;
+//   document.body.insertAdjacentHTML("beforeend", stylesForBehavior);
+//   [...allLinks, ...elemsForScroll]?.forEach((link) => {
+//     if (link.tagName === "A" || link.hasAttribute("href")) {
+//       link.href = `#${myHref}`;
+//     }
+//     if (link.tagName !== "A") {
+//       link.style.cursor = "pointer";
+//     }
+//     link.addEventListener("click", function (e) {
+//       e.preventDefault();
+//       const targetPosition =
+//         lastForm.getBoundingClientRect().top + window.scrollY;
+//       const windowHeight = window.innerHeight;
+//       const targetHeight = lastForm.offsetHeight;
+//       const scrollToPosition =
+//         targetPosition - windowHeight + targetHeight + 60;
+//       window.scrollTo({ top: scrollToPosition, behavior: "smooth" });
+//     });
+//   });
+// });
+//----------------------------------------------------------------------------------------------------------------------------
+
+//Валидация
+// document.addEventListener("DOMContentLoaded", function () {
+//   const ssElements = document.querySelectorAll(".ss");
+//   const ppElements = document.querySelectorAll(".pp");
+//   /* Устанавливаем мин и макс длину номер, в рамках этого диапозона кнопка будет рабочей */
+//   const minLengthNumber = 7;
+//   const maxlengthNumber = 15;
+//   /* код страны */
+//   const countryCode = "+39";
+//   /* Валидация инпутов */
+//   ssElements.forEach((el) => {
+//     el.addEventListener("input", () => {
+//       el.value = el.value.replace(/[^A-Za-zñÑáéíóúÁÉÍÓÚüÜ\s.]/g, "");
+//     });
+//   });
+//   ppElements.forEach((element) => {
+//     let isCodeAdded = false;
+//     let isFisrtInput = true;
+//     element.addEventListener("input", () => {
+//       let firstSymbol;
+//       if (isFisrtInput) {
+//         firstSymbol = element.value.replace(/[^0-9\.]/g, "");
+//       }
+//       element.value = "+" + element.value.replace(/[^0-9\.]/g, "");
+//       if (!isCodeAdded && element.value.length >= 1) {
+//         if (isFisrtInput) {
+//           element.value = countryCode + firstSymbol;
+//           isFisrtInput = false;
+//         } else {
+//           element.value = countryCode;
+//         }
+//         isCodeAdded = true; /* указываем длинну кода тсраны, надо чтобы было меньше длины кода, считая + */
+//       } else if (element.value.length < countryCode.length) {
+//         element.value = "";
+//         isCodeAdded = false;
+//         isFisrtInput = true;
+//       }
+//     });
+//   });
+//   /* Обрабатываем кнопки */ const submitButtons = document.querySelectorAll(
+//     'button[type="submit"]'
+//   );
+//   submitButtons.forEach((btn) => {
+//     btn.style.opacity = "0.5";
+//   });
+//   submitButtons.forEach((button, index) => {
+//     const phoneInput = ppElements[index];
+//     button.disabled = true;
+//     phoneInput.addEventListener("input", () => {
+//       if (
+//         phoneInput.value.length >= minLengthNumber &&
+//         phoneInput.value.length <= maxlengthNumber
+//       ) {
+//         button.disabled = false;
+//         button.style.opacity = "1";
+//       } else {
+//         button.disabled = true;
+//         button.style.opacity = "0.5";
+//       }
+//     });
+//   });
+// });
