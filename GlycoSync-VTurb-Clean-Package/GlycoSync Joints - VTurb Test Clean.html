@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html class="page" lang="en">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <title>GlycoSync Joints - VTurb Clean Test</title>
+    <link rel="stylesheet" href="./GlycoSync Joints_files/style.css">
+    
+    <style>
+        .video-wrapper {
+            margin: 20px auto;
+            max-width: 900px;
+            position: relative;
+            width: 100%;
+            background: #f0f0f0;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        
+        .section-form.none {
+            display: none;
+        }
+        
+        .section-form {
+            padding: 20px;
+            margin: 20px auto;
+            max-width: 600px;
+            background: #f9f9f9;
+            border-radius: 10px;
+            text-align: center;
+            border: 2px solid #4CAF50;
+        }
+        
+        .button-form {
+            background: #ff6b35;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 10px;
+        }
+        
+        .button-form:hover {
+            background: #e55a2b;
+        }
+        
+        /* 调试面板样式 */
+        .debug-panel {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            background: rgba(0,0,0,0.9);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 12px;
+            max-width: 350px;
+            max-height: 400px;
+            overflow-y: auto;
+            z-index: 9999;
+            font-family: monospace;
+        }
+        
+        .debug-panel h4 {
+            margin: 0 0 10px 0;
+            color: #4CAF50;
+        }
+        
+        .debug-log {
+            background: #1a1a1a;
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 10px;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        
+        .test-buttons {
+            position: fixed;
+            bottom: 10px;
+            right: 10px;
+            z-index: 9998;
+        }
+        
+        .test-btn {
+            display: block;
+            margin: 5px 0;
+            padding: 8px 12px;
+            background: #007cba;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+        
+        .test-btn:hover {
+            background: #005a8b;
+        }
+    </style>
+</head>
+
+<body class="page__body">
+    <!-- 调试面板 -->
+    <div class="debug-panel">
+        <h4>🔧 VTurb SmartPlayer 调试面板</h4>
+        <div>
+            <strong>播放器状态:</strong> <span id="playerStatus">等待加载...</span><br>
+            <strong>内部Video:</strong> <span id="videoStatus">未找到</span><br>
+            <strong>事件监听:</strong> <span id="eventsStatus">设置中...</span><br>
+            <strong>产品区域:</strong> <span id="formStatus">隐藏</span>
+        </div>
+        <div class="debug-log" id="debugLog">
+            <div>🚀 调试日志开始...</div>
+        </div>
+    </div>
+
+    <!-- 测试按钮 -->
+    <div class="test-buttons">
+        <button class="test-btn" onclick="testVideoEnd()">🧪 测试视频结束</button>
+        <button class="test-btn" onclick="clearLog()">🗑️ 清空日志</button>
+        <button class="test-btn" onclick="checkPlayer()">🔍 检查播放器</button>
+    </div>
+
+    <!-- 顶部导航 -->
+    <div class="wiget-container">
+        <div class="logo-wrapper">
+            <img src="./GlycoSync Joints_files/logo-univision-color.49f6b4c4450cea582fa78cbc00dee7d8.1732036876427.svg" alt="Logo" loading="lazy" onerror="this.style.display='none'">
+        </div>
+        <div class="wget-text" id="news">ÚLTIMAS NOTICIAS</div>
+    </div>
+
+    <main class="main">
+        <h1 style="text-align: center; margin: 20px 0;">GlycoSync Joints - VTurb Clean Test</h1>
+        
+        <!-- 只有VTurb SmartPlayer -->
+        <div class="video-wrapper">
+            <h3 style="text-align: center; margin-bottom: 15px;">📺 VTurb SmartPlayer</h3>
+            <vturb-smartplayer id="vid-68d165c445c8cacc5415c027" style="display: block; margin: 0 auto; width: 100%; max-width: 800px;"></vturb-smartplayer>
+        </div>
+
+        <!-- 产品购买部分 - 视频结束后显示 -->
+        <section class="section-form none" id="productSection">
+            <div class="div-section-form">
+                <h2>🎉 ¡Video Terminado! ¡Descubre GlycoSync Joints!</h2>
+                
+                <div style="margin: 20px 0;">
+                    <img src="./GlycoSync Joints_files/money-back.png" alt="Garantía" style="max-width: 200px;" loading="lazy" onerror="this.style.display='none'">
+                </div>
+                
+                <div style="font-size: 24px; color: #ff6b35; font-weight: bold; margin: 20px 0;">
+                    Precio Especial: $39.99
+                </div>
+                
+                <button class="button-form" onclick="alert('¡Función de compra activada!')">
+                    <strong>CÓMPRALO CON DESCUENTO</strong>
+                </button>
+                
+                <div style="margin-top: 20px; font-size: 14px; color: #666;">
+                    ✓ Garantía de 30 días<br>
+                    ✓ Envío gratuito<br>
+                    ✓ Soporte 24/7
+                </div>
+            </div>
+        </section>
+
+        <!-- 简化的评论区 -->
+        <div class="reviews-container" style="margin-top: 30px;">
+            <h2>💬 Comentarios de Usuarios</h2>
+            <div class="review">
+                <div class="review-header">
+                    <img src="./GlycoSync Joints_files/comm1.jpeg" alt="Usuario" loading="lazy" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTAiIGhlaWdodD0iNTAiIHZpZXdCb3g9IjAgMCA1MCA1MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjUiIGZpbGw9IiNjY2MiLz4KPHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTEyIDEyQzE0LjIwOTEgMTIgMTYgMTAuMjA5MSAxNiA4QzE2IDUuNzkwODYgMTQuMjA5MSA0IDEyIDRDOS43OTA4NiA0IDggNS43OTA4NiA4IDhDOCAxMC4yMDkxIDkuNzkwODYgMTIgMTIgMTJaIiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNMTIgMTRDOC42ODYyOSAxNCA2IDE2LjY4NjMgNiAyMFYyMkgxOFYyMEMxOCAxNi42ODYzIDE1LjMxMzcgMTQgMTIgMTRaIiBmaWxsPSJ3aGl0ZSIvPgo8L3N2Zz4KPC9zdmc+'">
+                    <div>
+                        <h4>María González</h4>
+                        <div>⭐⭐⭐⭐⭐ Hace 2 días</div>
+                    </div>
+                </div>
+                <div class="review-content">
+                    <p>¡Increíble producto! GlycoSync Joints realmente funciona. Mis articulaciones se sienten mucho mejor.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- VTurb SmartPlayer Script -->
+    <script type="text/javascript">
+        var s=document.createElement("script"); 
+        s.src="https://scripts.converteai.net/66204954-a0b5-4ebe-9c90-44ecce3f4aa9/players/68d165c445c8cacc5415c027/v4/player.js"; 
+        s.async=true;
+        document.head.appendChild(s);
+        
+        console.log("📺 VTurb SmartPlayer script loaded");
+    </script>
+
+    <!-- 清理版本的控制脚本 -->
+    <script>
+        // 调试功能
+        const debugLog = document.getElementById('debugLog');
+        const playerStatus = document.getElementById('playerStatus');
+        const videoStatus = document.getElementById('videoStatus');
+        const eventsStatus = document.getElementById('eventsStatus');
+        const formStatus = document.getElementById('formStatus');
+        const sectionForm = document.getElementById('productSection');
+
+        function log(message) {
+            const time = new Date().toLocaleTimeString();
+            console.log(message);
+            debugLog.innerHTML += `<div>${time}: ${message}</div>`;
+            debugLog.scrollTop = debugLog.scrollHeight;
+        }
+
+        function updateStatus(element, status, color = 'white') {
+            element.textContent = status;
+            element.style.color = color;
+        }
+
+        function testVideoEnd() {
+            log("🧪 手动测试视频结束功能");
+            handleVideoEnd();
+        }
+
+        function clearLog() {
+            debugLog.innerHTML = '<div>🗑️ 日志已清空</div>';
+        }
+
+        function checkPlayer() {
+            const player = document.querySelector('vturb-smartplayer');
+            if (player) {
+                log(`🔍 播放器检查: 找到 ${player.tagName} (ID: ${player.id})`);
+                const video = player.querySelector('video');
+                if (video) {
+                    log(`📺 内部video: 找到，时长 ${video.duration || 'unknown'}秒`);
+                } else {
+                    log("📺 内部video: 未找到");
+                }
+            } else {
+                log("❌ 播放器检查: 未找到VTurb播放器");
+            }
+        }
+
+        function handleVideoEnd() {
+            log("🎉 视频播放结束处理函数被调用");
+            if (sectionForm) {
+                sectionForm.classList.remove("none");
+                updateStatus(formStatus, "显示", "#4CAF50");
+                sectionForm.scrollIntoView({
+                    behavior: "smooth",
+                    block: "center"
+                });
+                log("✅ 产品购买部分已显示并滚动");
+            } else {
+                log("❌ 找不到产品购买部分");
+            }
+        }
+
+        // 等待VTurb播放器
+        function waitForPlayer() {
+            const player = document.querySelector('vturb-smartplayer');
+            if (player) {
+                log(`✅ 找到VTurb播放器: ${player.id}`);
+                updateStatus(playerStatus, "已加载", "#4CAF50");
+                setupPlayerEvents(player);
+            } else {
+                log("⏳ 等待VTurb播放器加载...");
+                setTimeout(waitForPlayer, 1000);
+            }
+        }
+
+        function setupPlayerEvents(player) {
+            log("🔧 设置播放器事件监听器");
+            updateStatus(eventsStatus, "设置中...", "yellow");
+
+            // 多种事件监听方法
+            const events = ['ended', 'smartplayer-ended', 'vturb-ended'];
+            events.forEach(eventType => {
+                player.addEventListener(eventType, () => {
+                    log(`📺 ${eventType} 事件触发`);
+                    handleVideoEnd();
+                });
+            });
+
+            // 查找内部video
+            let attempts = 0;
+            const findVideo = () => {
+                attempts++;
+                const video = player.querySelector('video') || 
+                             (player.shadowRoot && player.shadowRoot.querySelector('video'));
+                
+                if (video) {
+                    log(`✅ 找到内部video (尝试${attempts}次)`);
+                    updateStatus(videoStatus, "已找到", "#4CAF50");
+                    
+                    video.addEventListener('ended', () => {
+                        log("📺 内部video ended事件触发");
+                        handleVideoEnd();
+                    });
+
+                    video.addEventListener('loadedmetadata', () => {
+                        const duration = Math.floor(video.duration || 0);
+                        log(`📊 视频时长: ${duration}秒`);
+                    });
+
+                    video.addEventListener('play', () => log("▶️ 开始播放"));
+                    video.addEventListener('pause', () => log("⏸️ 暂停"));
+                    
+                } else if (attempts < 10) {
+                    setTimeout(findVideo, 2000);
+                } else {
+                    log("⚠️ 无法找到内部video元素");
+                    updateStatus(videoStatus, "未找到", "orange");
+                }
+            };
+
+            setTimeout(findVideo, 1000);
+
+            // 全局消息监听
+            window.addEventListener('message', (event) => {
+                if (event.data && event.data.type) {
+                    log(`📨 收到消息: ${event.data.type}`);
+                    if (event.data.type.includes('ended')) {
+                        handleVideoEnd();
+                    }
+                }
+            });
+
+            updateStatus(eventsStatus, "已设置", "#4CAF50");
+            log("✅ 所有事件监听器设置完成");
+        }
+
+        // 开始初始化
+        log("🚀 开始初始化VTurb SmartPlayer集成");
+        
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', waitForPlayer);
+        } else {
+            waitForPlayer();
+        }
+
+        // DOM变化观察器
+        const observer = new MutationObserver((mutations) => {
+            mutations.forEach((mutation) => {
+                mutation.addedNodes.forEach((node) => {
+                    if (node.tagName === 'VTURB-SMARTPLAYER') {
+                        log("🎬 检测到新的VTurb播放器");
+                        setupPlayerEvents(node);
+                    } else if (node.tagName === 'VIDEO') {
+                        log("🎬 检测到新的video元素");
+                        node.addEventListener('ended', handleVideoEnd);
+                    }
+                });
+            });
+        });
+
+        observer.observe(document.body, { childList: true, subtree: true });
+        log("👀 DOM观察器已启动");
+    </script>
+</body>
+</html>
