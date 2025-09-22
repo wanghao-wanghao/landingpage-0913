@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html class="page" lang="en">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <title>GlycoSync Joints - 定时器备用版</title>
+    <link rel="stylesheet" href="./GlycoSync Joints_files/style.css">
+    <style>
+        .timer-controls {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            background: rgba(0,0,0,0.8);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 12px;
+            z-index: 9999;
+            max-width: 300px;
+        }
+        
+        .timer-button {
+            background: #ff6b35;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 3px;
+            font-size: 11px;
+        }
+        
+        .timer-button:hover {
+            background: #e55a2b;
+        }
+        
+        .section-form.none {
+            display: none;
+        }
+        
+        .section-form {
+            padding: 20px;
+            margin: 20px auto;
+            max-width: 600px;
+            background: #f9f9f9;
+            border: 3px solid #4CAF50;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .video-timer {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 14px;
+            z-index: 1000;
+        }
+    </style>
+</head>
+
+<body class="page__body">
+    <!-- 定时器控制面板 -->
+    <div class="timer-controls">
+        <h4 style="margin: 0 0 10px 0; color: #4CAF50;">⏰ 定时器控制</h4>
+        <div>
+            <strong>视频时长:</strong> <span id="videoDuration">检测中...</span><br>
+            <strong>播放时间:</strong> <span id="currentTime">00:00</span><br>
+            <strong>状态:</strong> <span id="playerState">等待中...</span>
+        </div>
+        <div style="margin-top: 10px;">
+            <button class="timer-button" onclick="setTimer(60)">60秒后显示</button>
+            <button class="timer-button" onclick="setTimer(120)">2分钟后显示</button>
+            <button class="timer-button" onclick="setTimer(180)">3分钟后显示</button><br>
+            <button class="timer-button" onclick="setTimer(300)">5分钟后显示</button>
+            <button class="timer-button" onclick="showProductNow()">立即显示</button>
+            <button class="timer-button" onclick="cancelTimer()">取消定时器</button>
+        </div>
+        <div id="timerStatus" style="margin-top: 10px; font-size: 11px;"></div>
+    </div>
+
+    <!-- 保留完整的原始页面结构 -->
+    <div class="sc-e071ja-0 eGNBgw">
+        <div data-element-name="GlobalNav" class="sc-r8hh2y-0 bZJuqQ">
+            <ul itemscope="" itemtype="#smartplayer" role="menu" class="sc-r8hh2y-1 jNcKZT">
+                <li itemprop="name" role="menuitem" class="sc-r8hh2y-2 jDNdVt">
+                    <p itemprop="url" title="Univision" data-name="Univision" href="#smartplayer" class="sc-r8hh2y-3 bZLwci uvs-font-c-bold">Univision</p>
+                </li>
+                <li itemprop="name" role="menuitem" class="sc-r8hh2y-2 jDNdVt">
+                    <p itemprop="url" title="Noticias" data-name="Noticias" href="#smartplayer" class="sc-r8hh2y-3 bZLwci uvs-font-c-bold active">Noticias</p>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <main class="main">
+        <section class="section-title">
+            <div class="label-title"><span>●</span> <span>LIVEBLOG</span></div>
+            <div class="main__title">El Secreto de Elon Musk para Reiniciar las Articulaciones con Bioingeniería: ¡Dolor Eliminado, Cartílago Regenerado, 150,000 Usuarios No Pueden Estar Equivocados!</div>
+            <div class="main__descr red-text">Reconstruye el cartílago y elimina el dolor articular en solo 14 días—mira el video ahora, antes de que la Gran Farmacéutica lo borre de la web.</div>
+        </section>
+
+        <!-- 视频区域 -->
+        <div class="video-wrapper" style="position: relative;">
+            <div class="video-timer" id="videoTimer">⏱️ 00:00 / --:--</div>
+            <div id="smartplayer" style="position: relative; width: 100%; padding: 56.25% 0px 0px; opacity: 1;">
+                <div class="smartplayer-content">
+                    <div class="smartplayer-video-wrap">
+                        <vturb-smartplayer id="vid-68d165c445c8cacc5415c027" style="display: block; margin: 0 auto; width: 100%; height: 100%;"></vturb-smartplayer>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 产品购买部分 - 初始隐藏 -->
+        <section class="section-form none" id="productSection">
+            <div class="div-section-form">
+                <h2 style="color: #4CAF50;">🎉 ¡Video Completado! ¡Oferta Especial Activada!</h2>
+                <p style="font-size: 18px; margin: 20px 0;">
+                    Ahora que has visto el video completo, puedes acceder a nuestra oferta especial de GlycoSync Joints.
+                </p>
+                
+                <div style="margin: 20px 0;">
+                    <img src="./GlycoSync Joints_files/money-back.png" alt="Garantía de devolución" style="max-width: 200px;" onerror="this.style.display='none'">
+                </div>
+                
+                <div style="font-size: 28px; color: #ff6b35; font-weight: bold; margin: 20px 0; text-shadow: 1px 1px 2px rgba(0,0,0,0.3);">
+                    Precio Especial: $39.99
+                    <div style="font-size: 16px; text-decoration: line-through; color: #999;">Precio Regular: $79.99</div>
+                </div>
+                
+                <button style="background: linear-gradient(45deg, #ff6b35, #ff8c42); color: white; padding: 20px 40px; border: none; border-radius: 10px; font-size: 20px; font-weight: bold; cursor: pointer; box-shadow: 0 4px 8px rgba(0,0,0,0.3); margin: 10px;" onclick="alert('¡Redirigiendo a la página de compra!')">
+                    <strong>🛒 COMPRAR AHORA CON 50% DE DESCUENTO</strong>
+                </button>
+                
+                <div style="margin-top: 20px; font-size: 14px; color: #666; line-height: 1.6;">
+                    ✅ Garantía de devolución de 30 días<br>
+                    ✅ Envío gratuito a todo el mundo<br>
+                    ✅ Soporte al cliente 24/7<br>
+                    ✅ Ingredientes 100% naturales<br>
+                    ⏰ <strong style="color: #ff6b35;">Oferta válida por tiempo limitado</strong>
+                </div>
+            </div>
+        </section>
+
+        <!-- 保留用户评论区域 -->
+        <div class="reviews-container" style="margin-top: 40px;">
+            <h2>💬 Testimonios de Usuarios Reales</h2>
+            
+            <div class="review">
+                <div class="review-header">
+                    <img src="./GlycoSync Joints_files/comm1.jpeg" alt="Usuario" loading="lazy" onerror="this.style.display='none'">
+                    <div>
+                        <h4>María González</h4>
+                        <div>⭐⭐⭐⭐⭐ Hace 2 días</div>
+                    </div>
+                </div>
+                <div class="review-content">
+                    <p>¡Increíble! Después de usar GlycoSync Joints por solo 3 semanas, el dolor en mis rodillas ha disminuido significativamente. Puedo caminar sin molestias nuevamente.</p>
+                </div>
+            </div>
+
+            <div class="review">
+                <div class="review-header">
+                    <img src="./GlycoSync Joints_files/comm2.jpeg" alt="Usuario" loading="lazy" onerror="this.style.display='none'">
+                    <div>
+                        <h4>Carlos Rodríguez</h4>
+                        <div>⭐⭐⭐⭐⭐ Hace 1 semana</div>
+                    </div>
+                </div>
+                <div class="review-content">
+                    <p>Como deportista, siempre he tenido problemas con mis articulaciones. Este producto me ha devuelto la movilidad que había perdido. Lo recomiendo 100%.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- VTurb SmartPlayer Script -->
+    <script type="text/javascript">
+        var s=document.createElement("script"); 
+        s.src="https://scripts.converteai.net/66204954-a0b5-4ebe-9c90-44ecce3f4aa9/players/68d165c445c8cacc5415c027/v4/player.js"; 
+        s.async=true;
+        document.head.appendChild(s);
+    </script>
+
+    <!-- 定时器和事件检测脚本 -->
+    <script>
+        const productSection = document.getElementById('productSection');
+        const videoDuration = document.getElementById('videoDuration');
+        const currentTimeDisplay = document.getElementById('currentTime');
+        const playerState = document.getElementById('playerState');
+        const timerStatus = document.getElementById('timerStatus');
+        const videoTimer = document.getElementById('videoTimer');
+        
+        let timerInterval = null;
+        let productShown = false;
+        let videoStartTime = null;
+        let estimatedDuration = null;
+        
+        function showProduct() {
+            if (productShown) return;
+            productShown = true;
+            
+            console.log("🎉 显示产品购买部分");
+            productSection.classList.remove('none');
+            productSection.scrollIntoView({
+                behavior: 'smooth',
+                block: 'center'
+            });
+            
+            playerState.textContent = "✅ 产品部分已显示";
+            timerStatus.textContent = "✅ 成功显示产品部分！";
+            
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+        }
+        
+        function setTimer(seconds) {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+            }
+            
+            productShown = false;
+            productSection.classList.add('none');
+            
+            let countdown = seconds;
+            timerStatus.textContent = `⏰ ${countdown}秒后显示产品部分`;
+            
+            timerInterval = setInterval(() => {
+                countdown--;
+                timerStatus.textContent = `⏰ ${countdown}秒后显示产品部分`;
+                
+                if (countdown <= 0) {
+                    showProduct();
+                    clearInterval(timerInterval);
+                    timerInterval = null;
+                }
+            }, 1000);
+            
+            console.log(`⏰ 设置${seconds}秒定时器`);
+        }
+        
+        function showProductNow() {
+            console.log("🚀 立即显示产品部分");
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+            showProduct();
+        }
+        
+        function cancelTimer() {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+                timerStatus.textContent = "❌ 定时器已取消";
+                console.log("❌ 定时器已取消");
+            }
+        }
+        
+        function formatTime(seconds) {
+            const mins = Math.floor(seconds / 60);
+            const secs = Math.floor(seconds % 60);
+            return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+        }
+        
+        function updateVideoTimer() {
+            if (videoStartTime) {
+                const elapsed = (Date.now() - videoStartTime) / 1000;
+                const elapsedStr = formatTime(elapsed);
+                const durationStr = estimatedDuration ? formatTime(estimatedDuration) : '--:--';
+                videoTimer.textContent = `⏱️ ${elapsedStr} / ${durationStr}`;
+                currentTimeDisplay.textContent = elapsedStr;
+                
+                // 如果接近预估结束时间，自动显示产品部分
+                if (estimatedDuration && elapsed >= estimatedDuration - 5) {
+                    console.log("📺 视频接近结束，自动显示产品部分");
+                    showProduct();
+                }
+            }
+        }
+        
+        // 等待播放器加载
+        function waitForPlayer() {
+            const player = document.querySelector('vturb-smartplayer');
+            
+            if (player) {
+                console.log("✅ VTurb播放器已找到");
+                playerState.textContent = "✅ 播放器已加载";
+                setupEventListeners(player);
+                
+                // 开始视频计时
+                videoStartTime = Date.now();
+                setInterval(updateVideoTimer, 1000);
+                
+            } else {
+                console.log("⏳ 等待播放器加载...");
+                playerState.textContent = "⏳ 等待播放器...";
+                setTimeout(waitForPlayer, 1000);
+            }
+        }
+        
+        function setupEventListeners(player) {
+            console.log("🔧 设置事件监听器");
+            
+            // 尝试所有可能的事件
+            const events = ['ended', 'complete', 'finish', 'vturb:ended', 'smartplayer:ended'];
+            events.forEach(event => {
+                player.addEventListener(event, () => {
+                    console.log(`📺 ${event} 事件触发`);
+                    showProduct();
+                });
+            });
+            
+            // 查找内部video元素
+            setTimeout(() => {
+                const video = player.querySelector('video') || 
+                             (player.shadowRoot && player.shadowRoot.querySelector('video'));
+                
+                if (video) {
+                    console.log("✅ 找到内部video元素");
+                    
+                    video.addEventListener('ended', () => {
+                        console.log("📺 内部video ended事件");
+                        showProduct();
+                    });
+                    
+                    video.addEventListener('loadedmetadata', () => {
+                        estimatedDuration = Math.floor(video.duration);
+                        videoDuration.textContent = `${estimatedDuration}秒`;
+                        console.log(`📊 检测到视频时长: ${estimatedDuration}秒`);
+                        
+                        // 自动设置定时器（视频时长的95%）
+                        if (estimatedDuration > 30) {
+                            const autoTimer = Math.floor(estimatedDuration * 0.95);
+                            setTimer(autoTimer);
+                            console.log(`⏰ 自动设置${autoTimer}秒定时器（视频时长的95%）`);
+                        }
+                    });
+                    
+                    video.addEventListener('play', () => {
+                        console.log("▶️ 视频开始播放");
+                        videoStartTime = Date.now();
+                        playerState.textContent = "▶️ 正在播放";
+                    });
+                    
+                } else {
+                    console.log("⚠️ 未找到内部video元素，建议手动设置定时器");
+                    playerState.textContent = "⚠️ 建议手动设置定时器";
+                    videoDuration.textContent = "未检测到";
+                }
+            }, 3000);
+        }
+        
+        // 全局消息监听
+        window.addEventListener('message', function(event) {
+            if (event.data && typeof event.data === 'object') {
+                console.log("📨 收到消息:", event.data);
+                
+                if (event.data.type && event.data.type.includes('end')) {
+                    console.log("📺 通过消息检测到视频结束");
+                    showProduct();
+                }
+            }
+        });
+        
+        // 开始初始化
+        console.log("🚀 定时器备用版本启动");
+        playerState.textContent = "🚀 初始化中...";
+        timerStatus.textContent = "等待播放器加载或手动设置定时器";
+        
+        waitForPlayer();
+        
+        // 提供默认的备用定时器选项
+        setTimeout(() => {
+            if (!productShown && !timerInterval) {
+                timerStatus.textContent = "💡 提示: 如果视频已开始播放，请根据视频长度手动设置定时器";
+            }
+        }, 10000);
+    </script>
+</body>
+</html>
