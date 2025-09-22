@@ -3,41 +3,109 @@ const sectionForm = document.querySelector(".section-form");
 //тут указываем на какой секунде нужна форма
 const timing = 1275;
 
-let video = document.querySelector("video");
+let video = null;
+let smartPlayer = null;
 
-if (video) {
-  console.log("video найден при загрузке:", video);
-  setupVideoEvents(video);
-} else {
+// 查找VTurb SmartPlayer
+function findSmartPlayer() {
+  smartPlayer = document.querySelector("vturb-smartplayer");
+  if (smartPlayer) {
+    console.log("VTurb SmartPlayer найден:", smartPlayer);
+    setupSmartPlayerEvents(smartPlayer);
+    return true;
+  }
+  return false;
+}
+
+// 查找普通video标签
+function findVideo() {
+  video = document.querySelector("video");
+  if (video) {
+    console.log("video найден при загрузке:", video);
+    setupVideoEvents(video);
+    return true;
+  }
+  return false;
+}
+
+// 初始查找
+if (!findSmartPlayer() && !findVideo()) {
+  // 如果都没找到，使用观察器等待元素加载
   const observer = new MutationObserver(function (mutationsList) {
     mutationsList.forEach(function (mutation) {
       if (mutation.type === "childList") {
         mutation.addedNodes.forEach(function (node) {
-          // Проверяем, является ли добавленный элемент тегом VIDEO
-          if (node.tagName === "VIDEO") {
+          // 检查VTurb SmartPlayer
+          if (node.tagName === "VTURB-SMARTPLAYER") {
+            console.log("VTurb SmartPlayer было добавлено:", node);
+            smartPlayer = node;
+            setupSmartPlayerEvents(smartPlayer);
+            observer.disconnect(); // 停止观察
+          }
+          // 检查普通video标签
+          else if (node.tagName === "VIDEO") {
             console.log("video было добавлено:", node);
             video = node;
             setupVideoEvents(video);
+            observer.disconnect(); // 停止观察
           }
         });
       }
     });
   });
 
-  // Указываем, что наблюдать за добавлением элементов на всей странице (включая поддеревья)
+  // 观察整个页面的变化
   observer.observe(document.body, { childList: true, subtree: true });
 }
 
+// 为普通video标签设置事件
 function setupVideoEvents(video) {
   video.addEventListener("ended", handleVideoEnd);
 }
 
-function handleVideoEnd() {
-  sectionForm.classList.remove("none");
-  sectionForm.scrollIntoView({
-    behavior: "smooth",
-    block: "center",
+// 为VTurb SmartPlayer设置事件
+function setupSmartPlayerEvents(player) {
+  console.log("设置SmartPlayer事件监听器");
+  
+  // 方法1: 监听SmartPlayer的自定义事件
+  player.addEventListener('ended', handleVideoEnd);
+  player.addEventListener('smartplayer-ended', handleVideoEnd);
+  
+  // 方法2: 定期检查播放状态
+  let checkInterval = setInterval(() => {
+    // 查找SmartPlayer内部的video元素
+    const internalVideo = player.querySelector('video') || player.shadowRoot?.querySelector('video');
+    if (internalVideo) {
+      console.log("找到SmartPlayer内部video元素");
+      internalVideo.addEventListener('ended', handleVideoEnd);
+      clearInterval(checkInterval);
+    }
+  }, 1000);
+  
+  // 方法3: 使用全局SmartPlayer API (如果可用)
+  if (window.smartplayer && window.smartplayer.on) {
+    window.smartplayer.on('ended', handleVideoEnd);
+  }
+  
+  // 方法4: 监听ConvertAI的全局事件
+  window.addEventListener('message', function(event) {
+    if (event.data && event.data.type === 'smartplayer-ended') {
+      handleVideoEnd();
+    }
   });
+}
+
+function handleVideoEnd() {
+  console.log("视频播放结束，显示产品购买部分");
+  if (sectionForm) {
+    sectionForm.classList.remove("none");
+    sectionForm.scrollIntoView({
+      behavior: "smooth",
+      block: "center",
+    });
+  } else {
+    console.error("找不到.section-form元素");
+  }
 }
 
 // video.addEventListener("timeupdate", function () {
