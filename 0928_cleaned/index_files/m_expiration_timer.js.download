@@ -30,7 +30,7 @@
       this.element = element;
       
       // LocalStorage removed - always use initial time
-      // this.loadFromStorage();
+      this.loadFromStorage();
       
       // Отображаем начальное время
       this.updateDisplay();

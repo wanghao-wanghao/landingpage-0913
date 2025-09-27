@@ -33,6 +33,6 @@ function stopTimer() {
 }
 
 // Start the timer
-startTimer();})
+startTimer();
 
-(window);
+})(window);

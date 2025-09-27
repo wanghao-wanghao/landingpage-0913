@@ -269,7 +269,7 @@
     location.reload();
   });
 
-  document.addEventListener("memoryStorageChanged", (e) => {
+  document.addEventListener("localStorageChanged", (e) => {
     if (e.detail.moduleName === "flow") {
       devtoolsFlowSelector.value = e.detail?.data?.currentFlow?.id;
       CalcFlowStepsOptions(e.detail?.data?.currentFlow?.id);

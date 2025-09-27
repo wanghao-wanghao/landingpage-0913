@@ -28,8 +28,8 @@
     }
   };
 
-  // LocalStorage removed - using memoryStorageChanged event
-  document.addEventListener("memoryStorageChanged", (e) => {
+  // LocalStorage removed - using localStorageChanged event (kept same name for compatibility)
+  document.addEventListener("localStorageChanged", (e) => {
     if (e.detail.moduleName === "flow") {
       const currentStep = e.detail?.data?.currentStep;
 

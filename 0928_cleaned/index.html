@@ -1264,17 +1264,11 @@
       const s_kw = (k) => {
         return `__${window.__landing_settings.landing_id}_${k}`;
       };
-      const alreadyOpened = localStorage.getItem(s_kw("cart_opened"));
-      if (alreadyOpened) return;
-
-      localStorage.setItem(s_kw("cart_opened"), "true");
-
-      fetch(
-        "/api/v1/trigger/conversion/" +
-          aio.visit.uuid +
-          "/bae36ece-da4f-4f7d-b45f-f3720d24b035?unique=" +
-          aio.visit.uuid
-      );
+      // LocalStorage and tracking API removed
+      // const alreadyOpened = localStorage.getItem(s_kw("cart_opened"));
+      // if (alreadyOpened) return;
+      // localStorage.setItem(s_kw("cart_opened"), "true");
+      // Tracking API call removed
     });
   });
 </script>

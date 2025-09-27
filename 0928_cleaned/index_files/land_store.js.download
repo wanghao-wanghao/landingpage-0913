@@ -7,7 +7,7 @@ const StoreJsonLS = (moduleName, data) => {
   window.__memory_store = window.__memory_store || {};
   window.__memory_store[kw] = {data: data};
   
-  document.dispatchEvent(new CustomEvent("memoryStorageChanged", {
+  document.dispatchEvent(new CustomEvent("localStorageChanged", {
     detail: {
       moduleName: moduleName,
       kw: kw,
