@@ -1,0 +1,223 @@
+((w) => {
+  const land_store = w.__landing_store;
+  const land_settings = w.__landing_settings;
+  const land_tools = w.__landing_tools;
+  const commonStore = land_store.commonStore;
+
+  // Функция для получения символов по языку
+  const getCharactersByLanguage = (c) => {
+    const lCountry =
+      typeof c === "string" || c instanceof String ? c.toUpperCase() : "";
+    switch (lCountry) {
+      case "AT":
+      case "CH":
+      case "DE":
+        "a-zA-ZäöüßÄÖÜẞ";
+        break;
+      case "DK":
+        "a-zA-ZäåæøÄÅÆØ";
+        break;
+      case "ES":
+        "a-zA-ZáéíñóúüÁÉÍÑÓÚÜ";
+        break;
+      case "FI":
+        "a-zA-ZäåæöøžÄÅÖŽ";
+        break;
+      case "FR":
+        "a-zA-ZàâäôéèëêïîçùûüÿæœÀÂÄÔÉÈËÊÏÎŸÇÙÛÜÆŒ";
+        break;
+      case "IT":
+        "a-zA-ZàèéìíîòóùúÀÈÉÌÍÎÒÓÙÚ";
+        break;
+      case "JP":
+        "a-zA-Z぀-ヿ㐀-䶿一-鿿豈-﫿ｦ-ﾟ";
+        break;
+      case "NO":
+        "a-zA-ZåæøüÅÆØ";
+        break;
+      case "PL":
+        "a-zA-ZąćęłńóśźżĄĆĘŁŃÓŚŹŻ";
+        break;
+      case "PT":
+        "a-zA-ZÀ-ú";
+        break;
+      case "SA":
+        "a-zA-Zء-ي٠-٩";
+        break;
+      case "SE":
+        "a-zA-ZåäöÅÄÖ";
+        break;
+      case "RU":
+        "a-zA-Za-яА-Я";
+    }
+    return "A-Za-zªµºÀ-ÖØ-öø-ˁˆ-ˑˠ-ˤˬˮͰ-ʹͶͷͺ-ͽΆΈ-ΊΌΎ-ΡΣ-ϵϷ-ҁҊ-ԧԱ-Ֆՙա-ևא-תװ-ײؠ-يٮٯٱ-ۓەۥۦۮۯۺ-ۼۿܐܒ-ܯݍ-ޥޱߊ-ߪߴߵߺࠀ-ࠕࠚࠤࠨࡀ-ࡘࢠࢢ-ࢬऄ-हऽॐक़-ॡॱ-ॷॹ-ॿঅ-ঌএঐও-নপ-রলশ-হঽৎড়ঢ়য়-ৡৰৱਅ-ਊਏਐਓ-ਨਪ-ਰਲਲ਼ਵਸ਼ਸਹਖ਼-ੜਫ਼ੲ-ੴઅ-ઍએ-ઑઓ-નપ-રલળવ-હઽૐૠૡଅ-ଌଏଐଓ-ନପ-ରଲଳଵ-ହଽଡ଼ଢ଼ୟ-ୡୱஃஅ-ஊஎ-ஐஒ-கஙசஜஞடணதந-பம-ஹௐఅ-ఌఎ-ఐఒ-నప-ళవ-హఽౘౙౠౡಅ-ಌಎ-ಐಒ-ನಪ-ಳವ-ಹಽೞೠೡೱೲഅ-ഌഎ-ഐഒ-ഺഽൎൠൡൺ-ൿඅ-ඖක-නඳ-රලව-ෆก-ะาำเ-ๆກຂຄງຈຊຍດ-ທນ-ຟມ-ຣລວສຫອ-ະາຳຽເ-ໄໆໜ-ໟༀཀ-ཇཉ-ཬྈ-ྌက-ဪဿၐ-ၕၚ-ၝၡၥၦၮ-ၰၵ-ႁႎႠ-ჅჇჍა-ჺჼ-ቈቊ-ቍቐ-ቖቘቚ-ቝበ-ኈኊ-ኍነ-ኰኲ-ኵኸ-ኾዀዂ-ዅወ-ዖዘ-ጐጒ-ጕጘ-ፚᎀ-ᎏᎠ-Ᏼᐁ-ᙬᙯ-ᙿᚁ-ᚚᚠ-ᛪᜀ-ᜌᜎ-ᜑᜠ-ᜱᝀ-ᝑᝠ-ᝬᝮ-ᝰក-ឳៗៜᠠ-ᡷᢀ-ᢨᢪᢰ-ᣵᤀ-ᤜᥐ-ᥭᥰ-ᥴᦀ-ᦫᧁ-ᧇᨀ-ᨖᨠ-ᩔᪧᬅ-ᬳᭅ-ᭋᮃ-ᮠᮮᮯᮺ-ᯥᰀ-ᰣᱍ-ᱏᱚ-ᱽᳩ-ᳬᳮ-ᳱᳵᳶᴀ-ᶿḀ-ἕἘ-Ἕἠ-ὅὈ-Ὅὐ-ὗὙὛὝὟ-ώᾀ-ᾴᾶ-ᾼιῂ-ῄῆ-ῌῐ-ΐῖ-Ίῠ-Ῥῲ-ῴῶ-ῼⁱⁿₐ-ₜℂℇℊ-ℓℕℙ-ℝℤΩℨK-ℭℯ-ℹℼ-ℿⅅ-ⅉⅎↃↄⰀ-Ⱞⰰ-ⱞⱠ-ⳤⳫ-ⳮⳲⳳⴀ-ⴥⴧⴭⴰ-ⵧⵯⶀ-ⶖⶠ-ⶦⶨ-ⶮⶰ-ⶶⶸ-ⶾⷀ-ⷆⷈ-ⷎⷐ-ⷖⷘ-ⷞⸯ々〆〱-〵〻〼ぁ-ゖゝ-ゟァ-ヺー-ヿㄅ-ㄭㄱ-ㆎㆠ-ㆺㇰ-ㇿ㐀-䶵一-鿌ꀀ-ꒌꓐ-ꓽꔀ-ꘌꘐ-ꘟꘪꘫꙀ-ꙮꙿ-ꚗꚠ-ꛥꜗ-ꜟꜢ-ꞈꞋ-ꞎꞐ-ꞓꞠ-Ɦꟸ-ꠁꠃ-ꠅꠇ-ꠊꠌ-ꠢꡀ-ꡳꢂ-ꢳꣲ-ꣷꣻꤊ-ꤥꤰ-ꥆꥠ-ꥼꦄ-ꦲꧏꨀ-ꨨꩀ-ꩂꩄ-ꩋꩠ-ꩶꩺꪀ-ꪯꪱꪵꪶꪹ-ꪽꫀꫂꫛ-ꫝꫠ-ꫪꫲ-ꫴꬁ-ꬆꬉ-ꬎꬑ-ꬖꬠ-ꬦꬨ-ꬮꯀ-ꯢ가-힣ힰ-ퟆퟋ-ퟻ豈-舘並-龎ﬀ-ﬆﬓ-ﬗיִײַ-ﬨשׁ-זּטּ-לּמּנּסּףּפּצּ-ﮱﯓ-ﴽﵐ-ﶏﶒ-ﷇﷰ-ﷻﹰ-ﹴﹶ-ﻼＡ-Ｚａ-ｚｦ-ﾾￂ-ￇￊ-ￏￒ-ￗￚ-ￜ";
+  };
+
+  // Инициализация при загрузке DOM
+  const cartPayment = document.getElementById("cartPayment");
+  // Вешаем событие на открытие корзины
+  cartPayment.addEventListener("opened", function () {
+    // Берем поле для ввода номера телефона
+    const phoneMaskedInput = land_tools.GetInputByName("phone_masked");
+
+    // Инициализируем плагин для ввода номера телефона
+    const iti = window.intlTelInput(phoneMaskedInput, {
+      allowDropdown: false,
+      initialCountry: land_settings.settings.countryCode,
+      nationalMode: false,
+      separateDialCode: true,
+    });
+
+    // Инициализируем плагин для маскирования номера телефона
+    // Чтобы можно было вводить только цифры
+    const phoneMask = IMask(phoneMaskedInput, {
+      mask: phoneMaskedInput.placeholder.replace(/\d/g, "0"),
+      lazy: false,
+    });
+
+    phoneMaskedInput.addEventListener("input", () => {
+      land_tools.GetInputByName("phone_landings").value =
+        phoneMask.unmaskedValue;
+    });
+
+    // Устанавливаем код страны в скрытое поле
+    // Берем код страны из плагина
+    const countryCodeInput = land_tools.GetInputByName("country_code_landings");
+    const dialCode = iti.getSelectedCountryData().dialCode;
+    countryCodeInput.value = dialCode;
+
+    // Устанавливаем название товара в скрытое поле
+    const productNameInput = land_tools.GetInputByName("product_name_landings");
+    productNameInput.value = commonStore.GetProductName();
+
+    // Устанавливаем изображение товара в скрытое поле
+    const productImageInput = land_tools.GetInputByName(
+      "product_image_landings"
+    );
+    productImageInput.value = commonStore.GetProductImage();
+
+    // Устанавливаем название товара в первый элемент
+    const cartPaymentOfferName = document.querySelector(
+      "#cartPaymentOfferName"
+    );
+    if (cartPaymentOfferName) {
+      cartPaymentOfferName.innerHTML = commonStore.GetProductName();
+    }
+
+    // Устанавливаем изображение товара
+    const cartPaymentOfferPhoto = document.querySelector(
+      "#cartPaymentOfferPhoto img"
+    );
+    if (cartPaymentOfferPhoto) {
+      cartPaymentOfferPhoto.src = commonStore.GetProductImage();
+    }
+
+    // Устанавливаем цены в элементы с одинаковым ID (нужно исправить дублирующиеся ID в HTML)
+    const priceElements = document.querySelectorAll(
+      "#cartPayment h3[id='cartPaymentOfferName']"
+    );
+    priceElements.forEach((element) => {
+      element.innerHTML = commonStore.GetProductNewPrice();
+    });
+
+    // ----------------------------
+    // Валидация формы
+    // ----------------------------
+    const validateInput = (input) => {
+      // Регулярное выражение для валидации email
+      const emailRegex = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+
+      // Функция для валидации имени и фамилии
+      const validateNameFamily = (val) => {
+        // Кастомное регулярное выражение для валидации имени и фамилии
+        // Берем символы по языку
+        const characters = getCharactersByLanguage(
+          land_settings.settings.countryCode
+        );
+        // Создаем регулярное выражение, так же добавляем минимальную длину
+        const n = new RegExp(`[${characters}'-\\s]{2,}$`, "i");
+
+        if (val != null) {
+          return n.test(val);
+        }
+        return false;
+      };
+
+      // Проверяем валидность поля
+      switch (input.getAttribute("name")) {
+        case "city_landings":
+          return input.value?.length >= 2;
+        case "address_landings":
+          return input.value?.length >= 4;
+        case "zip_code_landings":
+          return input.value?.length >= 2;
+        case "first_name_landings":
+          return validateNameFamily(input.value);
+        case "last_name_landings":
+          return validateNameFamily(input.value);
+        case "phone_masked":
+          return phoneMask.masked.isComplete;
+        case "email_landings":
+          return emailRegex.test(input.value);
+        default:
+          return true;
+      }
+    };
+
+    // Функция для переключения ошибки в поле
+    const toggleError = (input, value) => {
+      // Устанавливаем атрибут item-error в поле
+      input.setAttribute("item-error", value);
+
+      // Возвращаем значение
+      return value;
+    };
+
+    // Берем все поля формы
+    const inputs = cartPayment.querySelectorAll("input");
+
+    // Вешаем событие на изменение поля
+    inputs.forEach((input) => {
+      if (input.type === "hidden") return;
+
+      input.addEventListener("input", (el) => {
+        toggleError(el.target, !validateInput(el.target));
+      });
+    });
+
+    const validateForm = () => {
+      // Берем все поля формы
+      const inputs = cartPayment.querySelectorAll("input");
+
+      var hasError = false;
+      // Проверяем валидность каждого поля
+      inputs.forEach((input) => {
+        if (input.type === "hidden") return;
+
+        const isError = !validateInput(input);
+        toggleError(input, isError);
+
+        if (isError) {
+          hasError = true;
+        }
+      });
+
+      return hasError;
+    };
+
+    // Вешаем событие на отправку формы
+    const cartPaymentForm = cartPayment.querySelector("form");
+    cartPaymentForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const hasError = validateForm();
+
+      if (hasError) {
+        return;
+      }
+
+      // Отправляем форму
+      cartPaymentForm.submit();
+    });
+  });
+})(window);

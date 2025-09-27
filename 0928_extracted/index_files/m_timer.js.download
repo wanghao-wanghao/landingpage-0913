@@ -1,0 +1,42 @@
+((w) => {
+
+
+
+let timerInterval;
+let initialMinutes = 5; // Set initial minutes for countdown
+let initialSeconds = 23; // Set initial seconds for countdown
+let remainingTime = initialMinutes * 60 + initialSeconds;
+
+// Load remaining time from localStorage
+if (localStorage.getItem('remainingTime')) {
+    remainingTime = parseInt(localStorage.getItem('remainingTime'), 10);
+} else {
+    remainingTime = initialMinutes * 60 + initialSeconds;
+}
+
+function updateTimer() {
+    if (remainingTime <= 0) {
+        clearInterval(timerInterval);
+        document.querySelector('#main .__main-timer').textContent = '00:00';
+        return;
+    }
+    remainingTime -= 1;
+    localStorage.setItem('remainingTime', remainingTime.toString());
+    const minutes = String(Math.floor(remainingTime / 60)).padStart(2, '0');
+    const seconds = String(remainingTime % 60).padStart(2, '0');
+    document.querySelector('#main .__main-timer').textContent = `${minutes}:${seconds}`;
+}
+
+function startTimer() {
+    timerInterval = setInterval(updateTimer, 1000);
+}
+
+function stopTimer() {
+    clearInterval(timerInterval);
+    localStorage.removeItem('timerStartTime');
+}
+
+// Start the timer
+startTimer();})
+
+(window);

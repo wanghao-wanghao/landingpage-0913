@@ -1,0 +1,205 @@
+section#gameGiftBox {
+  width: 100%;
+  height: 100%;
+  --gift-rise: -10%;
+  --gift-size: 50%;
+}
+
+section#gameGiftBox[item-visible="false"] {
+  display: none;
+}
+
+section#gameGiftBox[item-visible="true"] {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-top: 20px;
+}
+
+#gameGiftBox>.__section-content {
+  padding: 15px;
+  width: 100%;
+  max-width: 650px;
+}
+
+#gameGiftBox .__game-wrapper {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, auto);
+  gap: 5px;
+  justify-items: center;
+  align-items: center;
+}
+
+#gameGiftBox .__game-wrapper-box {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  /* квадратные ячейки */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+#gameGiftBox .__game-wrapper-box--top {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: url(./index_files/m_gameGiftBox_top.png) no-repeat center/contain;
+  z-index: 2;
+  transition: transform 0.5s ease-out, opacity 0.5s ease-out;
+}
+
+#gameGiftBox .__game-wrapper-box--top.lifting {
+  transform: translateY(-50px);
+  opacity: 0;
+}
+
+#gameGiftBox .__game-wrapper-box--inner {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: url(./index_files/m_gameGiftBox_inner.png) no-repeat center/contain;
+  z-index: -2;
+}
+
+#gameGiftBox .__game-wrapper-box--gift {
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  /* Убираем статический background, будем устанавливать динамически */
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: var(--gift-size);
+  opacity: 0;
+  transform: translateY(0);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+#gameGiftBox .__game-wrapper-box--gift[item-active="true"] {
+  opacity: 1;
+  transform: translateY(var(--gift-rise));
+}
+
+#gameGiftBox .__game-wrapper-box--bottom {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: url(./index_files/m_gameGiftBox_bottom.png) no-repeat center/contain;
+  background-size: contain;
+  z-index: 1;
+}
+
+#gameGiftBox .__game-wrapper-box[item-active="true"] .__game-wrapper-box--top {
+  transform: translateY(-50px);
+  opacity: 0;
+}
+
+#gameGiftBox .__game-wrapper-box[item-active="false"] .__game-wrapper-box--top {
+  transform: translateY(0);
+  opacity: 1;
+  transition: transform 0.3s ease-in, opacity 0.3s ease-in;
+}
+
+/* МОДАЛКИ */
+
+#gameGiftBox .__game-modal[item-visible="true"]>.__section-content {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 50;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px;
+  animation: none;
+}
+
+#gameGiftBox .__game-modal-content {
+  width: 100%;
+  background-color: #fff;
+  max-width: 500px;
+  height: auto;
+  margin: auto;
+  padding: 25px 20px;
+  display: flex;
+  flex-direction: column;
+  animation: fadeIn 1s ease-in-out;
+}
+
+#gameGiftBox .__game-modal-content>* {
+  align-self: center;
+}
+
+#gameGiftBox .__game-modal-content>.__game-modal_welcome-boxImage {
+  width: 50%;
+  animation: stronger-shake 1.5s ease-in-out infinite;
+}
+
+@keyframes stronger-shake {
+
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+
+  20% {
+    transform: translate(-5px, -4px) rotate(-2deg);
+  }
+
+  40% {
+    transform: translate(0, 6px) rotate(2deg);
+  }
+
+  60% {
+    transform: translate(5px, -3px) rotate(-1.5deg);
+  }
+
+  80% {
+    transform: translate(-4px, 5px) rotate(1.5deg);
+  }
+}
+
+#gameGiftBox .__game-modal-title {
+  margin: 20px 0 20px 0;
+  font-weight: 700;
+  color: #575757;
+  font-size: 25px;
+  line-height: 1.2;
+  text-align: center;
+}
+
+#gameGiftBox .__game-modal-content>p {
+  text-align: center;
+  font-size: 14px;
+  line-height: 18px;
+  margin: 8px 0;
+  color: #797979;
+  font-weight: 300;
+}
+
+#gameGiftBox .__game-modal-button {
+  font-size: 20px;
+  margin-top: 10px;
+  background-color: #0078d7;
+  padding: 10px 32px;
+  color: #fff;
+}
+
+#gameGiftBox .__game-modal-content--loader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#gameGiftBox .__game-modal-content--loader-losemark {
+  width: 40%;
+}
+
+#gameGiftBox .__game-modal_win-image {
+  width: 60%;
+}

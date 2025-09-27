@@ -1,0 +1,142 @@
+const StoreJsonLS = (moduleName, data) => {
+  const { landing_id } = window.__landing_settings;
+
+  const kw = `__${landing_id}_${moduleName}Store`;
+
+  localStorage.setItem(kw, JSON.stringify({data: data}));
+  document.dispatchEvent(new CustomEvent("localStorageChanged", {
+    detail: {
+      moduleName: moduleName,
+      kw: kw,
+      data: data,
+    },
+  }));
+}
+
+const GetJsonLS = (moduleName) => {
+  const { landing_id } = window.__landing_settings;
+
+  const kw = `__${landing_id}_${moduleName}Store`;
+
+  const data = localStorage.getItem(kw);
+  return data ? JSON.parse(data).data : null;
+}
+
+window.__landing_store = {
+  _modules: [],
+  ResetAll: (...excludeModules) => {
+    const { landing_id } = window.__landing_settings;
+
+    window.__landing_store._modules.forEach((moduleName) => {
+      console.log(excludeModules, moduleName);
+      if (excludeModules.includes(moduleName)) return;
+
+      localStorage.removeItem(`__${landing_id}_${moduleName}Store`);
+    });
+  },
+  InitStore: (moduleName, dataCallback) => {
+    const UpdateStore = (key, value) => {
+      StoreJsonLS(moduleName, {
+        ...GetJsonLS(moduleName),
+        [key]: value,
+      });
+    }
+  
+    const GetStore = (key) => {
+      return GetJsonLS(moduleName)?.[key];
+    }
+  
+    window.__landing_store[`${moduleName}Store`] = {
+      UpdateStore: UpdateStore,
+      GetStore: GetStore,
+      ...dataCallback(UpdateStore, GetStore)
+    };
+    window.__landing_store._modules.push(moduleName);
+  },
+};
+
+// Common store
+// Нужен для обмена данными о товаре между модулями и для хранения данных для передачи рекламодателям
+// Данные товара например заполняем в main модуле когда хотим, а корзина у нас не будет знать откуда данные, ему все равно
+((w) => {
+  const { InitStore } = w.__landing_store;
+
+  InitStore("common", (UpdateStore, GetStore) => {
+    return {
+      // Данные товара, передаются рекламодателям
+      GetProductName: () => GetStore("productName"),
+      SetProductName: (productName) => UpdateStore("productName", productName),
+
+      GetProductImage: () => GetStore("productImage"),
+      SetProductImage: (productImage) => UpdateStore("productImage", productImage),
+
+      GetProductOldPrice: () => GetStore("productOldPrice"),
+      SetProductOldPrice: (productOldPrice) => UpdateStore("productOldPrice", productOldPrice),
+
+      GetProductNewPrice: () => GetStore("productNewPrice"),
+      SetProductNewPrice: (productNewPrice) => UpdateStore("productNewPrice", productNewPrice),
+
+      // [{title: "Size", value: "..."}, {title: "Color", value: "..."}]
+      // Для отображения в корзине дополнительных свойств товара при необходимости
+      // Не подразумевается для передачи рекламодателям
+      GetProductProperties: () => GetStore("productProperties"),
+      SetProductProperties: (productProperties) => UpdateStore("productProperties", productProperties),
+    }
+  });
+})(window);
+
+
+// -------------------------
+// Flow store
+// Храним текущее состояние потоков и шагов
+// -------------------------
+((w) => {
+  const { InitStore } = w.__landing_store;
+  const { flow, availableFlows } = w.__landing_settings;
+
+  InitStore("flow", (UpdateStore, GetStore) => {
+    const sCurrentFlow = GetStore("currentFlow");
+    const sCurrentStep = GetStore("currentStep");
+
+    var currentFlow;
+    var currentStep;
+
+    const UpdateCurrentFlow = (flow) => {
+      UpdateStore("currentFlow", flow);
+      currentFlow = flow;
+    };
+    const UpdateCurrentStep = (step) => {
+      UpdateStore("currentStep", step);
+      currentStep = step;
+    };
+
+    if (sCurrentFlow) {
+      currentFlow = GetStore("currentFlow");
+    } else {
+      const newFlow = availableFlows.find((af) => af.id === flow?.[0]);
+      UpdateCurrentFlow(newFlow); 
+    }
+
+    if (sCurrentStep) {
+      currentStep = GetStore("currentStep");
+    } else {
+      var firstStep;
+
+      for (let i = 0; i < currentFlow.steps.length; i++) {
+        if (currentFlow?.steps?.[i]?.run !== "always") {
+          firstStep = currentFlow.steps[i];
+          break;
+        }
+      }
+
+      UpdateCurrentStep(firstStep);
+    }
+
+    return {
+      GetCurrentFlow: () => currentFlow,
+      GetCurrentStep: () => currentStep,
+      UpdateCurrentFlow: UpdateCurrentFlow,
+      UpdateCurrentStep: UpdateCurrentStep,
+    }
+  });
+})(window);
