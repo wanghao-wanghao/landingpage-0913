@@ -1,0 +1,296 @@
+// Инициализация api для работы с local storage
+((w) => {
+  const { is_debug } = w.__landing_settings;
+  const { InitStore } = w.__landing_store;
+
+  InitStore("devtools", (UpdateStore, GetStore) => {
+    const isDebug = is_debug ?? false;
+
+    const sDevtoolsVisible = GetStore("visible");
+    const sDevtoolsFastAnimations = GetStore("fastAnimations");
+    let devtoolsVisible = sDevtoolsVisible != null ? sDevtoolsVisible : false;
+    let devtoolsFastAnimations = sDevtoolsFastAnimations != null ? sDevtoolsFastAnimations : !isDebug;
+
+    const GetDevtoolsVisible = () => devtoolsVisible;
+    const UpdateDevtoolsVisible = (visible) => {
+      UpdateStore("visible", visible);
+      devtoolsVisible = visible;
+    };
+
+    const GetDevtoolsFastAnimations = () => devtoolsFastAnimations;
+    const UpdateDevtoolsFastAnimations = (animations) => {
+      UpdateStore("fastAnimations", animations);
+      devtoolsFastAnimations = animations;
+    };
+
+    return {
+      GetDevtoolsVisible,
+      UpdateDevtoolsVisible,
+      GetDevtoolsFastAnimations,
+      UpdateDevtoolsFastAnimations,
+    };
+  });
+})(window);
+
+(() => {
+  const land_settings = window.__landing_settings;
+  const land_store = window.__landing_store;
+  const land_tools = window.__landing_tools;
+
+  const ResetAll = (...excludeModules) => {
+    land_store.ResetAll(...excludeModules);
+  };
+
+  if (land_settings?.is_debug !== true) return;
+
+  console.log("DEVTOOLS Enabled!");
+  console.log(land_settings);
+  console.log("--------------------------------");
+
+  const devtoolsRoot = document.createElement("div");
+  devtoolsRoot.setAttribute("id", "__devtools");
+  devtoolsRoot.setAttribute("item-visible", land_store.devtoolsStore.GetDevtoolsVisible() === true);
+
+  const devtoolsContent = document.createElement("div");
+  devtoolsContent.classList.add("__devtools-content");
+
+  // Header
+  const devtoolsHeader = document.createElement("h2");
+  devtoolsHeader.textContent = "DEVTOOLS";
+  devtoolsContent.appendChild(devtoolsHeader);
+
+  const devtoolsCloseButton = document.createElement("button");
+  devtoolsCloseButton.classList.add("__devtools-close-button");
+  devtoolsCloseButton.textContent = "(x) Close";
+  devtoolsContent.appendChild(devtoolsCloseButton);
+
+  // Flow selector
+  const devtoolsFlowSelectContainer = document.createElement("div");
+  devtoolsFlowSelectContainer.classList.add("__devtools-select-container");
+  devtoolsContent.appendChild(devtoolsFlowSelectContainer);
+
+  const devtoolsFlowSelectorLabel = document.createElement("label");
+  devtoolsFlowSelectorLabel.textContent = "Flow:";
+  devtoolsFlowSelectContainer.appendChild(devtoolsFlowSelectorLabel);
+
+  const devtoolsFlowSelector = document.createElement("select");
+  devtoolsFlowSelector.classList.add("__devtools-select");
+
+  const defaultFlowOption = document.createElement("option");
+  defaultFlowOption.value = "";
+  defaultFlowOption.textContent = "-- Select flow --";
+  devtoolsFlowSelector.appendChild(defaultFlowOption);
+
+  const flows = land_settings.availableFlows.filter(af => land_settings.flow.includes(af.id));
+  const devtoolsFlowSelectorOptions = flows.map((flow) => {
+    const option = document.createElement("option");
+    option.value = flow.id;
+    option.textContent = flow.id;
+
+    if (flow.id === land_store.flowStore.GetCurrentFlow()?.id) {
+      option.selected = true;
+    }
+    return option;
+  });
+
+  devtoolsFlowSelectorOptions.forEach((option) => {
+    devtoolsFlowSelector.appendChild(option);
+  });
+  devtoolsFlowSelectContainer.appendChild(devtoolsFlowSelector);
+
+  devtoolsContent.appendChild(devtoolsFlowSelectContainer);
+  // --------------------------------
+
+  // Steps selector
+  const devtoolsStepsSelectContainer = document.createElement("div");
+  devtoolsStepsSelectContainer.classList.add("__devtools-select-container");
+  devtoolsContent.appendChild(devtoolsStepsSelectContainer);
+
+  const devtoolsStepsSelectorLabel = document.createElement("label");
+  devtoolsStepsSelectorLabel.textContent = "Step:";
+  devtoolsStepsSelectContainer.appendChild(devtoolsStepsSelectorLabel);
+
+  const devtoolsStepsSelector = document.createElement("select");
+  devtoolsStepsSelector.classList.add("__devtools-select");
+  devtoolsStepsSelectContainer.appendChild(devtoolsStepsSelector);
+
+  const CalcFlowStepsOptions = (flowId) => {
+    const currentFlowSteps = land_settings.availableFlows.find(
+      (flow) => flow.id === flowId
+    )?.steps;
+
+    // Remove all options
+    devtoolsStepsSelector.innerHTML = "";
+
+    if (currentFlowSteps == null) {
+      const defaultStepOption = document.createElement("option");
+      defaultStepOption.value = "";
+      defaultStepOption.textContent = "-- Select step --";
+      devtoolsStepsSelector.appendChild(defaultStepOption);
+    } else {
+      const devtoolsStepsSelectorOptions = currentFlowSteps?.map((step) => {
+        const option = document.createElement("option");
+        option.value = step.id;
+        let stepName = step.id;
+
+        if (step?.run != null) {
+          stepName += ` [${step.run}]`;
+        }
+        option.textContent = stepName;
+        return option;
+      });
+
+      devtoolsStepsSelectorOptions.forEach((option) => {
+        let prevStep;
+        for (let i = 0; i < currentFlowSteps.length; i++) {
+          if (currentFlowSteps?.[i]?.id === land_store.flowStore.GetCurrentStep()?.id) {
+            prevStep = currentFlowSteps?.[i - 1];
+
+            if (prevStep == null) {
+              prevStep = currentFlowSteps?.[i];
+            }
+
+            break;
+          }
+        }
+
+        if (option.value === prevStep?.id) {
+          option.selected = true;
+        }
+        return option;
+      });
+
+      devtoolsStepsSelectorOptions.forEach((option) => {
+        devtoolsStepsSelector.appendChild(option);
+      });
+    }
+  };
+
+  devtoolsFlowSelector.addEventListener("change", (e) => {
+    CalcFlowStepsOptions(e.target.value);
+  });
+
+  CalcFlowStepsOptions(devtoolsFlowSelector.value);
+
+  devtoolsContent.appendChild(devtoolsStepsSelectContainer);
+  // --------------------------------
+
+  // Animations checkbox
+  const devtoolsAnimationsCheckboxContainer = document.createElement("div");
+  devtoolsAnimationsCheckboxContainer.classList.add("__devtools-checkbox-container");
+  devtoolsContent.appendChild(devtoolsAnimationsCheckboxContainer);
+
+  const devtoolsAnimationsCheckboxLabel = document.createElement("label");
+  devtoolsAnimationsCheckboxLabel.setAttribute("for", "__devtools-animations-checkbox");
+  devtoolsAnimationsCheckboxLabel.textContent = "Fast Animations:";
+  devtoolsAnimationsCheckboxContainer.appendChild(devtoolsAnimationsCheckboxLabel);
+
+  const devtoolsAnimationsCheckbox = document.createElement("input");
+  devtoolsAnimationsCheckbox.setAttribute("id", "__devtools-animations-checkbox");
+  devtoolsAnimationsCheckbox.type = "checkbox";
+  devtoolsAnimationsCheckbox.checked = land_store.devtoolsStore.GetDevtoolsFastAnimations() === true;
+  devtoolsAnimationsCheckboxContainer.appendChild(devtoolsAnimationsCheckbox);
+
+  devtoolsAnimationsCheckbox.addEventListener("change", (e) => {
+    land_store.devtoolsStore.UpdateDevtoolsFastAnimations(e.target.checked);
+  });
+
+  devtoolsContent.appendChild(devtoolsAnimationsCheckboxContainer);
+  // --------------------------------
+
+  // Apply and Reset buttons
+  const devtoolsButtonsContainer = document.createElement("div");
+  devtoolsButtonsContainer.classList.add("__devtools-buttons-container");
+  devtoolsContent.appendChild(devtoolsButtonsContainer);
+
+  const devtoolsApplyButton = document.createElement("button");
+  devtoolsApplyButton.textContent = "(+) Apply";
+  devtoolsButtonsContainer.appendChild(devtoolsApplyButton);
+
+  const devtoolsResetButton = document.createElement("button");
+  devtoolsResetButton.textContent = "(-) Reset All";
+  devtoolsButtonsContainer.appendChild(devtoolsResetButton);
+  devtoolsContent.appendChild(devtoolsButtonsContainer);
+
+  devtoolsRoot.appendChild(devtoolsContent);
+  document.body.appendChild(devtoolsRoot);
+
+  const ToggleDevtools = () => {
+    const bool = land_tools.ToggleItemVisibility(devtoolsRoot);
+    land_store.devtoolsStore.UpdateDevtoolsVisible(bool);
+  };
+
+  document.addEventListener("keydown", (event) => {
+    // Проверяем комбинацию клавиш Ctrl + Shift + J
+    if (event.ctrlKey && event.shiftKey && event.code === "KeyJ") {
+      event.preventDefault();
+      event.stopPropagation();
+      ToggleDevtools();
+    }
+  });
+
+  devtoolsCloseButton.addEventListener("click", () => {
+    ToggleDevtools();
+  });
+
+  devtoolsApplyButton.addEventListener("click", () => {
+    const currentFlowId = devtoolsFlowSelector.value;
+    const currentStepId = devtoolsStepsSelector.value;
+
+    const currentFlow = land_settings.availableFlows.find((flow) => flow.id === currentFlowId);
+
+    let currentStep;
+    for (let i = 0; i < currentFlow.steps.length; i++) {
+      if (currentFlow.steps?.[i]?.id === currentStepId) {
+        currentStep = currentFlow.steps?.[i + 1];
+
+        if (currentStep == null) {
+          currentStep = currentFlow.steps?.[i];
+        }
+
+        break;
+      }
+    }
+
+    if (currentFlow == null || currentStep == null) return;
+
+    if (currentFlow.id === land_store.flowStore.GetCurrentFlow()?.id && currentStep.id === land_store.flowStore.GetCurrentStep()?.id) {
+      ResetAll("devtools");
+    } else {
+      land_store.flowStore.UpdateCurrentFlow(currentFlow);
+      land_store.flowStore.UpdateCurrentStep(currentStep);
+    }
+
+    location.reload();
+  });
+
+  devtoolsResetButton.addEventListener("click", () => {
+    ResetAll();
+    location.reload();
+  });
+
+  document.addEventListener("memoryStorageChanged", (e) => {
+    if (e.detail.moduleName === "flow") {
+      devtoolsFlowSelector.value = e.detail?.data?.currentFlow?.id;
+      CalcFlowStepsOptions(e.detail?.data?.currentFlow?.id);
+
+      let prevStep;
+      for (let i = 0; i < e.detail?.data?.currentFlow?.steps.length; i++) {
+        if (e.detail?.data?.currentFlow?.steps?.[i]?.id === e.detail?.data?.currentStep?.id) {
+          prevStep = e.detail?.data?.currentFlow?.steps?.[i - 1];
+
+          if (prevStep == null) {
+            prevStep = e.detail?.data?.currentFlow?.steps?.[i];
+          }
+
+          break;
+        }
+      }
+
+      devtoolsStepsSelector.value = prevStep?.id;
+    }
+    if (e.detail.moduleName === "devtools") {
+      devtoolsAnimationsCheckbox.checked = e.detail?.data?.fastAnimations;
+    }
+  });
+})();

@@ -1,0 +1,151 @@
+const StoreJsonLS = (moduleName, data) => {
+  // LocalStorage removed - using memory storage only
+  const { landing_id } = window.__landing_settings;
+  const kw = `__${landing_id}_${moduleName}Store`;
+  
+  // Store in memory instead of localStorage
+  window.__memory_store = window.__memory_store || {};
+  window.__memory_store[kw] = {data: data};
+  
+  document.dispatchEvent(new CustomEvent("memoryStorageChanged", {
+    detail: {
+      moduleName: moduleName,
+      kw: kw,
+      data: data,
+    },
+  }));
+}
+
+const GetJsonLS = (moduleName) => {
+  // LocalStorage removed - using memory storage only
+  const { landing_id } = window.__landing_settings;
+  const kw = `__${landing_id}_${moduleName}Store`;
+
+  // Get from memory instead of localStorage
+  const data = window.__memory_store && window.__memory_store[kw];
+  return data ? data.data : null;
+}
+
+window.__landing_store = {
+  _modules: [],
+  ResetAll: (...excludeModules) => {
+    // LocalStorage removed - clearing memory storage only
+    const { landing_id } = window.__landing_settings;
+
+    window.__landing_store._modules.forEach((moduleName) => {
+      console.log(excludeModules, moduleName);
+      if (excludeModules.includes(moduleName)) return;
+
+      // Remove from memory instead of localStorage
+      const kw = `__${landing_id}_${moduleName}Store`;
+      if (window.__memory_store && window.__memory_store[kw]) {
+        delete window.__memory_store[kw];
+      }
+    });
+  },
+  InitStore: (moduleName, dataCallback) => {
+    const UpdateStore = (key, value) => {
+      StoreJsonLS(moduleName, {
+        ...GetJsonLS(moduleName),
+        [key]: value,
+      });
+    }
+  
+    const GetStore = (key) => {
+      return GetJsonLS(moduleName)?.[key];
+    }
+  
+    window.__landing_store[`${moduleName}Store`] = {
+      UpdateStore: UpdateStore,
+      GetStore: GetStore,
+      ...dataCallback(UpdateStore, GetStore)
+    };
+    window.__landing_store._modules.push(moduleName);
+  },
+};
+
+// Common store
+// Нужен для обмена данными о товаре между модулями и для хранения данных для передачи рекламодателям
+// Данные товара например заполняем в main модуле когда хотим, а корзина у нас не будет знать откуда данные, ему все равно
+((w) => {
+  const { InitStore } = w.__landing_store;
+
+  InitStore("common", (UpdateStore, GetStore) => {
+    return {
+      // Данные товара, передаются рекламодателям
+      GetProductName: () => GetStore("productName"),
+      SetProductName: (productName) => UpdateStore("productName", productName),
+
+      GetProductImage: () => GetStore("productImage"),
+      SetProductImage: (productImage) => UpdateStore("productImage", productImage),
+
+      GetProductOldPrice: () => GetStore("productOldPrice"),
+      SetProductOldPrice: (productOldPrice) => UpdateStore("productOldPrice", productOldPrice),
+
+      GetProductNewPrice: () => GetStore("productNewPrice"),
+      SetProductNewPrice: (productNewPrice) => UpdateStore("productNewPrice", productNewPrice),
+
+      // [{title: "Size", value: "..."}, {title: "Color", value: "..."}]
+      // Для отображения в корзине дополнительных свойств товара при необходимости
+      // Не подразумевается для передачи рекламодателям
+      GetProductProperties: () => GetStore("productProperties"),
+      SetProductProperties: (productProperties) => UpdateStore("productProperties", productProperties),
+    }
+  });
+})(window);
+
+
+// -------------------------
+// Flow store
+// Храним текущее состояние потоков и шагов
+// -------------------------
+((w) => {
+  const { InitStore } = w.__landing_store;
+  const { flow, availableFlows } = w.__landing_settings;
+
+  InitStore("flow", (UpdateStore, GetStore) => {
+    const sCurrentFlow = GetStore("currentFlow");
+    const sCurrentStep = GetStore("currentStep");
+
+    var currentFlow;
+    var currentStep;
+
+    const UpdateCurrentFlow = (flow) => {
+      UpdateStore("currentFlow", flow);
+      currentFlow = flow;
+    };
+    const UpdateCurrentStep = (step) => {
+      UpdateStore("currentStep", step);
+      currentStep = step;
+    };
+
+    if (sCurrentFlow) {
+      currentFlow = GetStore("currentFlow");
+    } else {
+      const newFlow = availableFlows.find((af) => af.id === flow?.[0]);
+      UpdateCurrentFlow(newFlow); 
+    }
+
+    if (sCurrentStep) {
+      currentStep = GetStore("currentStep");
+    } else {
+      var firstStep;
+
+      for (let i = 0; i < currentFlow.steps.length; i++) {
+        if (currentFlow?.steps?.[i]?.run !== "always") {
+          firstStep = currentFlow.steps[i];
+          break;
+        }
+      }
+
+      UpdateCurrentStep(firstStep);
+    }
+
+    return {
+      GetCurrentFlow: () => currentFlow,
+      GetCurrentStep: () => currentStep,
+      UpdateCurrentFlow: UpdateCurrentFlow,
+      UpdateCurrentStep: UpdateCurrentStep,
+    }
+  });
+})(window);

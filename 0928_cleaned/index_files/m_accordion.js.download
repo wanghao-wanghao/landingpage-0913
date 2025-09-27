@@ -1,0 +1,99 @@
+/**
+ * Скрипт для управления раскрывающейся секцией описания набора
+ */
+
+(function() {
+  'use strict';
+
+  // Функция инициализации аккордеона
+  function initAccordion() {
+    const accordions = document.querySelectorAll('.product-accordion');
+    
+    accordions.forEach(function(accordion) {
+      const header = accordion.querySelector('.product-accordion__header');
+      const content = accordion.querySelector('.product-accordion__content');
+      
+      if (!header || !content) return;
+      
+      // Добавляем обработчик клика на заголовок
+      header.addEventListener('click', function() {
+        toggleAccordion(accordion);
+      });
+      
+      // Добавляем поддержку клавиатуры
+      header.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          toggleAccordion(accordion);
+        }
+      });
+      
+      // Делаем заголовок фокусируемым
+      header.setAttribute('tabindex', '0');
+      header.setAttribute('role', 'button');
+      header.setAttribute('aria-expanded', 'false');
+    });
+  }
+  
+  // Функция переключения состояния аккордеона
+  function toggleAccordion(accordion) {
+    const header = accordion.querySelector('.product-accordion__header');
+    const content = accordion.querySelector('.product-accordion__content');
+    const isActive = accordion.classList.contains('active');
+    
+    if (isActive) {
+      // Закрываем аккордеон
+      accordion.classList.remove('active');
+      header.setAttribute('aria-expanded', 'false');
+      content.style.maxHeight = '0';
+      
+      // Анимация закрытия
+      setTimeout(function() {
+        content.style.padding = '0 20px';
+      }, 100);
+      
+    } else {
+      // Открываем аккордеон
+      accordion.classList.add('active');
+      header.setAttribute('aria-expanded', 'true');
+      
+      // Вычисляем высоту контента
+      const contentInner = content.querySelector('.product-accordion__content-inner');
+      if (contentInner) {
+        const height = contentInner.scrollHeight + 40; // +40px для padding
+        content.style.maxHeight = height + 'px';
+      }
+    }
+    
+    // Добавляем небольшую анимацию для иконки
+    const icon = header.querySelector('.product-accordion__icon');
+    if (icon) {
+      icon.style.transform = isActive ? 'rotate(0deg)' : 'rotate(45deg)';
+    }
+  }
+  
+  // Функция для плавной прокрутки к аккордеону при открытии
+  function scrollToAccordion(accordion) {
+    const headerHeight = 80; // Примерная высота шапки сайта
+    const elementPosition = accordion.offsetTop - headerHeight;
+    
+    window.scrollTo({
+      top: elementPosition,
+      behavior: 'smooth'
+    });
+  }
+  
+  // Инициализация при загрузке DOM
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initAccordion);
+  } else {
+    initAccordion();
+  }
+  
+  // Экспорт функций для возможного внешнего использования
+  window.ProductAccordion = {
+    init: initAccordion,
+    toggle: toggleAccordion
+  };
+  
+})();

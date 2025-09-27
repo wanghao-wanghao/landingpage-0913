@@ -1,0 +1,1365 @@
+<!DOCTYPE html>
+
+<html lang="en" style="filter: hue-rotate(3deg);"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  
+  <meta http-equiv="cleartype" content="on">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <link rel="shortcut icon" href="https://boxofwins.com/_cdn/production/landing-cdn/48a34b3b-b703-4c2c-b105-aa29d44f2b94/2987e15e-410d-417a-a2c0-0d2e53776dd0/assets/favicon.png" type="image/x-icon">
+  <link rel="icon" href="https://boxofwins.com/_cdn/production/landing-cdn/48a34b3b-b703-4c2c-b105-aa29d44f2b94/2987e15e-410d-417a-a2c0-0d2e53776dd0/assets/favicon.png" type="image/x-icon">
+
+  <title data-cms-editable="" data-cms-field-name="Global Title">Charlotte Tilbury Promotion!</title>
+
+  <!-- Font preconnects removed to disable caching -->
+  <link rel="stylesheet" href="./index_files/lib_intlTelInput.css">
+  <link rel="stylesheet" href="./index_files/index.css">
+  <link rel="stylesheet" href="./index_files/slider.css">
+  <link rel="stylesheet" href="./index_files/m_header.css">
+  <link rel="stylesheet" href="./index_files/m_faq.css">
+  <link rel="stylesheet" href="./index_files/m_check.css">
+  <link rel="stylesheet" href="./index_files/m_fbComments.css">
+  <link rel="stylesheet" href="./index_files/m_giftBoxUp.css">
+  <link rel="stylesheet" href="./index_files/m_cartPayment.css">
+  <link rel="stylesheet" href="./index_files/m_notifications.css">
+  <link rel="stylesheet" href="./index_files/m_accordion.css">
+  <link rel="stylesheet" href="./index_files/siteStyles.css">
+  <link rel="stylesheet" href="./index_files/m_footer.css">
+
+
+
+  <!-- Preload links removed to disable caching -->
+
+
+  <script>
+    (() => {
+      const landingId = "f72ea1a5-7d94-4386-a27b-1bbe17d792e2_f116571a-91ae-4b72-a970-6e1d9ba82d40";
+      window.__landing_settings = {
+        landing_id: landingId,
+        is_debug: true,
+        settings: {
+          countryCode: "US",
+        },
+        flow: [
+          "main",
+          "check",
+          "gameGiftBox",
+          "cartPayment"
+        ],
+        availableFlows: [
+          // -------------------------
+          {
+            id: "main",
+            steps: [
+              {
+                id: "main_open_section",
+                command: "toggleSection",
+                props: {
+                  id: "main",
+                  toggle: true,
+                },
+                run: "always",
+              },
+              {
+                id: "main_timerNotification_visible",
+                command: "toggleItemVisibility",
+                props: {
+                  id: "notifications",
+                  toggle: true,
+                },
+                run: "auto",
+              },
+              {
+                id: "main_faq_button_hide",
+                command: "toggleItemVisibility",
+                props: {
+                  id: "faq_activator",
+                  toggle: false,
+                },
+              },
+              {
+                id: "main_timerNotification_hide",
+                command: "toggleItemVisibility",
+                props: {
+                  id: "notifications",
+                  toggle: false,
+                },
+                run: "auto",
+              },
+              {
+                id: "main_close_section",
+                command: "toggleSection",
+                props: {
+                  id: "main",
+                  toggle: false,
+                },
+                run: "auto",
+              },
+              {
+                id: "main_next_flow",
+                command: "nextFlow",
+                run: "auto",
+              },
+            ],
+          },
+          // -------------------------
+          {
+            id: "check",
+            steps: [
+              {
+                id: "check_open_section",
+                command: "toggleSection",
+                props: {
+                  id: "check",
+                  toggle: true,
+                },
+                run: "always",
+              },
+              {
+                id: "check_close_section",
+                command: "toggleSection",
+                props: {
+                  id: "check",
+                  toggle: false,
+                },
+              },
+              {
+                id: "check_next_flow",
+                command: "nextFlow",
+                run: "auto",
+              },
+            ],
+          },
+          // -------------------------
+          {
+            id: "gameGiftBox",
+            steps: [
+              {
+                id: "gameGiftBox_open_section",
+                command: "toggleSection",
+                props: {
+                  id: "gameGiftBox",
+                  toggle: true,
+                },
+                run: "always",
+              },
+              {
+                id: "gameGiftBox_open_welcome_modal",
+                command: "toggleSection",
+                props: {
+                  id: "gameGiftBox_welcome_modal",
+                  toggle: true,
+                },
+                run: "auto",
+              },
+              {
+                id: "gameGiftBox_close_welcome_modal",
+                command: "toggleSection",
+                props: {
+                  id: "gameGiftBox_welcome_modal",
+                  toggle: false,
+                }
+              },
+              {
+                id: "gameGiftBox_open_lose_modal",
+                command: "toggleSection",
+                props: {
+                  id: "gameGiftBox_lose_modal",
+                  toggle: true,
+                }
+              },
+              {
+                id: "gameGiftBox_close_lose_modal",
+                command: "toggleSection",
+                props: {
+                  id: "gameGiftBox_lose_modal",
+                  toggle: false,
+                }
+              },
+              {
+                id: "gameGiftBox_open_win_modal",
+                command: "toggleSection",
+                props: {
+                  id: "gameGiftBox_win_modal",
+                  toggle: true,
+                }
+              },
+              {
+                id: "gameGiftBox_close_win_modal",
+                command: "toggleSection",
+                props: {
+                  id: "gameGiftBox_win_modal",
+                  toggle: false,
+                }
+              },
+              {
+                id: "gameGiftBox_close_section",
+                command: "toggleSection",
+                props: {
+                  id: "gameGiftBox",
+                  toggle: false,
+                },
+                run: "auto",
+              },
+              {
+                id: "redirect_to_link",
+                command: "redirect",
+              },
+
+              {
+                id: "gameGiftBox_next_flow",
+                command: "nextFlow",
+                run: "auto",
+              },
+
+            ]
+          },
+          // -------------------------
+          {
+            id: "cartPayment",
+            steps: [
+              {
+                id: "fbComments_close_section",
+                command: "toggleSection",
+                props: {
+                  id: "fbComments",
+                  toggle: false,
+                },
+                run: "always",
+              },
+              {
+                id: "cartPayment_open_section",
+                command: "toggleSection",
+                props: {
+                  id: "cartPayment",
+                  toggle: true,
+                },
+                run: "always",
+              },
+              {
+                id: "cartPayment_next_flow",
+                command: "nextFlow",
+                run: "auto",
+              },
+            ]
+          }
+        ],
+      };
+    })();
+
+
+  </script>
+  <!-- Tracking and analytics code removed -->
+
+
+
+<link rel="stylesheet" media="all" href="./index_files/main.css"></head>
+
+<body><p>
+  </p>
+  <section id="notifications" item-visible="true">
+    <div class="__section-content">
+      <ul class="__notifications_items">
+
+        <li class="__notifications_item" id="notification-1" style="display: none;" item-animate="in">
+          <div class="__notifications_item_img">
+            <img src="./index_files/1_1.png">
+          </div>
+          <div class="__notification_item_content">
+            <div class="__notification_item_content_header">
+              <span class="__notification_item_name" data-cms-editable="" data-cms-field-name="Notification 1 Name">
+                Jessica</span>
+              <span class="__notification_item_address" data-cms-editable="" data-cms-field-name="Notification 1 City">
+                New York</span>
+            </div>
+            <div class="__notification_item_content_desc" data-cms-editable="" data-cms-field-name="Notification 1 Text">
+              I just received a Charlotte Tilbury Advent Calendar 2025 just for $<span product-price-replacement="true">14.25</span>!</div>
+            <div class="__notification_item_content_bottom">
+              <div class="__notification_item_time" data-cms-editable="" data-cms-field-name="Notification 1 Time">
+                2 minutes ago</div>
+              <div class="__notification_item_icons">
+                <img src="./index_files/m_notification_ok.png">
+              </div>
+            </div>
+          </div>
+          <div class="__notification_item_btn">
+            <img class="__notification_item_btn_close" src="./index_files/m_notification_close.png">
+          </div>
+        </li>
+
+        <li class="__notifications_item" id="notification-2" style="display: none;">
+          <div class="__notifications_item_img">
+            <img src="./index_files/1_1.png">
+          </div>
+          <div class="__notification_item_content">
+            <div class="__notification_item_content_header">
+              <span class="__notification_item_name" data-cms-editable="" data-cms-field-name="Notification 2 Name">
+                Michael</span>
+              <span class="__notification_item_address" data-cms-editable="" data-cms-field-name="Notification 2 City">
+                Los Angeles</span>
+            </div>
+            <div class="__notification_item_content_desc" data-cms-editable="" data-cms-field-name="Notification 2 Text">
+              I just received a Charlotte Tilbury Advent Calendar 2025 just for $<span product-price-replacement="true">14.25</span>!</div>
+            <div class="__notification_item_content_bottom">
+              <div class="__notification_item_time" data-cms-editable="" data-cms-field-name="Notification 2 Time">
+                5 minutes ago</div>
+              <div class="__notification_item_icons">
+                <img src="./index_files/m_notification_ok.png">
+              </div>
+            </div>
+          </div>
+          <div class="__notification_item_btn">
+            <img class="__notification_item_btn_close" src="./index_files/m_notification_close.png">
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+
+
+  <section id="header" item-visible="true"> 
+    <div class="__section-content"> 
+      <header> 
+        <div class="__header_logo">
+          <svg xmlns="http://www.w3.org/2000/svg" aria-labelledby="title" role="image" viewBox="0 0 567 84">
+            <title>Charlotte Tilbury</title>
+            <path fill="#3a080a" fill-rule="evenodd" d="M136.7 40.1a33 33 0 0 1-4.7 2.2l-1.8.8a19.8 19.8 0 0 0-8 6.2 8.2 8.2 0 0 0-.6 7.5 6.3 6.3 0 0 0 6 3.6c4.6 0 8.1-2.4 9.3-5.8l-.2-5v-9.4ZM126 65.5a21 21 0 0 1-2.3-.2c-4.1-.4-7.6-1.2-9.7-3.8a12.6 12.6 0 0 1-2.4-10.3c1-5.5 5.8-7.3 9.9-9 2-1 4.4-1.8 6.2-2.5l2.3-.8a19.1 19.1 0 0 0 5.3-2.6c.9-.8 1.3-2.9 1.1-4.2-.2-1.7-1.7-5.4-5.6-5.4-6.8 0-8.4 5.7-9.3 9l-7.5-3a17.7 17.7 0 0 1 16.5-10.3 18.5 18.5 0 0 1 7.2 1.4c6 2.6 8.7 6.6 8.4 13.7v15.3c0 2.2 0 7.2 1.7 8.4 1 .6 2.2.6 3.1 0v1.4a4 4 0 0 1-3.7 2.2 9.3 9.3 0 0 1-4-1 10.7 10.7 0 0 1-4.6-4 16 16 0 0 1-12.6 5.7Zm343.9 0c-9.8 0-15.2-4.6-15.2-14.8V23h9.2v27.4c0 7.3 4.4 9.2 7.7 9.2 4 0 7.7-1.5 9.4-5.4V23h9.2v41.5H481v-4.7c-3 3-6.7 5.5-11.2 5.5m-315-.8V23.1h9V29c3.5-3.7 7.5-6.2 13.1-6.1v8.7a13.4 13.4 0 0 0-4-.7c-4 0-7.2.4-9 3.5v30.2h-9.1Zm-57.2 0V40.8c0-6-.9-8.2-2.2-9.6-1.3-1.4-3.2-3-5.7-3-5 0-8.7 1.4-10.5 5.8v30.6h-9.1V.9h9.1v27.3c3-3.1 7.1-5.8 11.9-5.8s8.8.5 11.4 3.1c3 3 4.2 7.2 4.2 14.5v24.6h-9.1Zm84 0h9.2V.9h-9.1zm35.3-38c-8.4 0-12.7 9.2-12.7 17.2S208.5 61 216.9 61c4.8 0 7.7-3.7 9.4-6a19.8 19.8 0 0 0 3.3-11.3c0-8-4.4-17.1-12.7-17.1Zm0 38.8c-13.2 0-22-8-22-21.6 0-13.5 8.8-21.5 22-21.5s22 8 22 21.5c0 13.3-9 21.6-22 21.6Zm63.8 0c-6.8 0-10.8-3-10.8-9.8V27.4h-8c-1.6 0-3.4 0-5.5.2v27.1c0 4 1.2 5.4 3.7 5.4a12.5 12.5 0 0 0 6.8-1.9l1.4 1.8c-3 3.6-6 5.3-10.2 5.3-6.8 0-10.8-3-10.8-9.7V27.9l-7.9.4-3 .3 4-5.5h6.9v-7.5l9.1-8.2v15.7H270v-7.5l9-8.2V23h13l3 5-2.4-.1c-2-.2-6.4-.4-13.5-.4v27.2c0 3.9 1.2 5.2 3.7 5.3a12.5 12.5 0 0 0 6.9-1.8L291 60c-2.9 3.6-6 5.4-10.2 5.4M324 35.7c-1.3-7.4-6.2-9.2-9-9.2-6 0-9.3 3.8-11 9.2h20Zm-9 29.7c-12.9 0-21.5-8.3-21.5-22.2 0-12.7 9-20.9 21.4-20.9 10.2 0 17.7 6 18.5 16.2l.2 1.6h-30.7l-.1 3c0 9.7 5.3 16.7 14 16.7 7.3 0 11-2.8 13.4-5.1l1.8 1.6a19 19 0 0 1-17 9Zm77.6-.8h9V1h-9zm26.4-6.8a19 19 0 0 0 8.8 2.2c8.3 0 13.3-6.6 13.3-16.1s-5-16-13.2-16a16.9 16.9 0 0 0-9 2.5v27.5Zm10.8 7.6a19.6 19.6 0 0 1-10.8-3.7v2.9h-9.1V.9h9v25.3c3.2-2 7-3.7 10.7-3.7 12.2 0 20.8 8.2 20.8 21.4 0 13.4-8.2 21.5-20.6 21.5Zm65.9-42.2 9-.2v6c3-3.3 7.2-6 12.2-6l4.7 10.2s-4.3-2.3-7.9-2.3c-3.9 0-7.3.4-8.9 3.6v30l-9.1.3V23.3ZM375.4 64.6h8.6V26.8h-8.6zm-.4-48.2 4.7-7.2 4.7 7.2-4.7 7.2zm-24.4 48.2V5.9c-4.9 0-12.4.2-23.4.6l-4.4.2 5-5.8h52.8l.6.4 3.9 5.5-4-.3c-2.4-.1-11-.6-21.2-.6h-.2v58.7h-9.1ZM529 83.4l1.3-2.2c1-1.5 6.5-11.2 10.8-20.2l-17.5-38h10l12.1 29.7 13-29.7h7.5l-1.2 2.8-26 57.6h-10Zm-494-17A34.5 34.5 0 0 1 8.8 56.1a33.7 33.7 0 0 1 3.6-48.9 35.2 35.2 0 0 1 23-7.2C46 0 56 3.6 63.1 12.2l-7.4 5.6c-3.9-5.6-8.8-10.5-13.9-12a23 23 0 0 0-6.5-1A24 24 0 0 0 24 8c-6.7 3.8-11.1 11.9-12.6 20.3a30.6 30.6 0 0 0 6.9 24.5c4.4 5 10.5 8.5 17.4 8.5a23.1 23.1 0 0 0 4.3-.4c7.1-1.3 13.4-7.2 17.5-14.6l8.9 3.4a36.5 36.5 0 0 1-31.2 16.8"></path>
+          </svg>
+        </div>
+      </header> 
+      <div class="subheader">
+        <div class="__subheader-row_date">
+          <h3 class="__subheader_date-text">Loyalty program</h3>
+          <h3 class="__subheader_date-date"><span aria-current-date="">27 September 2025</span></h3>
+        </div>
+        <div class="__subheader-row_attention">
+          <div class="__subheader_attention-icon">
+            <svg version="1.1" id="Layer_1_1_" fill="#340c0c" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 16 16" style="enable-background:new 0 0 16 16;" xml:space="preserve">
+            <path d="M13,5c0-2.761-2.239-5-5-5S3,2.239,3,5v5l-3,2v1h16v-1l-3-2V5z"></path>
+            <path d="M10,14H6c0,1.105,0.895,2,2,2S10,15.105,10,14z"></path>
+            </svg>
+        </div>
+          
+          <h3 class="__subheader_attention-text">Attention, this offer expires in: <span time-expiration="18">17:11</span></h3>
+        </div>
+      </div>
+    </div> 
+  </section> 
+  <section id="main" item-visible="true">
+    <div class="__section-content">
+      <div class="__main-container">
+        <div class="__main-content-wrapper">
+          <div class="__main-content">
+            <div class="__main-content-description">
+              <p class="__main-content-description--title" data-cms-editable="" data-cms-field-name="Product name" style="display: none;">
+                Charlotte Tilbury Advent Calendar 2025</p>
+                <p class="__main-content-description--congrats" data-cms-editable="" data-cms-field-name="Product name">
+                  Congratulations!</p>
+              <p class="__main-content-description--text" data-cms-editable="" data-cms-field-name="Limited offer" style="display: none;">
+
+              </p>
+              <p class="__main-content-description--price" style="display: none;">
+                <span class="__main-content-description--price--old" data-cms-editable="" data-cms-field-name="Old price">$</span>
+                <span class="__main-content-description--price--new" data-cms-editable="" data-cms-field-name="New price">$<span product-price-replacement="true">14.25</span> </span>
+              </p>
+            </div>
+
+            <div class="__main-content-text" data-cms-editable="" data-cms-field-name="Main Text">
+              <hr class="__hr mt-2 mb-2">
+              Today, <span aria-current-date="">27 September 2025</span>, you have been chosen to participate in this survey. It will only take a minute of your time and you can receive a fantastic prize: Charlotte Tilbury Advent Calendar 2025!
+              <hr class="__hr mt-2 mb-2">
+            </div>
+
+            <div class="__main-content-images slider"><div class="swiper slider__top"><div class="swiper-wrapper"><div class="swiper-slide"><img src="./index_files/1_1.png"></div></div><div class="swiper-pagination"></div></div></div>
+
+
+
+            <div class="__main-content-variants" item-property="color" style="display: none;">
+              <hr class="__hr mt-2 mb-2">
+              <div class="mb-2">
+                <span data-cms-editable="" data-cms-field-name="Color Text">Color:</span>
+                <b class="__main-content-variants--text"></b>
+              </div>
+              <div class="__main-content-variants--items">
+                <div class="__main-content-variants--item" item-product="26468781" item-display="" data-cms-field-type="attr" data-cms-attr-name="item-display" data-cms-editable="" data-cms-field-name="Color Text 1" item-active="true">
+                  <img src="./index_files/1_1.png">
+                </div>
+              </div>
+            </div>
+
+            <div class="__main-content-variants" item-property="size" style="display: none;">
+              <hr class="__hr mt-2 mb-2">
+              <div class="mb-2">
+                <span data-cms-editable="" data-cms-field-name="Size Text">Size:</span>
+                <b class="__main-content-variants--text">
+                  UK 3
+                </b>
+              </div>
+              <div class="__main-content-variants--items" data-cms-editable="" data-cms-field-name="Size Items" data-cms-field-type="array">
+                <div class="__main-content-variants--item" item-active="true">
+                  UK 3
+                </div>
+                <div class="__main-content-variants--item" item-active="false">
+                  UK 3.5
+                </div>
+                <div class="__main-content-variants--item" item-active="false">
+                  UK 4
+                </div>
+                <div class="__main-content-variants--item" item-active="false">
+                  UK 4.5
+                </div>
+                <div class="__main-content-variants--item" item-active="false">
+                  UK 5
+                </div>
+                <div class="__main-content-variants--item" item-active="false">
+                  UK 5.5
+                </div>
+                <div class="__main-content-variants--item" item-active="false">
+                  UK 6
+                </div>
+                <div class="__main-content-variants--item" item-active="false">
+                  UK 6.5
+                </div>
+                <div class="__main-content-variants--item" item-active="false">
+                  UK 7
+                </div>
+                <div class="__main-content-variants--item" item-active="false">
+                  UK 7.5
+                </div>
+                <div class="__main-content-variants--item" item-active="false">
+                  UK 8
+                </div>
+                <div class="__main-content-variants--item" item-active="false">
+                  UK 8.5
+                </div>
+                <div class="__main-content-variants--item" item-active="false">
+                  UK 9
+                </div>
+                <div class="__main-content-variants--item" item-active="false">
+                  UK 9.5
+                </div>
+                <div class="__main-content-variants--item" item-active="false">
+                  UK 10
+                </div>
+                <div class="__main-content-variants--item" item-active="false">
+                  UK 10.5
+                </div>
+                <div class="__main-content-variants--item" item-active="false">
+                  UK 11
+                </div>
+                <div class="__main-content-variants--item" item-active="false">
+                  UK 11.5
+                </div>
+                <div class="__main-content-variants--item" item-active="false">
+                  UK 12
+                </div>
+                <div class="__main-content-variants--item" item-active="false">
+                  UK 12.5
+                </div>
+                <div class="__main-content-variants--item" item-active="false">
+                  UK 13
+                </div>
+                <div class="__main-content-variants--item" item-active="false">
+                  UK 13.5
+                </div>
+                <div class="__main-content-variants--item" item-active="false">
+                  UK 14
+                </div>
+              </div>
+            </div>
+
+            <div class="__main-content-text" data-cms-editable="" data-cms-field-name="Main Text">
+              <hr class="__hr mt-2 mb-2">
+              Every <span aria-current-day="">Saturday</span> we choose 10 random users giving them the chance to win fabulous prizes. Today's prize is a Charlotte Tilbury Advent Calendar 2025! There will be 10 lucky winners. Only for those living in the U.S.!
+              <br>
+              <br>
+              This survey aims to improve the service for our users.
+              <br>
+              <br>
+              Hurry up! The number of prizes is limited!
+            </div>
+
+            <!-- Раскрывающаяся секция описания набора -->
+            <div class="product-accordion" style="display: none;">
+              <div class="product-accordion__header" tabindex="0" role="button" aria-expanded="false">
+                <h2 class="product-accordion__title" data-cms-editable="" data-cms-field-name="Accordion Title">
+                 What is in the set?
+                </h2>
+                <div class="product-accordion__icon"></div>
+              </div>
+              <div class="product-accordion__content">
+                <div class="product-accordion__content-inner">
+                  <ul class="product-accordion__list" data-cms-editable="" data-cms-field-name="Accordion List" data-cms-field-type="array">
+                    <li>Busseto Dry Salami Con Vino (5 oz)</li>
+                    <li>Smoked salmon (6 oz)</li>
+                    <li>Sharp white cheddar cheese (4 oz)</li>
+                    <li>Gouda cheese (6 oz)</li>
+                    <li>Honey dill mustard (9 oz)</li>
+                    <li>Black olive spread (10.25 oz)</li>
+                    <li>Olive oil and sea salt water crackers (4 oz)</li>
+                    <li>Organic rosemary and olive oil flatbread bites (4 oz)</li>
+                    <li>Sesame sticks (10 oz)</li>
+                    <li>Chardonnay wine brittle (4 oz)</li>
+                    <li>Pine wood serving tray, 17.6 in L x 11.7 in W x 2.5 in H (44.7 cm x 29.7 cm x 6.3 cm)</li>
+                    <li>Harry &amp; David™ 2020 Cabernet Sauvignon (750 ml) - Gold Medal winner 2022 Oregon Wine Experience</li>
+                    <li>Harry &amp; David™ 2021 Pinot Noir ( 50 ml) - Silver Medal winner 2023 San Francisco International Competition</li>
+                    <li>Harry &amp; David™ 2021 Chardonnay (750 ml) - Silver Medal winner 2022 Oregon Wine Experience, Gold Medal winner 2023 San Francisco International Competition</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <hr class="__hr mt-2">
+
+            <div class="__main-questions">
+
+              <div class="__main-questions--item" item-visible="true">
+                <span class="__main-questions--item-question" data-cms-editable="" data-cms-field-name="Question 1">
+                  <b>Question 1 of 4</b>
+                  Have you ever used Charlotte Tilbury products?
+                </span>
+                <div class="__main-questions--item-answers">
+
+                  <div class="__main-questions--item-answers--item" data-cms-editable="" data-cms-field-name="Question 1 Answer 1">
+                    Yes
+                  </div>
+
+                  <div class="__main-questions--item-answers--item" data-cms-editable="" data-cms-field-name="Question 1 Answer 2">
+                    No
+                  </div>
+
+                </div>
+              </div>
+
+              <div class="__main-questions--item" item-visible="false">
+                <span class="__main-questions--item-question" data-cms-editable="" data-cms-field-name="Question 2">
+                  <b>Question 2 of 4</b>
+                  How old are you?
+                </span>
+                <div class="__main-questions--item-answers">
+
+                  <div class="__main-questions--item-answers--item" data-cms-editable="" data-cms-field-name="Question 2 Answer 1">
+                    18-29
+                  </div>
+
+                  <div class="__main-questions--item-answers--item" data-cms-editable="" data-cms-field-name="Question 2 Answer 2">
+                    30-39
+                  </div>
+
+                  <div class="__main-questions--item-answers--item" data-cms-editable="" data-cms-field-name="Question 2 Answer 3">
+                    40-49
+                  </div>
+
+                  <div class="__main-questions--item-answers--item" data-cms-editable="" data-cms-field-name="Question 2 Answer 4">
+                    50+
+                  </div>
+
+                </div>
+              </div>
+
+              <div class="__main-questions--item" item-visible="false">
+                <span class="__main-questions--item-question" data-cms-editable="" data-cms-field-name="Question 3">
+                  <b>Question 3 of 4</b>
+                  How many members are there in your family?
+                </span>
+                <div class="__main-questions--item-answers">
+
+                  <div class="__main-questions--item-answers--item" data-cms-editable="" data-cms-field-name="Question 3 Answer 1">
+                    Alone
+                  </div>
+
+                  <div class="__main-questions--item-answers--item" data-cms-editable="" data-cms-field-name="Question 3 Answer 2">
+                    1
+                  </div>
+
+                  <div class="__main-questions--item-answers--item" data-cms-editable="" data-cms-field-name="Question 3 Answer 3">
+                    2
+                  </div>
+                  <div class="__main-questions--item-answers--item" data-cms-editable="" data-cms-field-name="Question 3 Answer 4">
+                    3+
+                  </div>
+
+                </div>
+              </div>
+
+              <div class="__main-questions--item" item-visible="false">
+                <span class="__main-questions--item-question" data-cms-editable="" data-cms-field-name="Question 4">
+                  <b>Question 4 of 4</b>
+                  Do you like shopping at Charlotte Tilbury?
+                </span>
+                <div class="__main-questions--item-answers">
+
+                  <div class="__main-questions--item-answers--item" data-cms-editable="" data-cms-field-name="Question 4 Answer 1">
+                    Yes
+                  </div>
+
+                  <div class="__main-questions--item-answers--item" data-cms-editable="" data-cms-field-name="Question 4 Answer 2">
+                    No
+                  </div>
+
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+
+          <div class="__main-images">
+
+            <div class="__main-images-gallery" item-product="26468781" item-visible="true">
+              <div class="__main-images-gallery--item">
+                <img src="./index_files/1_1.png">
+              </div> 
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="gameGiftBox" item-visible="false">
+    <div class="__section-content">
+      <div class="__game-wrapper">
+        <div class="__game-wrapper-box" item-active="false">
+          <div class="__game-wrapper-box--top"></div>
+          <div class="__game-wrapper-box--inner"></div>
+          <div class="__game-wrapper-box--gift"></div>
+          <div class="__game-wrapper-box--bottom"></div>
+        </div>
+      <div class="__game-wrapper-box" item-active="false">
+          <div class="__game-wrapper-box--top"></div>
+          <div class="__game-wrapper-box--inner"></div>
+          <div class="__game-wrapper-box--gift"></div>
+          <div class="__game-wrapper-box--bottom"></div>
+        </div><div class="__game-wrapper-box" item-active="false">
+          <div class="__game-wrapper-box--top"></div>
+          <div class="__game-wrapper-box--inner"></div>
+          <div class="__game-wrapper-box--gift"></div>
+          <div class="__game-wrapper-box--bottom"></div>
+        </div><div class="__game-wrapper-box" item-active="false">
+          <div class="__game-wrapper-box--top"></div>
+          <div class="__game-wrapper-box--inner"></div>
+          <div class="__game-wrapper-box--gift"></div>
+          <div class="__game-wrapper-box--bottom"></div>
+        </div><div class="__game-wrapper-box" item-active="false">
+          <div class="__game-wrapper-box--top"></div>
+          <div class="__game-wrapper-box--inner"></div>
+          <div class="__game-wrapper-box--gift"></div>
+          <div class="__game-wrapper-box--bottom"></div>
+        </div><div class="__game-wrapper-box" item-active="false">
+          <div class="__game-wrapper-box--top"></div>
+          <div class="__game-wrapper-box--inner"></div>
+          <div class="__game-wrapper-box--gift"></div>
+          <div class="__game-wrapper-box--bottom"></div>
+        </div><div class="__game-wrapper-box" item-active="false">
+          <div class="__game-wrapper-box--top"></div>
+          <div class="__game-wrapper-box--inner"></div>
+          <div class="__game-wrapper-box--gift"></div>
+          <div class="__game-wrapper-box--bottom"></div>
+        </div><div class="__game-wrapper-box" item-active="false">
+          <div class="__game-wrapper-box--top"></div>
+          <div class="__game-wrapper-box--inner"></div>
+          <div class="__game-wrapper-box--gift"></div>
+          <div class="__game-wrapper-box--bottom"></div>
+        </div><div class="__game-wrapper-box" item-active="false">
+          <div class="__game-wrapper-box--top"></div>
+          <div class="__game-wrapper-box--inner"></div>
+          <div class="__game-wrapper-box--gift"></div>
+          <div class="__game-wrapper-box--bottom"></div>
+        </div></div>
+
+
+      <section id="gameGiftBox_welcome_modal" class="__game-modal" item-visible="false">
+        <div class="__section-content">
+          <div class="__game-modal-content" data-cms-editable="" data-cms-field-name="Welcome Modal Text">
+            <div class="__game-modal_welcome-boxImage">
+              <img src="./index_files/m_gameGiftBox_welcome_boxImage.png" alt="giftBox">
+            </div>
+            <h3 class="__game-modal-title">
+              Congratulations, we have successfully validated your answers.
+            </h3>
+            <h4><span aria-current-day="">Saturday</span>, <span aria-current-date="">27 September 2025</span>
+            </h4><p>You have the chance to win one of our prizes. 
+            </p>
+            <p>Try your luck!
+            </p>
+            <p>Simply choose the right gift box.</p>
+            <p>You have 3 attempts, good luck!</p>
+            <button type="button" class="__game-modal-button">OK</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="gameGiftBox_lose_modal" class="__game-modal" item-visible="false">
+        <div class="__section-content">
+          <div class="__game-modal-content" data-cms-editable="" data-cms-field-name="Lose Modal Text">
+            <div class="__game-modal-content--loader">
+              <div class="__game-modal-content--loader-losemark">
+                <img src="./index_files/m_gameGiftBox_losemark.png" alt="lose img">
+              </div>
+            </div>
+            <h3 class="__game-modal-title">OHHH...</h3>
+            <p>Sorry, this gift box is empty! But you can try again two more times. Good luck!</p>
+            <button type="button" class="__game-modal-button">OK</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="gameGiftBox_win_modal" class="__game-modal" item-visible="false">
+        <div class="__section-content">
+          <div class="__game-modal-content" data-cms-editable="" data-cms-field-name="Win Modal Text">
+            <div class="__game-modal_win-image">
+              <img src="./index_files/m_gameGiftBox_gift.png" alt="gift image" class="gameGiftBox_win-image">
+            </div>
+            
+            <h3 class="__game-modal-title-ok">You did it!</h3>
+            <h3 class="__game-modal-title">
+              Congratulations! You won the Charlotte Tilbury Advent Calendar 2025!</h3>
+
+            <h4><b>***THE RULES***</b></h4>
+
+            <p>1. Click 'Continue' and you will be directed to the checkout page.</p>
+            <p>2. Enter your address and pay for shipping and packaging costs.
+            </p><p>3. Your Charlotte Tilbury Advent Calendar 2025 will be delivered within 5-7 days.</p>
+            <button type="button" class="__game-modal-button">Continue</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <section id="check" item-visible="false">
+    <div class="__section-content">
+      <h2 class="__check-title" data-cms-editable="" data-cms-field-name="Check Title">Your answers will be verified!
+      </h2>
+      <div class="__check-loading"></div>
+      <div class="__check-messages">
+        <p class="__check-messages--item" item-visible="false" data-cms-editable="" data-cms-field-name="Check Line 1">
+          You answered questions 4/4!</p>
+        <p class="__check-messages--item" item-visible="false" data-cms-editable="" data-cms-field-name="Check Line 2">
+          Your IP address does not allow any conclusions to be drawn from previous requests!</p>
+        <p class="__check-messages--item" item-visible="false" data-cms-editable="" data-cms-field-name="Check Line 3">
+          Your answers have been verified!</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" item-visible="false">
+    <div id="faq_activator" class="__section-activator" item-visible="false">
+      <img class="__section-activator--button" src="./index_files/m_faq_question.png" alt="faq_open">
+    </div>
+    <div class="__section-content">
+      <div class="__container">
+        <div class="__faq-content">
+          <div class="__faq-content-title">
+            <h2 data-cms-editable="" data-cms-field-name="FAQ Title">General questions</h2>
+            <div class="__faq-content-close--button">
+              <img src="./index_files/m_faq_close.png" alt="faq_close">
+            </div>
+          </div>
+          <div class="__faq-content-body">
+
+            <div class="__faq-content-body--item" item-visible="false">
+              <div class="__faq-content-body--item-title">
+                <span class="__faq-content-body--item-title-label" data-cms-editable="" data-cms-field-name="FAQ_1 Question">How long will I have to wait to receive my prize?</span>
+                <div class="__faq-content-body--item-title-icon"></div>
+              </div>
+              <div class="__faq-content-body--item-content">
+                <p data-cms-editable="" data-cms-field-name="FAQ_1 Answer">It usually takes between 3 and 5 business
+                  days.</p>
+              </div>
+            </div>
+
+            <div class="__faq-content-body--item" item-visible="false">
+              <div class="__faq-content-body--item-title">
+                <span class="__faq-content-body--item-title-label" data-cms-editable="" data-cms-field-name="FAQ_2 Question">Are there hidden charges?</span>
+                <div class="__faq-content-body--item-title-icon"></div>
+              </div>
+              <div class="__faq-content-body--item-content">
+                <p data-cms-editable="" data-cms-field-name="FAQ_2 Answer">No. Once you win a prize and enter your
+                  details, we will take care of the rest. You will only need to pay for shipping.</p>
+              </div>
+            </div>
+
+            <div class="__faq-content-body--item" item-visible="false">
+              <div class="__faq-content-body--item-title">
+                <span class="__faq-content-body--item-title-label" data-cms-editable="" data-cms-field-name="FAQ_3 Question">I am a winner, why do I need to answer questions / guess the
+                  box?</span>
+                <div class="__faq-content-body--item-title-icon"></div>
+              </div>
+              <div class="__faq-content-body--item-content">
+                <p data-cms-editable="" data-cms-field-name="FAQ_3 Answer">You are not yet a winner, but you were one of
+                  the 100 people selected to win our prize.</p>
+              </div>
+            </div>
+
+            <div class="__faq-content-body--item" item-visible="false">
+              <div class="__faq-content-body--item-title">
+                <span class="__faq-content-body--item-title-label" data-cms-editable="" data-cms-field-name="FAQ_4 Question">How will I receive the prize if I win?</span>
+                <div class="__faq-content-body--item-title-icon"></div>
+              </div>
+              <div class="__faq-content-body--item-content">
+                <p data-cms-editable="" data-cms-field-name="FAQ_4 Answer">First, you need to indicate your delivery
+                  address and contact details. Our system will ask you for this. Then, you will need to prove that you
+                  are the right person, as the prize is intended for only one person.</p>
+              </div>
+            </div>
+
+            <div class="__faq-content-body--item" item-visible="false">
+              <div class="__faq-content-body--item-title">
+                <span class="__faq-content-body--item-title-label" data-cms-editable="" data-cms-field-name="FAQ_5 Question">How much do I have to pay for the prize?</span>
+                <div class="__faq-content-body--item-title-icon"></div>
+              </div>
+              <div class="__faq-content-body--item-content">
+                <p data-cms-editable="" data-cms-field-name="FAQ_5 Answer">You only pay once, this amount, which was
+                  initially mentioned, is the cost of delivering the prize to your home!</p>
+              </div>
+            </div>
+
+            <div class="__faq-content-body--item" item-visible="false">
+              <div class="__faq-content-body--item-title">
+                <span class="__faq-content-body--item-title-label" data-cms-editable="" data-cms-field-name="FAQ_6 Question">I can't use my credit card, has the transaction failed?</span>
+                <div class="__faq-content-body--item-title-icon"></div>
+              </div>
+              <div class="__faq-content-body--item-content">
+                <p data-cms-editable="" data-cms-field-name="FAQ_6 Answer">If you cannot use your credit card, it means
+                  your bank has blocked your account: you need to verify it.</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="fbComments" item-visible="true">
+    <div class="__section-content">
+      <div class="__fbComments-form">
+        <h3 class="__fbComments-form--title" data-cms-editable="" data-cms-field-name="Comments Title">Comments:
+        </h3>
+        <div class="__fbComments-form--wrapper">
+          <div class="__fbComments-form--text">
+            <div class="__fbComments-form--text--icon">
+              <img src="./index_files/m_fbComments_anon_photo.png" alt="anon">
+            </div>
+            <textarea placeholder="Write a comment..." class="__fbComments-form--text--input"></textarea>
+            <button class="__fbComments-form--text-sendBtn" data-cms-editable="" data-cms-field-name="Comments Button Send">Send</button>
+          </div>
+          <div class="__fbComments-form--icons">
+            <div class="__fbComments-form--icons--item">
+              <img src="./index_files/m_fbComments_smile.png" alt="">
+            </div>
+            <div class="__fbComments-form--icons--item">
+              <img src="./index_files/m_fbComments_camera.png" alt="">
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="__fbComments-list">
+        <div class="__fbComments-list--item">
+          <div class="__fbComments-list--item--container">
+            <div class="__fbComments-list--item--avatar">
+              <img src="./index_files/m_fbComments_av8.webp">
+            </div>
+            <div class="__fbComments-list--item--content">
+              <div class="__fbComments-list--item--content--name" data-cms-editable="" data-cms-field-name="Comment 1 Name 1">
+                Sarah Johnson
+              </div>
+              <div class="__fbComments-list--item--content--text" data-cms-editable="" data-cms-field-name="Comment 1 Text 1">
+                This is why I love Charlotte Tilbury — you always know how to delight us with amazing promotions! Thank you ❤️
+              </div>
+              
+              <div class="__fbComments-list--item--content--actions">
+                <span>
+                  <img src="./index_files/m_fbComments_like.png">
+                </span>
+                <span>
+                  <img src="./index_files/m_fbComments_surprise.png">
+                </span>
+                <span>
+                  <img src="./index_files/m_fbComments_love.png">
+                </span>
+                <h3 data-cms-editable="" data-cms-field-name="Comment 1 Likes 1">62</h3>
+              </div>
+            </div>
+            <div class="__fbComments-list--item--time" data-cms-editable="" data-cms-field-name="Comment 1 Date 1">
+              <span>7 h</span>
+              <span>Like</span>
+              <span>Comment</span>
+            </div>
+          </div>
+        </div>
+        <div class="__fbComments-list--item">
+          <div class="__fbComments-list--item--container">
+            <div class="__fbComments-list--item--avatar">
+              <img src="./index_files/m_fbComments_av3.webp">
+            </div>
+            <div class="__fbComments-list--item--content">
+              <div class="__fbComments-list--item--content--name" data-cms-editable="" data-cms-field-name="Comment 3 Name 3">
+                Jennifer Williams
+              </div>
+              <div class="__fbComments-list--item--content--text" data-cms-editable="" data-cms-field-name="Comment 3 Text 3">
+                Found out about this promotion from my friend, she already received her calendar and showed me that there are really top brands inside 😍 Decided to try it too, my order arrived in 4 days, beautiful packaging and everything is perfect 🎁
+              </div>
+              <img src="./index_files/m_fbComments_review1.png">
+              <div class="__fbComments-list--item--content--actions">
+                <span>
+                  <img src="./index_files/m_fbComments_like.png">
+                </span>
+                <span>
+                  <img src="./index_files/m_fbComments_surprise.png">
+                </span>
+                <span>
+                  <img src="./index_files/m_fbComments_love.png">
+                </span>
+                <h3 data-cms-editable="" data-cms-field-name="Comment 3 Likes 3">31</h3>
+              </div>
+            </div>
+            <div class="__fbComments-list--item--time" data-cms-editable="" data-cms-field-name="Comment 3 Date 3">
+              <span>3 h</span>
+              <span>Like</span>
+              <span>Comment</span>
+            </div>
+          </div>
+        </div>
+        <div class="__fbComments-list--item">
+          <div class="__fbComments-list--item--container">
+            <div class="__fbComments-list--item--avatar">
+              <img src="./index_files/m_fbComments_av4.webp">
+            </div>
+            <div class="__fbComments-list--item--content">
+              <div class="__fbComments-list--item--content--name" data-cms-editable="" data-cms-field-name="Comment 5 Name 5">
+                Amanda Davis
+              </div>
+              <div class="__fbComments-list--item--content--text" data-cms-editable="" data-cms-field-name="Comment 5 Text 5">
+                I don't usually write reviews, but I really couldn't stay silent about this one 😊 So happy I managed to get in on this promotion! Placed my order and waiting for the courier.
+              </div>
+              <div class="__fbComments-list--item--content--actions">
+                <span>
+                  <img src="./index_files/m_fbComments_like.png">
+                </span>
+                <span>
+                  <img src="./index_files/m_fbComments_surprise.png">
+                </span>
+                <span>
+                  <img src="./index_files/m_fbComments_love.png">
+                </span>
+                <h3 data-cms-editable="" data-cms-field-name="Comment 5 Likes 5">162</h3>
+              </div>
+            </div>
+            <div class="__fbComments-list--item--time" data-cms-editable="" data-cms-field-name="Comment 5 Date 5">
+              <span>1 day</span>
+              <span>Like</span>
+              <span>Comment</span>
+            </div>
+          </div>
+        </div>
+        <div class="__fbComments-list--item">
+          <div class="__fbComments-list--item--container">
+            <div class="__fbComments-list--item--avatar">
+              <img src="./index_files/m_fbComments_av5.webp">
+            </div>
+            <div class="__fbComments-list--item--content">
+              <div class="__fbComments-list--item--content--name" data-cms-editable="" data-cms-field-name="Comment 8 Name 8">
+                Emily Thompson
+              </div>
+              <div class="__fbComments-list--item--content--text" data-cms-editable="" data-cms-field-name="Comment 8 Text 8">
+                The calendar arrived in 5 days, everything is perfect, all products are authentic ✨
+              </div>
+              <div class="__fbComments-list--item--content--actions">
+                <span>
+                  <img src="./index_files/m_fbComments_like.png">
+                </span>
+                <span>
+                  <img src="./index_files/m_fbComments_surprise.png">
+                </span>
+                <span>
+                  <img src="./index_files/m_fbComments_love.png">
+                </span>
+                <h3 data-cms-editable="" data-cms-field-name="Comment 8 Likes 8">22</h3>
+              </div>
+            </div>
+            <div class="__fbComments-list--item--time" data-cms-editable="" data-cms-field-name="Comment 8 Date 8">
+              <span>2 days 3 h</span>
+              <span>Like</span>
+              <span>Comment</span>
+            </div>
+          </div>
+        </div>
+        <div class="__fbComments-list--item">
+          <div class="__fbComments-list--item--container">
+            <div class="__fbComments-list--item--avatar">
+              <img src="./index_files/m_fbComments_av6.webp">
+            </div>
+            <div class="__fbComments-list--item--content">
+              <div class="__fbComments-list--item--content--name" data-cms-editable="" data-cms-field-name="Comment 10 Name 10">
+                Michael Brown
+              </div>
+              <div class="__fbComments-list--item--content--text" data-cms-editable="" data-cms-field-name="Comment 10 Text 10">
+                I've never bought advent calendars before, but decided to try at this price — and I was pleasantly surprised! 🎀
+              </div>
+              <div class="__fbComments-list--item--content--actions">
+                <span>
+                  <img src="./index_files/m_fbComments_like.png">
+                </span>
+                <span>
+                  <img src="./index_files/m_fbComments_surprise.png">
+                </span>
+                <span>
+                  <img src="./index_files/m_fbComments_love.png">
+                </span>
+                <h3 data-cms-editable="" data-cms-field-name="Comment 10 Likes 10">10</h3>
+              </div>
+            </div>
+            <div class="__fbComments-list--item--time" data-cms-editable="" data-cms-field-name="Comment 10 Date 10">
+              <span>2 days 12h</span>
+              <span>Like</span>
+              <span>Comment</span>
+            </div>
+          </div>
+        </div>
+        <div class="__fbComments-list--item">
+          <div class="__fbComments-list--item--container">
+            <div class="__fbComments-list--item--avatar">
+              <img src="./index_files/m_fbComments_av7.webp">
+            </div>
+            <div class="__fbComments-list--item--content">
+              <div class="__fbComments-list--item--content--name" data-cms-editable="" data-cms-field-name="Comment 11 Name 11">
+                Jessica Thompson
+              </div>
+              <div class="__fbComments-list--item--content--text" data-cms-editable="" data-cms-field-name="Comment 11 Text 11">
+                Charlotte Tilbury has surprised us again! ✨ A real treat for customers — you know how to make great surprises.
+              </div>
+              <div class="__fbComments-list--item--content--actions">
+                <span>
+                  <img src="./index_files/m_fbComments_like.png">
+                </span>
+                <span>
+                  <img src="./index_files/m_fbComments_surprise.png">
+                </span>
+                <span>
+                  <img src="./index_files/m_fbComments_love.png">
+                </span>
+                <h3 data-cms-editable="" data-cms-field-name="Comment 11 Likes 11">14</h3>
+              </div>
+            </div>
+            <div class="__fbComments-list--item--time" data-cms-editable="" data-cms-field-name="Comment 11 Date 11">
+              <span>2 days 12h</span>
+              <span>Like</span>
+              <span>Comment</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cartPayment" aria-description="checkout">
+    <div class="__section-content">
+      <div class="__cartWrapper">
+        <form class="__cartForm" id="checkoutForm">
+          <input type="hidden" name="country_code_landings">
+          <input type="hidden" name="product_name_landings">
+          <input type="hidden" name="product_image_landings">
+          <input type="hidden" name="phone_landings">
+          <div class="__cartForm-container">
+            <div class="__cartForm-container--item">
+              <div class="__cartForm-product-name" id="cartPaymentOfferName">
+
+              </div>
+              <div class="__cartForm-product-photo" id="cartPaymentOfferPhoto">
+
+                <img src="https://boxofwins.com/Q0ILS6oNTl?utm_id=J4vFJUHGk4YQ8sXmUyXI&amp;utm_medium=0qsdI3rjQA&amp;utm_campaign=FKJsq3CHz5&amp;utm_content=10V6seBPr5&amp;utm_visit=f116571a-91ae-4b72-a970-6e1d9ba82d40" alt="offer photo">
+              </div>
+            </div>
+            <div class="__cartForm-container--item">
+              <div class="__cartForm-payment-detail">
+                <div class="__cartForm-payment-detail--cost">
+                  <div class="__cartForm-payment-detail--order-price">
+                    <h3 data-cms-editable="" data-cms-field-name="Order Price">Total</h3>
+                    <h3 id="cartPaymentOfferName">
+
+                    </h3>
+                  </div>
+                  <div class="__cartForm-payment-detail--delivery-price">
+                    <h3 data-cms-editable="" data-cms-field-name="Delivery Price Text">Shipping Cost</h3>
+                    <h3 data-cms-editable="" data-cms-field-name="Delivery Price">Free</h3>
+                  </div>
+                </div>
+                <div class="__cartForm-payment-detail--total-price">
+                  <h3 data-cms-editable="" data-cms-field-name="Total Price Text">Total Price</h3>
+                  <h3 id="cartPaymentOfferName">
+
+                  </h3>
+                </div>
+                <div class="__cartForm-payment-detail--secure">
+                  <h3 class="__cartForm-payment--secure" data-cms-editable="" data-cms-field-name="Secure Text">
+                    GUARANTEED SECURE PAYMENT
+                  </h3>
+                  <div class="__cartForm-payment--icons">
+                    <div class="__cartForm-payment--icons--item">
+                      <img src="./index_files/m_cartPayment_google.png">
+                    </div>
+                    <div class="__cartForm-payment--icons--item">
+                      <img src="./index_files/m_cartPayment_masterCard.svg">
+                    </div>
+                    <div class="__cartForm-payment--icons--item">
+                      <img src="./index_files/m_cartPayment_visa.svg">
+                    </div>
+                    <div class="__cartForm-payment--icons--item">
+                      <img src="./index_files/m_cartPayment_norton.png">
+                    </div>
+                    <div class="__cartForm-payment--icons--item">
+                      <img src="./index_files/m_cartPayment_satisfaction.svg">
+                    </div>
+                    <div class="__cartForm-payment--icons--item">
+                      <img src="./index_files/m_cartPayment_expresshaping.svg">
+                    </div>
+                    <div class="__cartForm-payment--icons--item">
+                      <img src="./index_files/m_cartPayment_moneyback.svg">
+                    </div>
+                    <div class="__cartForm-payment--icons--item">
+                      <img src="./index_files/m_cartPayment_guard.svg">
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="__cartForm-form">
+                <h3 class="__cartForm-form--title" data-cms-editable="" data-cms-field-name="Form Title">Please fill in
+                  your personal details:</h3>
+                <div class="__cartForm-form_container">
+                  <div class="__cartForm-form--row">
+                    <div class="__cartForm-form--row-group __cartForm-form--row-group_half">
+                      <input type="text" id="cartPaymentNameField" name="first_name_landings" required="">
+                      <label for="cartPaymentNameField" class="__cartForm-form--label" data-cms-editable="" data-cms-field-name="First Name Label">First Name</label>
+                    </div>
+                    <div class="__cartForm-form--row-group __cartForm-form--row-group_half">
+                      <input type="text" id="cartPaymentFamilyField" name="last_name_landings" required="">
+                      <label for="cartPaymentFamilyField" class="__cartForm-form--label" data-cms-editable="" data-cms-field-name="Last Name Label">Last Name</label>
+                    </div>
+                  </div>
+                  <div class="__cartForm-form--row">
+                    <div class="__cartForm-form--row-group">
+                      <input type="text" id="cartPaymentAddressField" name="address_landings" required="">
+                      <label for="cartPaymentAddressField" class="__cartForm-form--label" data-cms-editable="" data-cms-field-name="Address Label">Address</label>
+                    </div>
+                  </div>
+                  <div class="__cartForm-form--row">
+                    <div class="__cartForm-form--row-group">
+                      <input type="text" id="cartPaymentZipField" name="zip_code_landings" required="">
+                      <label for="cartPaymentZipField" class="__cartForm-form--label" data-cms-editable="" data-cms-field-name="Zip Code Label">Zip Code</label>
+                    </div>
+                    <div class="__cartForm-form--row-group">
+                      <input type="text" id="cartPaymentCityField" name="city_landings" required="">
+                      <label for="cartPaymentCityField" class="__cartForm-form--label" data-cms-editable="" data-cms-field-name="City Label">City</label>
+                    </div>
+                  </div>
+                  <div class="__cartForm-form--row">
+                    <div class="__cartForm-form--row-group">
+                      <input type="text" id="cartPaymentPhoneField" name="phone_masked" required="">
+                      <label for="cartPaymentPhoneField" class="__cartForm-form--label" data-cms-editable="" data-cms-field-name="Phone Label">Phone</label>
+                    </div>
+                  </div>
+                  <div class="__cartForm-form--row">
+                    <div class="__cartForm-form--row-group">
+                      <input type="text" id="cartPaymentEmailField" name="email_landings" required="">
+                      <label for="cartPaymentEmailField" class="__cartForm-form--label" data-cms-editable="" data-cms-field-name="Email Label">Email Address</label>
+                    </div>
+                  </div>
+                </div>
+                <button type="submit" id="submitButton" class="__cartForm-form--submitBtn" data-cms-editable="" data-cms-field-name="Submit Button">NEXT</button>
+              </div>
+              <div class="__cartPayment-badge">
+                <h3 class="__cartPayment-badge--title" data-cms-editable="" data-cms-field-name="Badge Title">TRUSTED
+                  STORE
+                </h3>
+                <h3 class="__cartPayment-badge--subtitle" data-cms-editable="" data-cms-field-name="Badge Subtitle">
+                  SECURE PAYMENT</h3>
+              </div>
+            </div>
+          </div>
+        <input type="hidden" name="26df8bb6e83e85b928fb92866bd110be" value="0107a9377be6093ba00c527f1119db0d"><input type="hidden" name="ae0ef50774c536472102a84b9c3cc7ab" value="f0e5f3a859b91932a99b080c3075260b"></form>
+      </div>
+    </div>
+  </section>
+
+  <section id="footer" item-visible="true"> 
+    <div class="__section-content"> 
+      <footer>
+        <h3 class="footer-participate">Participate before it`s too late</h3>
+        <h3 class="footer-copyright">© Copyright 2025 - All rights reserved.</h3>
+        <h3>Customer Service</h3>
+        <h3 class="footer-policy">Privacy Policy | Contact US</h3>
+      </footer>
+    </div> 
+  </section> 
+
+
+  <script src="./index_files/swiper-bundle.min.js.download" referrerpolicy="no-referrer"></script>
+  <script src="./index_files/lib_intlTelInput.min.js.download"></script>
+  <script src="./index_files/lib_intlTelInput_utils.js.download"></script>
+  <script src="./index_files/lib_imask.js.download"></script>
+  <script src="./index_files/land_tools.js.download"></script>
+  <script src="./index_files/land_devtools.js.download"></script><div id="__devtools" item-visible="false"><div class="__devtools-content"><h2>DEVTOOLS</h2><button class="__devtools-close-button">(x) Close</button><div class="__devtools-select-container"><label>Flow:</label><select class="__devtools-select"><option value="">-- Select flow --</option><option value="main">main</option><option value="check">check</option><option value="gameGiftBox">gameGiftBox</option><option value="cartPayment">cartPayment</option></select></div><div class="__devtools-select-container"><label>Step:</label><select class="__devtools-select"><option value="main_open_section">main_open_section [always]</option><option value="main_timerNotification_visible">main_timerNotification_visible [auto]</option><option value="main_faq_button_hide">main_faq_button_hide</option><option value="main_timerNotification_hide">main_timerNotification_hide [auto]</option><option value="main_close_section">main_close_section [auto]</option><option value="main_next_flow">main_next_flow [auto]</option></select></div><div class="__devtools-checkbox-container"><label for="__devtools-animations-checkbox">Fast Animations:</label><input id="__devtools-animations-checkbox" type="checkbox"></div><div class="__devtools-buttons-container"><button>(+) Apply</button><button>(-) Reset All</button></div></div></div>
+  <div id="__devtools" item-visible="false">
+    <div class="__devtools-content">
+      <h2>DEVTOOLS</h2><button class="__devtools-close-button">(x) Close</button>
+      <div class="__devtools-select-container"><label>Flow:</label><select class="__devtools-select">
+          <option value="">-- Select flow --</option>
+          <option value="main">main</option>
+          <option value="check">check</option>
+          <option value="gameGiftBox">gameGiftBox</option>
+          <option value="cartPayment">cartPayment</option>
+        </select></div>
+      <div class="__devtools-select-container"><label>Step:</label><select class="__devtools-select">
+          <option value="">-- Select step --</option>
+        </select></div>
+      <div class="__devtools-checkbox-container"><label for="__devtools-animations-checkbox">Fast
+          Animations:</label><input id="__devtools-animations-checkbox" type="checkbox"></div>
+      <div class="__devtools-buttons-container"><button>(+) Apply</button><button>(-) Reset All</button></div>
+    </div>
+  </div>
+
+  <script src="./index_files/m_currentDate.js.download"></script>
+  <script src="./index_files/m_currentDay.js.download"></script>
+  <script src="./index_files/m_timer.js.download"></script>
+  <script src="./index_files/index.js.download"></script>
+  <script src="./index_files/m_faq.js.download"></script>
+  <script src="./index_files/m_check.js.download"></script>
+  <script src="./index_files/m_giftBoxUp.js.download"></script>
+  <script src="./index_files/m_cartPayment.js.download"></script>
+  <script src="./index_files/m_notifications.js.download"></script>
+  <script src="./index_files/m_accordion.js.download"></script>
+  <script src="./index_files/m_landRedirect.js.download"></script>
+  <script src="./index_files/m_expiration_timer.js.download"></script>
+  <script>
+    // Запускаем инициализацию шагов лендинга
+    window.__landing_tools.RunInitSteps();
+
+  </script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const form = document.querySelector('#checkoutForm');
+      const inputs = form.querySelectorAll('input:not([type="hidden"]):not([type="radio"])');
+
+      inputs.forEach(input => {
+        input.setAttribute('required', '');
+
+        input.addEventListener('invalid', function (e) {
+          if (!this.value) {
+            this.reportValidity();
+          }
+        });
+      });
+    });
+  </script>
+<script>
+  const cartSections = document.querySelectorAll("section[aria-description='checkout']");
+
+  cartSections.forEach(cartSection => {
+    cartSection.addEventListener("opened", () => {
+      const s_kw = (k) => {
+        return `__${window.__landing_settings.landing_id}_${k}`;
+      };
+      const alreadyOpened = localStorage.getItem(s_kw("cart_opened"));
+      if (alreadyOpened) return;
+
+      localStorage.setItem(s_kw("cart_opened"), "true");
+
+      fetch(
+        "/api/v1/trigger/conversion/" +
+          aio.visit.uuid +
+          "/bae36ece-da4f-4f7d-b45f-f3720d24b035?unique=" +
+          aio.visit.uuid
+      );
+    });
+  });
+</script>
+<script>
+  // Вызываем функцию после загрузки DOM
+  document.addEventListener("DOMContentLoaded", () => {
+    const globalLink = "?26df8bb6e83e85b928fb92866bd110be=0107a9377be6093ba00c527f1119db0d&ae0ef50774c536472102a84b9c3cc7ab=f0e5f3a859b91932a99b080c3075260b";
+    // Создаем объект URLSearchParams
+    const searchParams = new URLSearchParams(globalLink);
+
+    // Получаем формы (если их несколько)
+    const forms = document.querySelectorAll("section[aria-description='checkout'] form");
+
+    forms.forEach((form) => {
+      // Добавляем каждый параметр как скрытое поле в форму
+      for (const [key, value] of searchParams.entries()) {
+        const hiddenField = document.createElement("input");
+        hiddenField.type = "hidden";
+        hiddenField.name = key;
+        hiddenField.value = value;
+        form.appendChild(hiddenField);
+      }
+    });
+  });
+</script>
+<script>
+    (() => {
+        window.aioBus = window.aioBus || [];
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const inputs = [];
+            const events = {
+                'input': 'blue',
+                'textarea': 'blur',
+                'select': 'blur',
+            };
+            const forms = document.querySelectorAll("section[aria-description='checkout'] form");
+
+            // listener
+            const listener = function (control) {
+                return () => {
+                    if (control.value.length > 0) {
+                        const weAreSending =
+                            !inputs[control.name] ||
+                            inputs[control.name].length < control.value.length ||
+                            (inputs[control.name].length === control.value.length && inputs[control.name] !== control.value);
+                        if (weAreSending) {
+                            inputs[control.name] = control.value;
+                            window.aioBus.push({type: "trigger", key: control.name, value: control.value});
+                        }
+                    }
+                };
+            };
+
+            // bind
+            forms.forEach((form) => {
+                try {
+                    Object.keys(events).forEach((i) => {
+                        try {
+                            const controls = form.querySelectorAll(i);
+                            controls.forEach((control) => {
+                                control.addEventListener(events[i], listener(control));
+                            });
+                        }
+                        catch (e) {
+                            console.error(e);
+                        }
+                    });
+                }
+                catch (e) {
+                    console.error(e);
+                }
+            });
+        });
+    })();
+</script>
+
+
+
+<script src="./index_files/main.js.download"></script>
+
+
+
+
+
+
+
+</body></html>

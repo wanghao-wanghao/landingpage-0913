@@ -1,0 +1,151 @@
+/* Стили для раскрывающейся секции описания набора */
+
+.product-accordion {
+  margin: 20px 0;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  background: #ffffff;
+}
+
+.product-accordion__header {
+  background: #f8f9fa;
+  color: #333;
+  padding: 16px 20px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: background-color 0.2s ease;
+  user-select: none;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.product-accordion__header:hover {
+  background: #f0f1f2;
+}
+
+.product-accordion__title {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0;
+  color: #333;
+}
+
+.product-accordion__icon {
+  font-size: 14px;
+  transition: transform 0.2s ease;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #666;
+}
+
+.product-accordion__icon::before {
+  content: '▼';
+  font-weight: normal;
+}
+
+.product-accordion.active .product-accordion__icon {
+  transform: rotate(180deg);
+}
+
+.product-accordion__content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease-out, padding 0.3s ease-out;
+  background: #ffffff;
+}
+
+.product-accordion.active .product-accordion__content {
+  max-height: 300px;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.product-accordion__content-inner {
+  line-height: 1.5;
+  color: #333;
+}
+
+.product-accordion__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.product-accordion__list li {
+  padding: 6px 0;
+  position: relative;
+  padding-left: 20px;
+  color: #555;
+  font-size: 1.1rem;
+}
+
+.product-accordion__list li::before {
+  content: '•';
+  color: #999;
+  font-weight: bold;
+  position: absolute;
+  left: 0;
+  top: 6px;
+}
+
+/* Стилизация скроллбара */
+.product-accordion__content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.product-accordion__content::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 3px;
+}
+
+.product-accordion__content::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 3px;
+}
+
+.product-accordion__content::-webkit-scrollbar-thumb:hover {
+  background: #a1a1a1;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+  .product-accordion__header {
+    padding: 14px 16px;
+  }
+  
+  .product-accordion__title {
+    font-size: 15px;
+  }
+  
+  .product-accordion.active .product-accordion__content {
+    padding: 16px;
+    max-height: 250px;
+  }
+  
+  .product-accordion__list li {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .product-accordion__header {
+    padding: 12px 14px;
+  }
+  
+  .product-accordion__title {
+    font-size: 14px;
+  }
+  
+  .product-accordion.active .product-accordion__content {
+    padding: 14px;
+    max-height: 200px;
+  }
+  
+  .product-accordion__list li {
+    font-size: 0.9rem;
+  }
+}
