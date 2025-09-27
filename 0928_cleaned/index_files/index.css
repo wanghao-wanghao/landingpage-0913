@@ -1,3 +1,5 @@
+/* Custom fonts removed - using web safe fonts */
+/* 
 @font-face {
   font-family: "Pan Display";
   src: url("../assets/font_pan_display_r.ttf");
@@ -9,6 +11,7 @@
   src: url("../assets/font_pan_display_b.ttf");
   font-weight: 700;
 }
+*/
 
 @keyframes fadeIn {
   0% {

@@ -13,14 +13,16 @@ remainingTime = initialMinutes * 60 + initialSeconds;
 function updateTimer() {
     if (remainingTime <= 0) {
         clearInterval(timerInterval);
-        document.querySelector('#main .__main-timer').textContent = '00:00';
+        const timerElement = document.querySelector('[time-expiration]') || document.querySelector('#main .__main-timer');
+        if (timerElement) timerElement.textContent = '00:00';
         return;
     }
     remainingTime -= 1;
     // LocalStorage removed
     const minutes = String(Math.floor(remainingTime / 60)).padStart(2, '0');
     const seconds = String(remainingTime % 60).padStart(2, '0');
-    document.querySelector('#main .__main-timer').textContent = `${minutes}:${seconds}`;
+    const timerElement = document.querySelector('[time-expiration]') || document.querySelector('#main .__main-timer');
+    if (timerElement) timerElement.textContent = `${minutes}:${seconds}`;
 }
 
 function startTimer() {
@@ -32,7 +34,9 @@ function stopTimer() {
     // LocalStorage removed
 }
 
-// Start the timer
-startTimer();
+// Start the timer after DOM is loaded
+document.addEventListener('DOMContentLoaded', function() {
+    startTimer();
+});
 
 })(window);
