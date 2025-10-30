@@ -1,0 +1,51 @@
+#header header{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 84px;
+  padding: 0px 12px;
+}
+
+#header .__header_logo{
+  display: flex;
+  align-items: center;
+}
+
+#header .__header_logo svg{
+  height: 44px;
+}
+
+#header .subheader{
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+}
+
+#header .__subheader-row_date{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #340c0c;
+  color: #fde8e0;
+  min-height: 32px;
+  padding: 0 12px;
+  font-weight: 800;
+}
+
+#header .__subheader-row_attention{
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background-color: #fde8e0;
+  color: #340c0c;
+  font-weight: 800;
+  min-height: 32px;
+  padding: 0 12px
+}
+
+#header .__subheader_attention-icon svg{
+  width: 16px;
+  height: 16px;
+}
+
+

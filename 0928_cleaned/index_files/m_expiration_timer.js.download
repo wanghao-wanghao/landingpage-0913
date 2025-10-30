@@ -1,0 +1,108 @@
+((w) => {
+  // LocalStorage removed - using memory only
+  // const storageKey = 'expirationTimeV2';
+  
+  // Форматируем время в формате MM:SS
+  function formatTime(seconds) {
+    // Убеждаемся, что seconds - это число и оно не отрицательное
+    seconds = Math.max(0, Number(seconds) || 0);
+    
+    const minutes = Math.floor(seconds / 60);
+    const secs = seconds % 60;
+    
+    return `${String(minutes).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+  }
+  
+  // Класс для управления таймером
+  class ExpirationTimer {
+    constructor(element) {
+      // Получаем значение атрибута (время в минутах)
+      const minutesAttr = element.getAttribute('time-expiration');
+      this.initialMinutes = minutesAttr ? parseInt(minutesAttr, 10) : 14; // По умолчанию 14 минут
+      
+      // Проверяем, что initialMinutes - это корректное число
+      if (isNaN(this.initialMinutes) || this.initialMinutes <= 0) {
+        this.initialMinutes = 14;
+      }
+      
+      this.initialSeconds = this.initialMinutes * 60;
+      this.remainingSeconds = this.initialSeconds;
+      this.element = element;
+      
+      // LocalStorage removed - always use initial time
+      this.loadFromStorage();
+      
+      // Отображаем начальное время
+      this.updateDisplay();
+    }
+    
+    // LocalStorage removed - method disabled
+    loadFromStorage() {
+      // Always use initial time, no persistence
+      this.remainingSeconds = this.initialSeconds;
+    }
+    
+    // Сброс таймера к начальному значению
+    resetTimer() {
+      this.remainingSeconds = this.initialSeconds;
+      
+      // LocalStorage removed
+      // const endTime = Math.floor(Date.now() / 1000) + this.remainingSeconds;
+      // localStorage.setItem(storageKey, endTime.toString());
+    }
+    
+    // Обновление отображения
+    updateDisplay() {
+      if (!this.element) return;
+      
+      // Форматируем и отображаем время
+      this.element.textContent = formatTime(this.remainingSeconds);
+    }
+    
+    // Обновление таймера (вызывается каждую секунду)
+    update() {
+      // Если время истекло
+      if (this.remainingSeconds <= 0) {
+        this.element.textContent = '00:00';
+        return false; // Сигнал о том, что таймер истек
+      }
+      
+      // Уменьшаем на одну секунду
+      this.remainingSeconds -= 1;
+      
+      // Обновляем отображение
+      this.updateDisplay();
+      
+      return true; // Продолжаем отсчет
+    }
+  }
+  
+  // Переменные для хранения таймера и интервала
+  let timer;
+  let timerInterval;
+  
+  // Функция обновления, вызываемая интервалом
+  function updateTimerTick() {
+    if (timer && !timer.update()) {
+      // Если таймер истек, останавливаем интервал
+      clearInterval(timerInterval);
+    }
+  }
+  
+  // Инициализируем таймер при загрузке DOM
+  document.addEventListener('DOMContentLoaded', () => {
+    // LocalStorage removed
+    // localStorage.removeItem('expirationTime');
+    
+    const timerElement = document.querySelector('[time-expiration]');
+    
+    if (timerElement) {
+      // Создаем новый таймер
+      timer = new ExpirationTimer(timerElement);
+      
+      // Запускаем интервал обновления
+      timerInterval = setInterval(updateTimerTick, 1000);
+    }
+  });
+  
+})(window);

@@ -1,0 +1,233 @@
+// Инициализация api для работы с local storage
+((w) => {
+  const { InitStore } = w.__landing_store;
+
+  InitStore("gameGiftBox", (UpdateStore, GetStore) => {
+    const sOpenedBoxes = GetStore("openedBoxes");
+    const sWinningBoxIndex = GetStore("winningBoxIndex");
+
+    let openedBoxes = sOpenedBoxes ?? [];
+    let winningBoxIndex = sWinningBoxIndex ?? null;
+
+    const GetOpenedBoxes = () => openedBoxes;
+    const UpdateOpenedBoxes = (boxes) => {
+      UpdateStore("openedBoxes", boxes);
+      openedBoxes = boxes;
+    };
+
+    const GetWinningBoxIndex = () => winningBoxIndex;
+    const UpdateWinningBoxIndex = (boxIndex) => {
+      UpdateStore("winningBoxIndex", boxIndex);
+      winningBoxIndex = boxIndex;
+    };
+
+    return {
+      GetOpenedBoxes,
+      UpdateOpenedBoxes,
+      GetWinningBoxIndex,
+      UpdateWinningBoxIndex,
+    };
+  });
+})(window);
+
+// Код для дублирования коробок
+((w) => {
+  const gameWrapper = document.querySelector("#gameGiftBox .__game-wrapper");
+  const gameWrapperBox = gameWrapper.querySelector(".__game-wrapper-box");
+
+  const gameBoxMax = 8; // колво коробок +1, если 8, то будет 9 и тд.
+
+  // Дублируем 8 раз .__game-wrapper-box
+  for (let i = 1; i <= gameBoxMax; i++) {
+    const clone = gameWrapperBox.cloneNode(true);
+    gameWrapper.appendChild(clone);
+  }
+})(window);
+
+((w) => {
+  const land_store = w.__landing_store;
+  const land_tools = w.__landing_tools;
+
+  const isFastAnimations = land_store.devtoolsStore.GetDevtoolsFastAnimations();
+
+  const gameWrapper = document.querySelector("#gameGiftBox .__game-wrapper");
+  const gameWrapperBoxes = gameWrapper.querySelectorAll(".__game-wrapper-box");
+
+  // Сколько коробок нужно открыть до победного, если хотим не 2, то прийдеться еще изменять flow
+  const gameFlowStepsCount = 2;
+
+  // Флаг для блокировки открытия коробки
+  let isOpenProcessing = false;
+
+  const GetRestBoxesCount = () => {
+    return (
+      gameFlowStepsCount - land_store.gameGiftBoxStore.GetOpenedBoxes().length
+    );
+  };
+
+  // Функция для открытия коробки
+  const OpenBox = (index, box) => {
+    // Если уже есть победитель, то ничего не делаем
+    if (land_store.gameGiftBoxStore.GetWinningBoxIndex() !== null) return;
+
+    // Если уже открывается, то ничего не делаем
+    if (isOpenProcessing) return;
+
+    // Проверяем, открыта ли коробка
+    const isOpened = box.getAttribute("item-active") === "true";
+
+    // Если коробка уже открыта, то ничего не делаем
+    if (isOpened) return;
+
+    // Блокируем открытие коробки, пока не откроется текущая коробка
+    isOpenProcessing = true;
+
+    // Поднимаем верхнюю часть коробки
+    const boxTop = box.querySelector(".__game-wrapper-box--top");
+    boxTop.classList.add("lifting");
+
+    // Открываем коробку
+    land_tools.ToggleItemActive(box);
+
+    // Обновляем список открытых коробок в store
+    land_store.gameGiftBoxStore.UpdateOpenedBoxes([
+      ...land_store.gameGiftBoxStore.GetOpenedBoxes(),
+      index,
+    ]);
+
+    // Если это последняя коробка, то открываем подарок
+    if (GetRestBoxesCount() === 0) {
+      const boxGift = box.querySelector(".__game-wrapper-box--gift");
+      land_tools.ToggleItemActive(boxGift);
+      land_store.gameGiftBoxStore.UpdateWinningBoxIndex(index);
+    }
+
+    // Уменьшаем задержку до следующего шага (было 2000 мс, теперь 100 мс)
+    setTimeout(
+      () => {
+        // Переходим к следующему шагу
+        land_tools.NextStep();
+
+        // Снимаем блокировку
+        isOpenProcessing = false;
+      },
+      !isFastAnimations ? 1500 : 100
+    );
+  };
+
+  // Функция для проверки, открыта ли коробка
+  const CheckBoxProgress = (box, index) => {
+    const openedBoxes = land_store.gameGiftBoxStore.GetOpenedBoxes();
+    const isActive = openedBoxes.includes(index);
+    box.setAttribute("item-active", isActive ? "true" : "false");
+
+    if (index === land_store.gameGiftBoxStore.GetWinningBoxIndex()) {
+      const boxGift = box.querySelector(".__game-wrapper-box--gift");
+      boxGift.setAttribute("item-active", "true");
+    }
+  };
+
+  // Проходим по всем коробкам и проверяем, открыта ли коробка
+  // и реагируем на нажатие на коробку
+  for (let i = 0; i < gameWrapperBoxes.length; i++) {
+    const box = gameWrapperBoxes[i];
+
+    // Проверяем, открыта ли коробка
+    CheckBoxProgress(box, i);
+
+    // Реагируем на нажатие на коробку
+    box.addEventListener("click", () => {
+      OpenBox(i, box);
+    });
+  }
+
+  // При открытии модальных окон, блокируем скролл
+  // При закрытии модальных окон, снимаем блокировку
+  const gameModals = document.querySelectorAll("#gameGiftBox .__game-modal");
+  gameModals.forEach((modal) => {
+    modal.addEventListener("opened", () => {
+      document.body.classList.add("__no-scroll");
+    });
+    modal.addEventListener("closed", () => {
+      document.body.classList.remove("__no-scroll");
+    });
+  });
+
+  // При нажатии на кнопку "OK" переходим к следующему шагу немедленно
+  const gameModalButtons = document.querySelectorAll(
+    "#gameGiftBox .__game-modal-button"
+  );
+  gameModalButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      land_tools.NextStep();
+    });
+  });
+
+  // Добавляем слушатель на открытие модального окна с проигрышем
+  const loseModal = document.querySelector("#gameGiftBox_lose_modal");
+  loseModal.addEventListener("opened", () => {
+    const loader = loseModal.querySelector(".__game-modal-content--loader");
+    const checkmark = loader.querySelector(
+      ".__game-modal-content--loader-losemark"
+    );
+
+    // Через 0.5 секунды показываем крестик (ускоряем с 1.2 секунд)
+    setTimeout(() => {
+      loader.setAttribute("item-complete", "true");
+      checkmark.setAttribute("item-error", "true");
+    }, 500);
+  });
+
+  // При открытии секции с игрой прокручиваем страницу вверх
+  const gameGiftBoxSection = document.querySelector("#gameGiftBox");
+  gameGiftBoxSection.addEventListener("opened", () => {
+    // Плавно прокручиваем страницу вверх
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
+
+    // Получаем изображение продукта из хранилища
+    // const productImage = land_store.commonStore.GetProductImage();
+
+    // // Устанавливаем изображение как фон для всех элементов подарка
+    // const giftElements = document.querySelectorAll(".__game-wrapper-box--gift");
+    // giftElements.forEach((giftElement) => {
+    //   giftElement.style.backgroundImage = `url(${productImage})`;
+    // });
+
+    // // Также обновляем изображение в модальном окне с выигрышем
+    // const winModalImage = document.querySelector(".gameGiftBox_win-image");
+    // winModalImage.src = productImage;
+
+    const winModalImage = document.querySelector(".gameGiftBox_win-image");
+  const giftSrc = winModalImage.getAttribute("src");
+
+  const giftElements = document.querySelectorAll(".__game-wrapper-box--gift");
+  giftElements.forEach((giftElement) => {
+    giftElement.style.backgroundImage = `url(${giftSrc})`;
+  });
+
+  // для модального окна берём из localStorage
+  const productImage = land_store.commonStore.GetProductImage();
+  winModalImage.src = productImage;
+
+  });
+})(window);
+
+// Code for handling date-time-attr spans with simple date format DD/MM
+document.addEventListener("DOMContentLoaded", function () {
+  const dateTimeSpans = document.querySelectorAll("[date-time-attr]");
+
+  if (dateTimeSpans.length > 0) {
+    const now = new Date();
+
+    const day = now.getDate().toString().padStart(2, "0");
+    const month = (now.getMonth() + 1).toString().padStart(2, "0");
+    const formattedDate = `${month}/${day}`;
+
+    dateTimeSpans.forEach((span) => {
+      span.textContent = formattedDate;
+    });
+  }
+});

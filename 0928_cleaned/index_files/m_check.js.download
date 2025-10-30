@@ -1,0 +1,31 @@
+((w) => {
+  const land_tools = w.__landing_tools;
+  const land_store = w.__landing_store;
+
+  const isFastAnimations = land_store.devtoolsStore.GetDevtoolsFastAnimations();
+
+  const checkSection = document.getElementById("check");
+
+  checkSection.addEventListener("opened", () => {
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    const checkItems = checkSection.querySelectorAll(".__check-messages--item");
+
+    let timeoutMs = !isFastAnimations ? 1000 : 100;
+    checkItems.forEach((item) => {
+      const nextItem = item.nextElementSibling;
+
+      setTimeout(() => {
+        land_tools.ToggleItemVisibility(item);
+      }, timeoutMs);
+      timeoutMs += !isFastAnimations ? 2000 : 200;
+
+      if (!nextItem) {
+        setTimeout(() => {
+          land_tools.NextStep();
+        }, timeoutMs);
+      }
+    });
+  });
+})(window);

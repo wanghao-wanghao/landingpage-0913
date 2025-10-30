@@ -1,0 +1,130 @@
+((w) => {
+  // Ключ для localStorage
+  const storageKey = 'expirationTimeV2';
+  
+  // Форматируем время в формате MM:SS
+  function formatTime(seconds) {
+    // Убеждаемся, что seconds - это число и оно не отрицательное
+    seconds = Math.max(0, Number(seconds) || 0);
+    
+    const minutes = Math.floor(seconds / 60);
+    const secs = seconds % 60;
+    
+    return `${String(minutes).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+  }
+  
+  // Класс для управления таймером
+  class ExpirationTimer {
+    constructor(element) {
+      // Получаем значение атрибута (время в минутах)
+      const minutesAttr = element.getAttribute('time-expiration');
+      this.initialMinutes = minutesAttr ? parseInt(minutesAttr, 10) : 14; // По умолчанию 14 минут
+      
+      // Проверяем, что initialMinutes - это корректное число
+      if (isNaN(this.initialMinutes) || this.initialMinutes <= 0) {
+        this.initialMinutes = 14;
+      }
+      
+      this.initialSeconds = this.initialMinutes * 60;
+      this.remainingSeconds = this.initialSeconds;
+      this.element = element;
+      
+      // Пытаемся восстановить время из localStorage
+      this.loadFromStorage();
+      
+      // Отображаем начальное время
+      this.updateDisplay();
+    }
+    
+    // Загрузка сохраненного времени
+    loadFromStorage() {
+      try {
+        // Проверяем, есть ли сохраненная дата окончания
+        const savedEndTime = localStorage.getItem(storageKey);
+        
+        if (savedEndTime) {
+          const endTime = parseInt(savedEndTime, 10);
+          const now = Math.floor(Date.now() / 1000);
+          
+          // Вычисляем оставшееся время
+          this.remainingSeconds = Math.max(0, endTime - now);
+          
+          // Если таймер истек или значение некорректно, сбрасываем его
+          if (this.remainingSeconds <= 0 || isNaN(this.remainingSeconds)) {
+            this.resetTimer();
+          }
+        } else {
+          // Если нет сохраненного значения, используем начальное время
+          this.resetTimer();
+        }
+      } catch (e) {
+        // В случае ошибки, сбрасываем таймер
+        console.error('Ошибка при загрузке таймера:', e);
+        this.resetTimer();
+      }
+    }
+    
+    // Сброс таймера к начальному значению
+    resetTimer() {
+      this.remainingSeconds = this.initialSeconds;
+      
+      // Сохраняем время окончания
+      const endTime = Math.floor(Date.now() / 1000) + this.remainingSeconds;
+      localStorage.setItem(storageKey, endTime.toString());
+    }
+    
+    // Обновление отображения
+    updateDisplay() {
+      if (!this.element) return;
+      
+      // Форматируем и отображаем время
+      this.element.textContent = formatTime(this.remainingSeconds);
+    }
+    
+    // Обновление таймера (вызывается каждую секунду)
+    update() {
+      // Если время истекло
+      if (this.remainingSeconds <= 0) {
+        this.element.textContent = '00:00';
+        return false; // Сигнал о том, что таймер истек
+      }
+      
+      // Уменьшаем на одну секунду
+      this.remainingSeconds -= 1;
+      
+      // Обновляем отображение
+      this.updateDisplay();
+      
+      return true; // Продолжаем отсчет
+    }
+  }
+  
+  // Переменные для хранения таймера и интервала
+  let timer;
+  let timerInterval;
+  
+  // Функция обновления, вызываемая интервалом
+  function updateTimerTick() {
+    if (timer && !timer.update()) {
+      // Если таймер истек, останавливаем интервал
+      clearInterval(timerInterval);
+    }
+  }
+  
+  // Инициализируем таймер при загрузке DOM
+  document.addEventListener('DOMContentLoaded', () => {
+    // Очищаем старые данные из localStorage (для исправления ошибки)
+    localStorage.removeItem('expirationTime');
+    
+    const timerElement = document.querySelector('[time-expiration]');
+    
+    if (timerElement) {
+      // Создаем новый таймер
+      timer = new ExpirationTimer(timerElement);
+      
+      // Запускаем интервал обновления
+      timerInterval = setInterval(updateTimerTick, 1000);
+    }
+  });
+  
+})(window);

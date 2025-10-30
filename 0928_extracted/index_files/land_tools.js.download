@@ -1,0 +1,218 @@
+((w) => {
+  const land_settings = window.__landing_settings;
+  const land_store = window.__landing_store;
+
+  const NewSectionOpenedEvent = (sectionId) => {
+    const section = document.getElementById(sectionId);
+    section.dispatchEvent(
+      new CustomEvent("opened", {
+        detail: {
+          sectionId,
+        },
+      })
+    );
+  };
+
+  const NewSectionClosedEvent = (sectionId) => {
+    const section = document.getElementById(sectionId);
+    section.dispatchEvent(
+      new CustomEvent("closed", {
+        detail: {
+          sectionId,
+        },
+      })
+    );
+  };
+
+  const ToggleItemVisibility = (element, bool = null) => {
+    if (!element) return;
+
+    if (bool !== null) {
+      element.setAttribute("item-visible", bool);
+      return bool;
+    }
+
+
+    const elementExpanded = element.getAttribute("item-visible") === "true";
+    element.setAttribute("item-visible", !elementExpanded);
+    return !elementExpanded;
+  };
+
+  const ToggleItemExpanding = (element, bool = null) => {
+    if (!element) return;
+
+    if (bool !== null) {
+      element.setAttribute("item-expand", bool);
+      return bool;
+    }
+  }
+
+  const ToggleItemActive = (element, bool = null) => {
+    if (!element) return;
+
+    if (bool !== null) {
+      element.setAttribute("item-active", bool);
+      return bool;
+    }
+
+    const elementActive = element.getAttribute("item-active") === "true";
+    element.setAttribute("item-active", !elementActive);
+    return !elementActive;
+  }
+
+  const ToggleSection = (sectionId, bool = null) => {
+    const section = document.getElementById(sectionId);
+
+    const isOpened = ToggleItemVisibility(section, bool);
+    if (isOpened === true) {
+      NewSectionOpenedEvent(sectionId);
+    } else if (isOpened === false) {
+      NewSectionClosedEvent(sectionId);
+    }
+  };
+
+  const AnimateOut = (element) => {
+    element.setAttribute("item-animate", "out");
+  };
+
+  // Flow tools
+
+  const NextFlow = () => {
+    const currentFlow = land_store.flowStore.GetCurrentFlow();
+    var nextFlow;
+
+    for (let i = 0; i < land_settings.flow.length; i++) {
+      if (currentFlow && land_settings.flow?.[i] === currentFlow?.id) {
+        const nextFlowId = land_settings.flow?.[i + 1];
+        nextFlow = land_settings.availableFlows.find((af) => af.id === nextFlowId);
+        break;
+      }
+    }
+
+    if (nextFlow) {
+      land_store.flowStore.UpdateCurrentFlow(nextFlow);
+      return true;
+    } else {
+      return false;
+    }
+  };
+
+  const RunStep = (flow, step, nextStep = null) => {
+    if (step.command === "toggleSection") {
+      const sectionId = step?.props?.id;
+      const toggle = step?.props?.toggle;
+      if (sectionId) ToggleSection(sectionId, toggle);
+    }
+
+    if (step.command === "toggleItemVisibility") {
+      const itemId = step?.props?.id;
+      const toggle = step?.props?.toggle;
+      if (itemId) {
+        const element = document.getElementById(itemId);
+        ToggleItemVisibility(element, toggle);
+      } 
+    }
+
+    // Если следующий flow должен быть запущен автоматически, то запускаем его
+    // И запускаем первый шаг этого flow
+    if (step.command === "nextFlow") {
+      const isSuccess = NextFlow();
+
+      if (!isSuccess) {
+        console.log("No next flow");
+        return;
+      }
+      
+      const nextFlow = land_store.flowStore.GetCurrentFlow();
+
+      let firstStepIndex = 0;
+      if (nextFlow.steps?.[firstStepIndex]) {
+        land_store.flowStore.UpdateCurrentStep(nextFlow.steps?.[firstStepIndex + 1]);
+        RunStep(nextFlow, nextFlow.steps[firstStepIndex], nextFlow.steps?.[firstStepIndex + 1]);
+      }
+    }
+
+    // Если следующий шаг должен быть запущен автоматически или всегда, то запускаем его
+    if (nextStep?.run === "auto" || nextStep?.run === "always") {
+      let nextNextStep;
+      for (let i = 0; i < flow.steps.length; i++) {
+        if (flow.steps?.[i]?.id === nextStep.id) {
+          nextNextStep = flow.steps?.[i + 1];
+          break;
+        }
+      }
+  
+      if (nextNextStep) {
+        land_store.flowStore.UpdateCurrentStep(nextNextStep);
+      }
+
+      RunStep(flow, nextStep, nextNextStep);
+    }
+  };
+
+  const RunInitSteps = () => {
+    const currentFlow = land_store.flowStore.GetCurrentFlow();
+    const currentStep = land_store.flowStore.GetCurrentStep();
+
+    var beforeSteps = [];
+
+    for (let i = 0; i < currentFlow.steps.length; i++) {
+      if (currentStep && currentFlow.steps?.[i]?.id === currentStep.id) {
+        beforeSteps.push(currentFlow.steps[i]);
+        break;
+      }
+      if (currentFlow.steps?.[i]?.run === "always") {
+        beforeSteps.push(currentFlow.steps[i]);
+      } else if (currentFlow.steps?.[i + 1]?.id === currentStep.id) {
+        beforeSteps.push(currentFlow.steps[i]);
+      }
+    }
+
+    const withoutLastStepLength = beforeSteps.length - 1;
+
+    for (let i = 0; i < withoutLastStepLength; i++) {
+      const step = beforeSteps[i];
+      if (i === withoutLastStepLength - 1) {
+        const lastStep = beforeSteps[i + 1];
+        RunStep(currentFlow, step, lastStep);
+      } else {
+        RunStep(currentFlow, step);
+      }
+    }
+  };
+
+  const NextStep = () => {
+    const currentFlow = land_store.flowStore.GetCurrentFlow();
+    const currentStep = land_store.flowStore.GetCurrentStep();
+
+    if (!currentStep) {
+      console.log("Does not have step");
+      return;
+    };
+
+    let nextStep;
+
+    for (let i = 0; i < currentFlow.steps.length; i++) {
+      if (currentFlow.steps?.[i]?.id === currentStep.id) {
+        nextStep = currentFlow.steps?.[i + 1];
+        break;
+      }
+    }
+
+    land_store.flowStore.UpdateCurrentStep(nextStep);
+    RunStep(currentFlow, currentStep, nextStep);
+  };
+
+  w.__landing_tools = {
+    ToggleItemVisibility,
+    ToggleItemExpanding,
+    ToggleItemActive,
+    ToggleSection,
+    AnimateOut,
+    NextStep,
+    RunInitSteps,
+    GetInputByName: (n) => {
+      return document.querySelector(`input[name='${n}']`);
+    },
+  };
+})(window);

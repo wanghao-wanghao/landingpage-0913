@@ -1,0 +1,23 @@
+#main .__main-questions--item-answers > .__main-questions--item-answers--item,
+#gameGiftBox .__game-modal-button {
+    background-color: #340c0c;
+    border-radius: 0px;
+}
+
+#gameGiftBox .__game-modal-title-ok {
+    margin: 15px 0;
+    font-size: 18px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+#gameGiftBox .__game-modal-title {
+    margin-top: 0;
+}
+
+#main .__main-content-description > .__main-content-description--congrats{
+    text-align: center;
+    font-size: 1.75rem;
+    line-height: 2.03125rem;
+    font-weight: 700;
+}

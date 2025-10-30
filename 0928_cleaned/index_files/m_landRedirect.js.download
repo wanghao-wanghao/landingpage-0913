@@ -1,0 +1,41 @@
+((w) => {
+  const land_store = window.__landing_store;
+  const commonStore = land_store.commonStore;
+
+  const checkoutForm = document.querySelector(
+    "section[aria-description='checkout'] form"
+  );
+
+  // Функция для автоматической отправки формы
+  const submitForm = () => {
+    const productNameInput = checkoutForm.querySelector("input[name='product_name_landings']");
+    const productImageInput = checkoutForm.querySelector("input[name='product_image_landings']");
+
+    if (productNameInput && productImageInput) {
+      const properties = land_store.commonStore.GetProductProperties();
+      const colorProperty = Array.isArray(properties)? properties.find((prop) => prop.title === "Color"): null;
+      const sizeProperty = Array.isArray(properties)? properties.find((prop) => prop.title === "Size"): null;
+
+      // productNameInput.value = land_store.commonStore.GetProductName() +
+      //     (colorProperty && colorProperty.value && colorProperty.value.trim() !== "" ? ": " + colorProperty.value : "") +
+      //     (sizeProperty && sizeProperty.value && sizeProperty.value.trim() !== "" ? " " + "[" + sizeProperty.value + "]" : "");
+      // productImageInput.value = land_store.commonStore.GetProductImage();
+      productNameInput.value = land_store.commonStore.GetProductName();
+      productImageInput.value = land_store.commonStore.GetProductImage();
+    }
+    if (checkoutForm) {
+      checkoutForm.submit();
+    }
+  };
+
+  // LocalStorage removed - using localStorageChanged event (kept same name for compatibility)
+  document.addEventListener("localStorageChanged", (e) => {
+    if (e.detail.moduleName === "flow") {
+      const currentStep = e.detail?.data?.currentStep;
+
+      if (currentStep && currentStep.command === "redirect") {
+        submitForm();
+      }
+    }
+  });
+})(window);

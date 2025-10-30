@@ -1,0 +1,393 @@
+// Инициализация api для работы с local storage
+((w) => {
+  const { InitStore } = w.__landing_store;
+
+  InitStore("main", (UpdateStore, GetStore) => {
+    const sCurrentProduct = GetStore("currentProduct");
+
+    let currentProduct = sCurrentProduct ?? {};
+
+    const GetProductProp = (key) => currentProduct?.[key];
+    const UpdateProductProp = (key, value) => {
+      UpdateStore("currentProduct", {
+        ...currentProduct,
+        [key]: value,
+      });
+      currentProduct[key] = value;
+    };
+
+    return {
+      GetProductProp,
+      UpdateProductProp,
+    };
+  });
+})(window);
+
+((w) => {
+  const land_tools = w.__landing_tools;
+  const land_store = w.__landing_store;
+  const commonStore = land_store.commonStore;
+
+  const isFastAnimations = land_store.devtoolsStore.GetDevtoolsFastAnimations();
+
+  // Questions block
+  // Вытаскиваем корневой элемент для вопросов и его элементы
+  const questions = document.querySelectorAll("#main .__main-questions--item");
+
+  questions.forEach((currentQuestion) => {
+    // Вытаскиваем следующий элемент
+    const nextQuestion = currentQuestion.nextElementSibling;
+
+    // Вытаскиваем элементы ответов
+    const questionAnswers = currentQuestion.querySelectorAll(
+      ".__main-questions--item-answers--item"
+    );
+
+    const NextStep = () => {
+      // Из main модуля берем название товара, новую и старую цену
+      const productName = document.querySelector(
+        ".__main-content-description--title"
+      ).innerText;
+      const productNewPrice = document.querySelector(
+        ".__main-content-description--price--new"
+      ).innerText;
+      const productOldPrice = document.querySelector(
+        ".__main-content-description--price--old"
+      ).innerText;
+
+      // Берем выбранный цвет и размер из store
+      const selectedColor = land_store.mainStore.GetProductProp("color");
+      const selectedSize = land_store.mainStore.GetProductProp("size");
+
+      // Вытаскиваем корневой элемент для цветов и его элементы
+      const productColorsRoot = document.querySelector(
+        ".__main-content-variants[item-property='color']"
+      );
+      // Вытаскиваем все элементы цветов
+      const productColorsItems = productColorsRoot.querySelectorAll(
+        ".__main-content-variants--item"
+      );
+
+      // Ищем выбранный цвет
+      let selectedColorItem = null;
+      if (selectedColor !== null) {
+        productColorsItems.forEach((item, index) => {
+          if (index == selectedColor) {
+            selectedColorItem = item;
+          }
+        });
+      }
+
+      // Вытаскиваем корневой элемент для размеров и его элементы
+      const productSizesRoot = document.querySelector(
+        ".__main-content-variants[item-property='size']"
+      );
+      // Вытаскиваем все элементы размеров
+      const productSizesItems = productSizesRoot.querySelectorAll(
+        ".__main-content-variants--item"
+      );
+
+      // Ищем выбранный размер
+      let selectedSizeItem = null;
+      if (selectedSize !== null) {
+        productSizesItems.forEach((item, index) => {
+          if (index == selectedSize) {
+            selectedSizeItem = item;
+          }
+        });
+      }
+
+      // Берем изображение товара из выбранного варианта товара
+      const selectedImageSrc = selectedColorItem
+        .querySelector("img")
+        .getAttribute("src");
+
+      let customProductName = productName.trim();
+
+      // if (selectedColorItem) {
+      //   const colorDisplay = selectedColorItem.getAttribute("item-display");
+      //   if (colorDisplay && colorDisplay.trim() !== "") {
+      //     customProductName += " (" + colorDisplay.trim() + ")";
+          
+      //   }
+      // }
+
+      // if (selectedSizeItem) {
+      //   const sizeText = selectedSizeItem.innerText;
+      //   if (sizeText && sizeText.trim() !== "") {
+      //     customProductName += " (" + sizeText.trim() + ")";
+      //   }
+      // }
+
+      commonStore.SetProductName(customProductName);
+      commonStore.SetProductImage(selectedImageSrc);
+      commonStore.SetProductOldPrice(productOldPrice);
+      commonStore.SetProductNewPrice(productNewPrice);
+      commonStore.SetProductProperties([
+        { title: "Size", value: selectedSizeItem.innerText },
+      ]);
+
+      // И переходим к следующему шагу
+      land_tools.NextStep();
+    };
+
+    // Добавляем обработчик клика на каждый элемент ответа
+    questionAnswers.forEach((answer) => {
+      answer.addEventListener("click", () => {
+        if (!isFastAnimations) {
+          land_tools.AnimateOut(currentQuestion);
+        }
+
+        // Задержка для анимации
+        setTimeout(
+          () => {
+            // Если следующий элемент не найден, то переходим к следующему шагу
+            if (!nextQuestion) {
+              NextStep();
+              return;
+            }
+
+            // Скрываем текущий элемент и показываем следующий
+            land_tools.ToggleItemVisibility(currentQuestion);
+            land_tools.ToggleItemVisibility(nextQuestion);
+          },
+          !isFastAnimations ? 400 : 50
+        );
+      });
+    });
+  });
+  // End Questions block
+
+  // Slider
+  const injectSlider = (images) => {
+    // Вытаскиваем корневой элемент для изображений слайдера
+    const slider = document.querySelector(".__main-content-images");
+    // Очищаем содержимое корневого элемента
+    slider.innerHTML = "";
+    // Добавляем класс для стилизации
+    slider.classList.add("slider");
+    // Создаем кнопки для навигации
+    const buttonPrev = document.createElement("button");
+    buttonPrev.classList.add("swiper-button-prev");
+    const buttonNext = document.createElement("button");
+    buttonNext.classList.add("swiper-button-next");
+    // Создаем основной контейнер для слайдера
+    const sliderMain = document.createElement("div");
+    sliderMain.classList.add("swiper", "slider__top");
+    const sliderWrapper = document.createElement("div");
+    sliderWrapper.classList.add("swiper-wrapper");
+    // Проходим по каждому изображению и создаем слайд
+    images.map((src) => {
+      const slide = document.createElement("div");
+      slide.classList.add("swiper-slide");
+      const slideImg = document.createElement("img");
+      slideImg.setAttribute("src", src);
+      sliderWrapper.appendChild(slide);
+      slide.appendChild(slideImg);
+    });
+    // Добавляем слайдер в корневой элемент
+    slider.appendChild(sliderMain);
+    sliderMain.appendChild(sliderWrapper);
+    // sliderMain.appendChild(buttonPrev);
+    // sliderMain.appendChild(buttonNext);
+    // Создаем контейнер для пагинации
+    const bulletWrapper = document.createElement("div");
+    bulletWrapper.classList.add("swiper-pagination");
+    sliderMain.appendChild(bulletWrapper);
+    // Инициализируем слайдер
+    // const swiper = new Swiper(".slider__top", {
+    //   observer: true,
+    //   observeParents: true,
+    //   speed: 800,
+    //   slidesPerView: 1,
+    //   centeredSlides: true,
+    //   preloadImages: false,
+    //   loop: true,
+    //   rewind: true,
+    //   spaceBetween: 0,
+    //   autoplay: {
+    //     delay: 2000,
+    //   },
+    //   navigation: {
+    //     nextEl: ".swiper-button-next",
+    //     prevEl: ".swiper-button-prev",
+    //   },
+    //   pagination: {
+    //     clickable: true,
+    //     el: ".swiper-pagination",
+    //     type: "bullets",
+    //   },
+    // });
+    // Устанавливаем стили для навигации и пагинации
+    let root = document.documentElement;
+    root.style.setProperty("--swiper-navigation-size", "20px");
+    root.style.setProperty("--swiper-theme-color", "rgba(39, 37, 31, 1)");
+  };
+  // End Slider
+
+  // Mobile Images
+  const initSlider = () => {
+    // Вытаскиваем корневой элемент для изображений и его элементы
+    const mainImages = document.querySelector("#main .__main-images");
+    const imageGalleries = mainImages.querySelectorAll(
+      ".__main-images-gallery"
+    );
+
+    // Проходим по каждой галерее изображений
+    imageGalleries.forEach((imageGallery) => {
+      // Если галерея видима, то продолжаем
+      if (imageGallery.getAttribute("item-visible") !== "false") {
+        // Вытаскиваем элементы галереи
+        const imageGalleryItems = imageGallery.querySelectorAll(
+          ".__main-images-gallery--item"
+        );
+
+        // Массив для хранения активных изображений
+        var activeImageGalleryItems = [];
+
+        // Проходим по каждому элементу галереи
+        imageGalleryItems.forEach((imageGalleryItem) => {
+          // Вытаскиваем изображение из элемента
+          const imageGalleryItemImage = imageGalleryItem.querySelector("img");
+          const imageGalleryItemImageSrc =
+            imageGalleryItemImage.getAttribute("src");
+
+          // Добавляем изображение в массив активных изображений
+          activeImageGalleryItems.push(imageGalleryItemImageSrc);
+        });
+
+        // Вставляем активные изображения в слайдер
+        injectSlider(activeImageGalleryItems);
+      }
+    });
+  };
+  initSlider();
+  // End Mobile Images
+
+  // Product variants
+  (() => {
+    const mainStore = land_store?.mainStore;
+    // Вытаскиваем текущие значения цветов и размеров из localStorage
+    const currentColor = mainStore?.GetProductProp("color");
+    const currentSize = mainStore?.GetProductProp("size");
+
+    // Вытаскиваем корневой элемент для цветов и его элементы
+    const productColorsRoot = document.querySelector(
+      ".__main-content-variants[item-property='color']"
+    );
+    const productColorsItems = productColorsRoot.querySelectorAll(
+      ".__main-content-variants--item"
+    );
+
+    // Функция для клика по цвету
+    const productColorClicked = (el, index) => {
+      // Вытаскиваем ID продукта из элемента
+      const productId = el.getAttribute("item-product");
+
+      // Вытаскиваем отображаемое название цвета из элемента
+      const productColorDisplay = el.getAttribute("item-display");
+      // Вставляем название цвета в элемент
+      productColorsRoot.querySelector(
+        ".__main-content-variants--text"
+      ).innerHTML = productColorDisplay;
+
+      // Вытаскиваем все галереи изображений
+      const mainImagesGalleries = document.querySelectorAll(
+        ".__main-images-gallery"
+      );
+      // Проходим по каждой галерее изображений
+      mainImagesGalleries.forEach((el) => {
+        // Вытаскиваем ID продукта из галереи
+        const galleryProductId = el.getAttribute("item-product");
+        // Если ID продукта совпадает с текущим ID продукта, то показываем галерею
+        if (galleryProductId == productId) {
+          land_tools.ToggleItemVisibility(el, true);
+        } else {
+          land_tools.ToggleItemVisibility(el, false);
+        }
+      });
+
+      // Выбираем текущий цвет
+      productColorsItems.forEach((item, productIndex) => {
+        if (productIndex == index) {
+          land_tools.ToggleItemActive(item, true);
+        } else {
+          land_tools.ToggleItemActive(item, false);
+        }
+      });
+
+      // Обновляем текущий цвет в localStorage
+      mainStore.UpdateProductProp("color", index);
+
+      // Обновляем слайдер
+      initSlider();
+    };
+
+    // Добавляем обработчик клика по цвету на каждый элемент
+    productColorsItems.forEach((el, index) => {
+      el.addEventListener("click", () => {
+        productColorClicked(el, index);
+      });
+    });
+
+    // Если текущий цвет не выбран, то выбираем первый элемент
+    if (currentColor == null) {
+      productColorsItems[0].click();
+    } else {
+      // Если текущий цвет выбран, то выбираем его
+      productColorsItems.forEach((el, index) => {
+        if (index == currentColor) {
+          el.click();
+        }
+      });
+    }
+
+    // Вытаскиваем корневой элемент для размеров и его элементы
+    const productSizesRoot = document.querySelector(
+      ".__main-content-variants[item-property='size']"
+    );
+    const productSizesItems = productSizesRoot.querySelectorAll(
+      ".__main-content-variants--item"
+    );
+
+    // Функция для клика по размеру
+    const productSizeClicked = (el, index) => {
+      // Вытаскиваем название размера из элемента
+      const productSizeDisplay = el.innerText;
+      // Вставляем название размера в элемент
+      productSizesRoot.querySelector(
+        ".__main-content-variants--text"
+      ).innerHTML = productSizeDisplay;
+      // Обновляем текущий размер в localStorage
+      mainStore.UpdateProductProp("size", index);
+      // Выбираем текущий размер
+      productSizesItems.forEach((item, productIndex) => {
+        if (productIndex == index) {
+          land_tools.ToggleItemActive(item, true);
+        } else {
+          land_tools.ToggleItemActive(item, false);
+        }
+      });
+    };
+
+    // Добавляем обработчик клика по размеру на каждый элемент
+    productSizesItems.forEach((el, index) => {
+      el.addEventListener("click", () => {
+        productSizeClicked(el, index);
+      });
+    });
+
+    // Если текущий размер не выбран, то выбираем первый элемент
+    if (currentSize == null) {
+      productSizesItems[0].click();
+    } else {
+      // Если текущий размер выбран, то выбираем его
+      productSizesItems.forEach((el, index) => {
+        if (index == currentSize) {
+          el.click();
+        }
+      });
+    }
+  })();
+  // End Product variants
+})(window);

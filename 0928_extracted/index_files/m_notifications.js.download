@@ -1,0 +1,182 @@
+((w) => {
+  const { InitStore } = w.__landing_store;
+
+  // Инициализируем хранилище для уведомлений
+  InitStore("notifications", (UpdateStore, GetStore) => {
+    // Получаем список уже показанных уведомлений
+    const storageShownNotifications = GetStore("shownNotifications");
+
+    // Инициализируем массив показанных уведомлений
+    let shownNotifications = storageShownNotifications ?? [];
+
+    // Функция для получения списка показанных уведомлений
+    const GetShownNotifications = () => shownNotifications;
+
+    // Функция для обновления списка показанных уведомлений
+    const UpdateShownNotifications = (notifications) => {
+      UpdateStore("shownNotifications", notifications);
+      shownNotifications = notifications;
+    };
+
+    // Функция для добавления ID уведомления в список показанных
+    const AddNotificationToShown = (notificationId) => {
+      if (!shownNotifications.includes(notificationId)) {
+        const updatedList = [...shownNotifications, notificationId];
+        UpdateShownNotifications(updatedList);
+      }
+    };
+
+    // Функция для проверки, было ли уведомление уже показано
+    const IsNotificationShown = (notificationId) => {
+      return shownNotifications.includes(notificationId);
+    };
+
+    return {
+      GetShownNotifications,
+      UpdateShownNotifications,
+      AddNotificationToShown,
+      IsNotificationShown,
+    };
+  });
+})(window);
+
+// Основной код для работы с уведомлениями
+(() => {
+  // Получаем доступ к хранилищу уведомлений
+  const notificationsStore = window.__landing_store.notificationsStore;
+
+  // Находим все уведомления на странице
+  const allNotifications = document.querySelectorAll(
+    "#notifications .__notifications_item"
+  );
+
+  // Объекты для хранения состояний и таймеров
+  const closedNotifications = {}; // Отслеживание закрытых уведомлений
+  let autoHideTimers = {}; // Таймеры автоскрытия
+  let showTimers = {}; // Таймеры показа
+
+  // Константы для настройки анимаций
+  const NOTIFICATION_DISPLAY_TIME = 5000; // Время отображения уведомления в мс
+  const NOTIFICATION_INTERVAL = 13000; // Интервал между уведомлениями в мс
+
+  // Функция для скрытия уведомления
+  function hideNotification(notification) {
+    if (!notification || !notification.id) return;
+
+    // Отмечаем уведомление как закрытое
+    closedNotifications[notification.id] = true;
+
+    // Добавляем ID уведомления в список показанных
+    notificationsStore.AddNotificationToShown(notification.id);
+
+    // Отменяем все таймеры для этого уведомления
+    if (autoHideTimers[notification.id]) {
+      clearTimeout(autoHideTimers[notification.id]);
+      delete autoHideTimers[notification.id];
+    }
+
+    if (showTimers[notification.id]) {
+      clearTimeout(showTimers[notification.id]);
+      delete showTimers[notification.id];
+    }
+
+    // Запускаем анимацию исчезновения
+    notification.setAttribute("item-animate", "out");
+
+    // Полностью скрываем после окончания анимации
+    setTimeout(() => {
+      if (notification && notification.parentNode) {
+        notification.style.display = "none";
+        notification.removeAttribute("item-animate");
+      }
+    }, 1000); // Время соответствует длительности анимации fadeOut
+  }
+
+  // Функция для показа уведомления
+  function showNotification(notification) {
+    if (!notification || !notification.id) return;
+
+    // Не показываем закрытые уведомления или уже показанные ранее
+    if (
+      closedNotifications[notification.id] ||
+      notificationsStore.IsNotificationShown(notification.id)
+    )
+      return;
+
+    // Сбрасываем состояние анимации
+    notification.removeAttribute("item-animate");
+
+    // Показываем элемент
+    notification.style.display = "flex";
+
+    // Добавляем атрибут для анимации появления
+    requestAnimationFrame(() => {
+      notification.setAttribute("item-animate", "in");
+    });
+  }
+
+  // Функция для настройки кнопки закрытия
+  function setupCloseButton(notification) {
+    if (!notification || !notification.id) return;
+
+    const closeBtn = notification.querySelector(".__notification_item_btn");
+    if (closeBtn) {
+      closeBtn.addEventListener("click", () => {
+        hideNotification(notification);
+      });
+    }
+  }
+
+  // Функция для показа и автоматического скрытия уведомления
+  function showAndHideNotification(notification) {
+    if (!notification || !notification.id) return;
+
+    // Не показываем закрытые уведомления или уже показанные ранее
+    if (
+      closedNotifications[notification.id] ||
+      notificationsStore.IsNotificationShown(notification.id)
+    )
+      return;
+
+    showNotification(notification);
+
+    // Устанавливаем таймер для автоматического скрытия
+    autoHideTimers[notification.id] = setTimeout(() => {
+      hideNotification(notification);
+    }, NOTIFICATION_DISPLAY_TIME);
+  }
+
+  // Создаем массив уведомлений для показа
+  const notificationsToShow = [];
+
+  // Присваиваем уникальные ID и фильтруем уже показанные уведомления
+  allNotifications.forEach((notification, index) => {
+    if (!notification.id || notification.id === "notification") {
+      notification.id = "notification-" + (index + 1);
+    }
+
+    // Проверяем, было ли уведомление уже показано
+    if (!notificationsStore.IsNotificationShown(notification.id)) {
+      notificationsToShow.push(notification);
+    } else {
+      notification.style.display = "none";
+    }
+  });
+
+  // Настраиваем все уведомления для показа
+  notificationsToShow.forEach((notification, index) => {
+    closedNotifications[notification.id] = false;
+
+    setupCloseButton(notification);
+
+    notification.style.display = "none";
+    notification.removeAttribute("item-animate");
+
+    // Устанавливаем таймер для показа с интервалом
+    const showDelay = 4000 + index * NOTIFICATION_INTERVAL;
+
+    showTimers[notification.id] = setTimeout(() => {
+      showAndHideNotification(notification);
+    }, showDelay);
+  });
+})();

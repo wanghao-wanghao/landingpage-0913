@@ -1,0 +1,33 @@
+((w) => {
+  const land_tools = w.__landing_tools;
+
+  const faqSection = document.getElementById("faq");
+
+  const faqSectionActivator = faqSection.querySelector(
+    ".__section-activator--button"
+  );
+  const faqSectionCloser = faqSection.querySelector(
+    ".__faq-content-close--button"
+  );
+
+  faqSectionActivator.addEventListener("click", () => {
+    land_tools.ToggleSection("faq");
+  });
+
+  faqSectionCloser.addEventListener("click", () => {
+    land_tools.ToggleSection("faq");
+  });
+
+  const faqItems = faqSection.querySelectorAll(".__faq-content-body--item");
+
+  const ToggleFaqItem = (item) => {
+    const expanded = item.getAttribute("item-visible") === "true";
+    item.setAttribute("item-visible", !expanded);
+  };
+
+  faqItems.forEach((item) => {
+    item.addEventListener("click", () => {
+      ToggleFaqItem(item);
+    });
+  });
+})(window);

@@ -1,0 +1,120 @@
+#notifications {
+  z-index: 9999;
+}
+
+#notifications .__notifications_items {
+  position: fixed;
+  top: 1%;
+  right: 1%;
+  max-width: 320px;
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Анимации для уведомлений с использованием атрибутов */
+#notifications .__notifications_item[item-animate="in"] {
+  animation: fadeIn 1s linear forwards;
+}
+
+#notifications .__notifications_item[item-animate="out"] {
+  animation: fadeOut 1s linear forwards;
+  opacity: 0;
+}
+
+/* Анимации fadeIn и fadeOut */
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeOut {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Стили для уведомлений */
+#notifications .__notifications_item {
+  display: none;
+  display: flex;
+  justify-content: space-between;
+  background-color: #fff;
+  gap: 10px;
+  border-radius: 20px;
+  border: 1px solid #e2dede;
+  padding: 6px 10px;
+  margin-top: 5px;
+  align-items: center;
+}
+
+/* Стили для изображений в уведомлениях */
+#notifications .__notifications_item_img img {
+  max-width: 50px;
+  max-height: 50px;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Стили для иконок в уведомлениях */
+#notifications .__notification_item_icons img {
+  max-width: 20px;
+  max-height: 20px;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Стили для контента уведомлений */
+#notifications .__notification_item_content {
+  padding: 0 5px;
+}
+
+#notifications .__notification_item_content_header {
+  font-size: 13px;
+}
+
+#notifications .__notification_item_content_bottom {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+#notifications .__notification_item_name {
+  font-weight: 700;
+}
+
+#notifications .__notification_item_address {
+  text-decoration: underline;
+}
+
+#notifications .__notification_item_content_desc {
+  font-size: 14px;
+  font-weight: 500;
+  color: #134094;
+}
+
+/* Стили для кнопки закрытия */
+#notifications .__notification_item_btn {
+  margin: 0 10px 0 5px;
+}
+
+#notifications .__notification_item_btn_close {
+  width: 15px;
+  height: 15px;
+  cursor: pointer;
+}
+
+#notifications .__notification_item_btn_close:hover {
+  cursor: pointer;
+  background-color: rgba(56, 179, 45, 0.466);
+  border-radius: 50%;
+}

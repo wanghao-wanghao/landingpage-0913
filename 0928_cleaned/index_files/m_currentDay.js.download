@@ -1,0 +1,65 @@
+((w) => {
+  const land_settings = w.__landing_settings;
+  const countryCode = land_settings?.settings?.countryCode || "US";
+
+  const FormatCurrentDay = () => {
+    const currentDate = new Date();
+    // Определяем локаль на основе кода страны
+    let locale;
+
+    switch (countryCode.toUpperCase()) {
+      case "GB":
+      case "UK":
+        locale = "en-GB";
+        break;
+      case "DE":
+        locale = "de-DE";
+        break;
+      case "FR":
+        locale = "fr-FR";
+        break;
+      case "ES":
+        locale = "es-ES";
+        break;
+      case "IT":
+        locale = "it-IT";
+        break;
+      case "RU":
+        locale = "ru-RU";
+        break;
+      case "JP":
+        locale = "ja-JP";
+        break;
+      case "CN":
+        locale = "zh-CN";
+        break;
+      case "BR":
+        locale = "pt-BR";
+        break;
+      case "MX":
+        locale = "es-MX";
+        break;
+      case "CA":
+        locale = "en-CA";
+        break;
+      case "AU":
+        locale = "en-AU";
+        break;
+      default:
+        locale = "en-US";
+    }
+
+    // Получаем название дня недели
+    return currentDate.toLocaleDateString(locale, {
+      weekday: 'long'
+    });
+  };
+
+  // Автоматически устанавливаем день недели при загрузке DOM
+  document.addEventListener('DOMContentLoaded', () => {
+    // Устанавливаем день недели
+    document.querySelectorAll('*[aria-current-day]').forEach(element => {
+      element.textContent = FormatCurrentDay();
+    });
+  });
+})(window);
