@@ -1,0 +1,27 @@
+{
+    "r_8b476aa4801f": {
+        "url": "https:\/\/google.com",
+        "product": "test2",
+        "created_at": "2025-08-31 15:25:32"
+    },
+    "r_68c606e93f96": {
+        "url": "https:\/\/google.com",
+        "product": "test1",
+        "created_at": "2025-08-31 15:25:57"
+    },
+    "r_b658623c9e01": {
+        "url": "https:\/\/google.com",
+        "product": "test1",
+        "created_at": "2025-08-31 15:27:24"
+    },
+    "r_c1243dbeaaca": {
+        "url": "https:\/\/baidu.com",
+        "product": "test2",
+        "created_at": "2025-08-31 15:28:55"
+    },
+    "r_d0069a0f092e": {
+        "url": "https:\/\/baidu.com",
+        "product": "test2",
+        "created_at": "2025-08-31 15:30:26"
+    }
+}
