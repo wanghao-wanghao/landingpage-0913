@@ -1,0 +1,1587 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Is America's 'Obesity Epidemic' at a Turning Point? | In-Depth Report</title>
+<meta name="description" content="A fast-spreading 'news-style video' online has sparked heated debate about weight-loss methods. Here we sort the key points, claims, and timeline.">
+<link href="./index_files/favicon.ico" rel="icon" type="image/x-icon"/>
+<link href="./index_files/apple-touch-icon.png" rel="icon" type="image/png" sizes="16x16"/>
+<link href="./index_files/apple-touch-icon.png" rel="icon" type="image/png" sizes="32x32"/>
+
+<style>
+  /* ======= 基础：近似新闻门户（避免品牌元素复刻） ======= */
+  :root{
+    --news-red:#c6081b; --text:#111; --muted:#555; --border:#e6e6e6; --bg:#fff;
+    --link:#0b57d0; --chip:#f5f5f5;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.75 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",Arial}
+  body{padding-top:60px}
+  a{color:var(--link);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .container{max-width:1180px;margin:0 auto;padding:0 16px}
+  /* 顶栏 - 固定在顶部 */
+  .topbar{background:#fff;color:#000;border-bottom:1px solid #e6e6e6;height:60px;position:fixed;top:0;left:0;right:0;z-index:1000;box-shadow:0 2px 4px rgba(0,0,0,0.1)}
+  .topbar .container{display:flex;align-items:center;justify-content:space-between;height:60px;padding:0 20px}
+  
+  /* 左侧区域 */
+  .header-left{display:flex;align-items:center;gap:20px}
+  .hamburger-menu{font-size:18px;cursor:pointer;padding:0px}
+  .logo{display:flex;align-items:center;gap:8px}
+  .cnn-red{color:#c6081b;font-weight:800;font-size:20px;letter-spacing:-0.5px}
+  .business-text{color:#000;font-weight:700;font-size:20px;letter-spacing:-0.5px}
+  .nav{display:flex;gap:24px;font-weight:600;font-size:14px}
+  .nav a{color:#000;opacity:0.8;transition:opacity 0.2s}
+  .nav a:hover{opacity:1}
+  
+  /* 右侧区域 */
+  .header-right{display:flex;align-items:center;gap:20px}
+  .media-options{display:flex;gap:16px;align-items:center}
+  .media-link{display:flex;align-items:center;gap:6px;color:#000;font-size:14px;font-weight:600}
+  .play-icon{font-size:12px}
+  .headphone-icon{font-size:14px}
+  .live-tv{display:flex;align-items:center;gap:6px;color:#000;font-size:14px;font-weight:600}
+  .live-dot{width:8px;height:8px;background:#c6081b;border-radius:50%}
+  .search-icon{font-size:18px;cursor:pointer;padding:8px}
+  
+  /* 按钮样式 */
+  .subscribe-btn{background:#c6081b;color:#fff;border:none;padding:8px 16px;border-radius:4px;font-weight:700;font-size:14px;cursor:pointer}
+  .signin-btn{background:#fff;color:#000;border:1px solid #ccc;padding:8px 16px;border-radius:4px;font-weight:700;font-size:14px;cursor:pointer}
+  
+  /* 断点导航 */
+  @media(max-width:900px){ 
+    .nav{display:none} 
+    .media-options{display:none}
+    .header-right{gap:12px}
+  }
+
+  /* 版心布局：主栏 + 侧栏 */
+  .grid{display:grid;grid-template-columns: 1fr 320px;gap:24px;margin:24px auto}
+  @media(max-width:1024px){ .grid{grid-template-columns: 1fr} }
+
+  /* 面包屑/频道条 */
+  .crumbs{margin:14px 0 6px;color:var(--muted);font-size:14px}
+  .crumbs a{color:var(--muted)}
+  .headline{font-size:34px;line-height:1.2;margin:.15em 0 .25em;font-weight:800;letter-spacing:.2px}
+  .subhead{font-size:18px;color:#333;margin:0 0 10px}
+  .meta{font-size:13px;color:var(--muted)}
+  .chip{display:inline-block;background:var(--chip);border:1px solid var(--border);border-radius:999px;padding:2px 10px;font-size:12px;color:#333}
+
+  /* 关键要点 */
+  .keypoints{border-top:3px solid var(--news-red);border-bottom:1px solid var(--border);padding:12px 0;margin:14px 0}
+  .keypoints h3{margin:0 0 10px;font-size:16px}
+  .keypoints ul{margin:0;padding-left:1.2em}
+  .keypoints li{margin:.35em 0}
+
+  /* 媒体区 */
+  figure{margin:16px 0;border:1px solid var(--border);background:#fafafa}
+  .lede{position:relative}
+  .lede img,.lede svg{display:block;width:100%;height:auto}
+  figcaption{padding:8px 12px;color:#666;font-size:13px;border-top:1px solid var(--border);background:#fff}
+
+  /* 正文 */
+  article p{margin:0 0 1em}
+  article h2{font-size:22px;margin:1.2em 0 .6em;border-left:4px solid var(--news-red);padding-left:10px}
+  article h3{font-size:18px;margin:1em 0 .4em}
+  blockquote{margin:12px 0;padding:10px 14px;border-left:3px solid var(--news-red);background:#fff}
+  .pullquote{font-size:18px;font-weight:700;line-height:1.45}
+  .note{color:#666;font-size:14px}
+  .byline{display:flex;gap:12px;align-items:center;margin:8px 0 0}
+
+  /* 侧栏 */
+  .sidebar .card{border:1px solid var(--border);padding:12px;background:#fff;margin:0 0 14px}
+  .card h4{margin:.2em 0 .6em;border-left:3px solid var(--news-red);padding-left:8px}
+  .toplist{list-style:none;padding:0;margin:0}
+  .toplist li{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)}
+  .toplist li:last-child{border-bottom:0}
+  .badge{display:inline-block;font-size:12px;color:#fff;background:var(--news-red);padding:1px 6px;border-radius:6px;margin-left:6px}
+
+  /* 页脚 */
+  /* 真正的CNN页脚样式 */
+footer{background:#000;color:#ccc;margin-top:40px;padding:0;font-family:'CNN Sans',Helvetica,Arial,sans-serif}
+.cnn-footer-content{max-width:1180px;margin:0 auto;padding:0 20px}
+
+/* 内容分类区域 */
+.footer-categories{padding:40px 0 30px;border-bottom:1px solid #333}
+.footer-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:30px}
+.footer-column h3{color:#fff;font-size:13px;font-weight:700;margin:0 0 12px;letter-spacing:0.5px}
+.footer-column ul{list-style:none;padding:0;margin:0}
+.footer-column li{margin:0 0 6px}
+.footer-column a{color:#ccc;font-size:12px;text-decoration:none;line-height:1.4}
+.footer-column a:hover{color:#fff}
+
+/* CNN Business + 社交媒体区域 */
+.footer-business{padding:20px 0;border-bottom:1px solid #333;display:flex;justify-content:space-between;align-items:center}
+.cnn-business-logo{color:#fff;font-size:16px;font-weight:700;letter-spacing:-0.5px}
+.cnn-business-logo .cnn-red{color:#c6081b}
+.footer-social{display:flex;gap:16px;align-items:center}
+.footer-social a{color:#ccc;font-size:18px;text-decoration:none;transition:color 0.2s}
+.footer-social a:hover{color:#fff}
+
+/* 法律声明区域 */
+.footer-legal{padding:20px 0;font-size:11px;line-height:1.5;color:#999}
+.footer-legal p{margin:0 0 15px}
+.footer-links{display:flex;flex-wrap:wrap;gap:15px;margin:15px 0}
+.footer-links a{color:#999;text-decoration:none}
+.footer-links a:hover{color:#fff}
+.footer-copyright{margin:15px 0 0}
+
+/* 响应式设计 */
+@media(max-width:768px){
+  .footer-grid{grid-template-columns:1fr;gap:20px}
+  .footer-business{flex-direction:column;gap:15px;text-align:center}
+  .footer-social{justify-content:center}
+  .footer-links{justify-content:center}
+}
+
+  /* ======= 嵌入式信息图（SVG）样式 ======= */
+  .svgwrap{display:block;width:100%;height:auto}
+</style>
+</head>
+<body>
+
+<!-- 顶栏 -->
+<div class="topbar">
+  <div class="container">
+    <!-- 左侧：汉堡菜单 + Logo + 导航 -->
+    <div class="header-left">
+      <div class="hamburger-menu">☰</div>
+      <div class="logo">
+        <span class="cnn-red">CNN</span>
+        <span class="business-text">Business</span>
+      </div>
+      <nav class="nav" aria-label="primary">
+        <a href="#">Markets</a>
+        <a href="#">Tech</a>
+        <a href="#">Media</a>
+        <a href="#">Calculators</a>
+        <a href="#">Videos</a>
+      </nav>
+    </div>
+    
+    <!-- 右侧：媒体选项 + 搜索 + 按钮 -->
+    <div class="header-right">
+      <div class="media-options">
+        <a href="#" class="media-link">
+          <span class="play-icon">▶</span>
+          <span>Watch</span>
+        </a>
+        <a href="#" class="media-link">
+          <span class="headphone-icon">🎧</span>
+          <span>Listen</span>
+        </a>
+        <a href="#" class="live-tv">
+          <span class="live-dot"></span>
+          <span>Live TV</span>
+        </a>
+      </div>
+      <!-- <div class="search-icon">🔍</div> -->
+      <button class="subscribe-btn">Subscribe</button>
+      <!-- <button class="signin-btn">Sign In</button> -->
+    </div>
+  </div>
+</div>
+
+<!-- 版心 -->
+<main class="container">
+  <div class="crumbs"><a href="#">Health</a> / Weight Loss & Public Health</div>
+
+  <div class="grid">
+    <!-- 主栏 -->
+    <article>
+      <h1 class="headline">"Is the Obesity Epidemic Ending?" A news-style video ignites controversy and renews the debate over weight-loss methods and industry.</h1>
+      <p class="subhead">In a face-to-face interview the previous day, public figures and experts appeared on camera, claiming that in <strong>9–17 days</strong> there could be a clear turning point in weight loss; the remarks continued to spread on social platforms and stirred intense discussion.</p>
+
+      <div class="byline meta">
+        <span class="chip">In-Depth</span>
+        <span>By: Chris · Updated 2025-09-09</span>
+      </div>
+
+      <!--  -->
+      <section class="keypoints" aria-labelledby="keypoints">
+        <h3 id="keypoints">Key Points</h3>
+        <ul>
+          <li><strong>"America's obesity epidemic is officially over."</strong>— a forceful declaration that shook public opinion.</li>
+          <li>Elon Musk says <strong>"the weight-loss industry is the biggest scam in history"</strong>, and has invested hundreds of millions of dollars to bet on a <strong>"mechanistic breakthrough"</strong></li>
+          <li>Barbara O’Neill proposes <strong>"reset mechanism"</strong> thinking, and sets out a <strong>9-day turning point and 17-day effect</strong> time window.</li>
+        </ul>
+      </section>
+      <p>America's obesity problem has persisted for decades and touches nearly every household. Excess weight isn't just a cosmetic concern; it's a direct driver of heart disease, diabetes, arthritis, depression, and sleep disorders. Public health data show that millions of Americans are hospitalized each year for obesity-related disease, costing the health system hundreds of billions of dollars and burdening families with drug bills, surgeries, and long-term care.</p>
+
+      <!-- Lead image/video frame (replace with your product/media) -->
+      <figure class="lede">
+        <img src="./index_files/1.png" alt="News studio scene or key video frame (you can replace this with your product image)" />
+      </figure>
+
+      <!-- Infographic 1：“”（SVG ） -->
+<!-- <figure>
+        <svg class="svgwrap" viewBox="0 0 1200 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="：？">
+          <defs>
+            <linearGradient id="r" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#c6081b"/><stop offset="1" stop-color="#900614"/>
+            </linearGradient>
+          </defs>
+          <rect width="1200" height="520" fill="#0b0e12"/>
+          <rect x="0" y="370" width="1200" height="80" fill="url(#r)"/>
+          <text x="20" y="420" fill="#fff" font-size="34" font-weight="800"> · “”？</text>
+          <text x="22" y="468" fill="#fff" font-size="18" opacity=".9"> / （Weight Loss） |  &amp; </text>
+          <rect x="28" y="28" width="1144" height="310" fill="#141a22" stroke="#222a33"/>
+          <text x="50" y="90" fill="#fff" font-size="28" font-weight="700">“Everything you know about weight loss is a lie.”</text>
+          <text x="50" y="135" fill="#b9c3cf" font-size="18">：，。</text>
+          <text x="50" y="170" fill="#b9c3cf" font-size="18">9–17 days：day 9，day 17。</text>
+          <text x="50" y="205" fill="#b9c3cf" font-size="18">： +  +  + /。</text>
+        </svg>
+        <figcaption>Infographic：“”。</figcaption>
+      </figure> -->
+
+      <!-- ： -->
+      <p>Against this heavy backdrop, a forceful declaration broke the stalemate: <strong>"America's obesity epidemic is officially over."</strong> This wasn't just a statement; it sounded like an alarm bell for countless people still struggling.</p>
+
+      <h2>Musk's Striking Remarks: Calling Out an Industry Scam</h2>
+      <p>Elon Musk spoke publicly, in sharp terms: "The weight-loss industry is the biggest scam in history."
+He argued that the sprawling system isn't meant to help people truly become lean. Instead, it devises one short-term fix after another—costly drugs, repeated injections, painful surgeries—with one goal: <strong>to make people fail again and again, and pay again and again.</strong></p>
+ <figure class="lede">
+        <img src="./index_files/2.png" alt="(Caption: Musk emphasizes the weight-loss industry's "scam" in an interview.)" />
+        <figcaption>Elon Reeve Musk[a] (born June 28, 1971) is an international businessman and entrepreneur known for his leadership of Tesla, SpaceX, X (formerly Twitter), and the Department of Government Efficiency (DOGE). Musk has been the wealthiest person in the world since 2021; as of May 2025, Forbes estimates his net worth to be US$424.7 billion.</figcaption>
+      </figure>
+      <p>Musk revealed he has invested <strong>$100 million</strong> to push a completely new approach. He insisted this isn't about higher drug doses or another surgery but a "revolutionary mechanistic breakthrough."</p>
+      <p><strong>“This isn't a new product; it's a reboot of the body's core mechanisms.”</strong></p>
+      <p>That statement raised the stakes. This is no longer a debate about dieting or exercise, but a decision about whether we can truly escape the fate of obesity.</p>
+
+     
+
+      <h2>Pain and Cost: The Bottomless Pit of Traditional Paths</h2>
+      <section class="keypoints" aria-labelledby="keypoints">
+        <h3 id="keypoints">People with obesity know the painful road well:</h3>
+        <ul>
+          <li>Some rely on injections for years, each shot bringing side effects, and weight rebounds faster;</li>
+          <li>Some take out loans for surgery, lose weight briefly, then face complications and repeated hospitalizations;</li>
+          <li>Others exhaust their savings on so-called "weight-loss programs," only to fail and see their health worsen.</li>
+        </ul>
+      </section>
+       <figure class="lede">
+        <img src="./index_files/3.png" alt="(Caption: A symbolic scene of an operating room and syringes, reminding us of the risks of traditional methods.)" />
+        <figcaption></figcaption>
+      </figure>
+      <p>These stories are no longer cold numbers; they're the lived struggles of thousands of families. Each failure shatters hope and drains money.</p>
+
+
+      <h2>A Potentially Historic Turning Point</h2>
+      <p>Musk's investment and stance pushed public attention to a peak. If a tech giant is willing to wager $100 million and call it a "mechanistic breakthrough," this isn't just health news—it may be a historic turning point in humanity's fight against obesity.</p>
+      <p>That's why O’Neill's appearance drew such anticipation—she claimed she would reveal the true root behind obesity.</p>
+
+      <h2>Hidden Truth: Obesity Isn't Your Fault</h2>
+      <p>After the sharp critiques, Barbara O’Neill took the stage. She began by overturning common beliefs:<strong>"Everything you've heard about obesity is a lie."</strong></p>
+<p>She argued that the oft-repeated ideas—"eating too much," "exercising too little," "bad genes"—are myths crafted by industry to shift blame. The real reason is—<strong>the body's internal mechanisms have been artificially locked.</strong></p>
+      <!-- Replaceable image slot（/） -->
+      <figure>
+        <img style="width:100%;" src="./index_files/4.png" alt="Caption: Barbara O’Neill reveals the truth behind obesity during a talk." />
+        <figcaption>Barbara O'Neill (born July 28, 1953) is an Australian alternative health advocate, recognized naturopath, nutritionist, and health educator. She has published several books on health and nutrition, and her talks have been viewed over 1 million times.</figcaption>
+      </figure>
+       <p>O’Neill's words shocked many. People with obesity have long faced heavy psychological pressure and social bias, blamed for "lack of discipline" or "willpower." She argued that this self-blame itself is the industry's tool to maintain profits.</p>
+
+      <h2>The Business Behind the Pain</h2>
+      <p>O’Neill pointed out that countless families have been dragged into a vicious cycle.</p>
+      <ul>
+        <li><strong>Some rely on expensive drugs but regain weight quickly after stopping;</strong></li>
+        <li><strong>Some endure surgery only to suffer complications;</strong></li>
+        <li><strong>Others invest in training programs and nutrition plans, only to find the effects fleeting.</strong></li>
+      </ul>
+<p>These approaches share one thing in common:<strong>they don't deliver permanent change, but they do keep people paying.</strong></p>
+      <p>She put it bluntly: "Your pain is their profit."</p>
+       <figure>
+        <img style="width:100%;" src="./index_files/5.png" alt="Caption: Symbolic image of pill bottles and syringes, highlighting the industry's dependency model." />
+        <figcaption></figcaption>
+      </figure>
+
+      <h2>Foreshadowing a New Method: Resetting the Mechanism</h2>
+      <p>Beyond the critique, O’Neill introduced a new direction. She explained this isn't another diet plan or a new drug regimen—it's a "reset" of the body's mechanisms.</p>
+      <p>“When the body is recalibrated, hunger and energy expenditure naturally return to balance. Weight loss stops being a fight against your body and becomes alignment with its instincts.”</p>
+
+<figure>
+        <img style="width:100%;" src="./index_files/6.png" alt="Caption: Diagram showing restoration of balance between energy and appetite mechanisms." />
+        <figcaption></figcaption>
+      </figure>
+      <h2>The Beginning of Hope</h2>
+      <p>This message paved the way for a bigger hope: obesity isn't a life sentence but a reversible condition. For the first time, people heard that it doesn't require painful sacrifices to maintain; it can be addressed scientifically.
+<br>This shift makes the <strong>“17-day promise”</strong> especially compelling.<br><strong></strong>
+      </p>
+      <h2>A Clear Timeline: 9 and 17 Days</h2>
+      <p>Barbara O’Neill didn't stop at theory; she offered a clear timeline. She said that with this approach, <strong>in just 9 days</strong> people will notice a clear difference: reduced appetite, dramatically less craving for junk food, daytime fatigue fades, and restful sleep returns.</p>
+<p>By <strong>day 17</strong>, changes become more obvious. Weight isn't just a number; it shows up in daily life—looser waistbands, a lighter body, more agile movement.</p>
+<figure>
+        <img style="width:100%" src="./index_files/7.png" alt="Caption: Timeline illustrating changes at the 9- and 17-day marks." />
+        <figcaption></figcaption>
+      </figure>
+<p>She called it a "short, verifiable window" and stressed it's not out of reach—it's a result everyone can witness.</p>
+<h2>From Short-Term to Long-Term Change</h2>
+<p>O’Neill added that 9 and 17 days are only the beginning. Once the "reset" is complete, the brain and metabolism gradually rebalance, and long-term self-regulation reawakens.</p>
+<p>“When the internal switches are turned back on, weight loss stops being a painful war and becomes a natural process.”</p>
+<h2>Real Cases: Turning Points for Everyday People</h2>
+<p>To make that promise concrete, O’Neill shared stories from real participants.</p>
+<figure>
+        <img style="width:100%" src="./index_files/8.png" alt="Caption: Timeline illustrating changes at the 9- and 17-day marks." />
+        <figcaption>The images show users' final weight-loss results<br><P style="font-size:16px;">A woman in Texas: She admitted she used to be unable to resist snacks. In the first week, she was surprised that her cravings for candy and chips dropped sharply. "For the first time, I felt I could truly control my body, not be controlled by desire."</P></figcaption>
+      </figure>
+      <figure>
+        <img style="width:100%" src="./index_files/10.png" alt="Caption: Timeline illustrating changes at the 9- and 17-day marks." />
+        <figcaption>The images show users' final weight-loss results<br><P style="font-size:16px;">A middle‑aged man: he tugged at his waistband and said, “17 days later, I could wear my college jeans again.” That small win brought back his confidence and even changed how his family saw him.</P></figcaption>
+      </figure>
+      <figure>
+        <img style="width:100%" src="./index_files/11.png" alt="Caption: Timeline illustrating changes at the 9- and 17-day marks." />
+        <figcaption>The images show users' final weight-loss results<br><P style="font-size:16px;">A participant with long‑term insomnia said: “The most obvious win wasn’tYesthe number on the scale, butYes easy breathing and a full night of sleep.” For the first time in more than a decade, he didn’t toss and turn until dawn.</P></figcaption>
+      </figure>
+      <figure>
+        <img style="width:100%" src="./index_files/9.png" alt="Caption: Timeline illustrating changes at the 9- and 17-day marks." />
+        <figcaption>The images show users' final weight-loss results<br><P style="font-size:16px;">Another father: His kids were shocked when he started running with them in the yard. "My family noticed the changes before I did," he said.</P></figcaption>
+      </figure>
+
+
+<p>These stories make the "9-day turning point, 17-day results" promise feel real—less like numbers, more like everyday life changing.</p>
+<h2>A Sharp Contrast with Traditional Methods</h2>
+<p>O’Neill emphasized again that compared with drugs and surgery, this approach doesn’t demand huge costs or create dependence and side effects. The goal isn’t to keep people captive—it’s to set them free.</p>
+  <figure>
+        <img style="width:100%" src="./index_files/12.png" alt="Risk warnings for traditional drugs and surgery, contrasted with the new approach." />
+        <figcaption></figcaption>
+      </figure>
+<h2>The Dark Side of the Industry: Failure Is the Business Model</h2>
+<p>Barbara O’Neill got even more direct: drugmakers, weight-loss clinics, and surgical centers don’t actually want people to succeed. If obesity were solved, the profit chain they live on would collapse overnight.</p>
+<p><strong>“They need you to fail again and again. Because your failureYestheir profit.”</strong> Her voice was firm and clear.</p>
+  <figure>
+        <img style="width:100%" src="./index_files/13.png" alt="Dependency diagram between pharmaceutical companies, surgical providers, and consumers." />
+        <figcaption></figcaption>
+      </figure>
+      <p>That blunt reveal stunned many. Behind the glossy promise of "fast results" sits a design for long-term dependency.</p>
+<h2>Vicious Cycle: Drug & Surgery Traps</h2>
+<section class="keypoints" aria-labelledby="keypoints">
+        <h3 id="keypoints">O’Neill broke down the vicious cycle:</h3>
+        <ul>
+          <li><strong>Drug Trap</strong>: After injections, weight dips briefly but rebounds harder when the effect fades—pushing people into repeat shots and dependency.</li>
+          <li><strong>Surgery Trap</strong>: Even after surgery, relapse rates stay high. Complications and big hospital bills pile on the pain.</li>
+          <li><strong>Psychological Trap</strong>: Every failed attempt deepens despair and self-blame—without realizing the system is designed to keep it that way.</li>
+        </ul>
+      </section>
+       <figure>
+        <img style="width:100%" src="./index_files/14.png" alt="A patient in a hospital bed, symbolizing the cost of failed surgery and drugs." />
+        <figcaption></figcaption>
+      </figure>
+      <p>It’s sobering: obesity isn’t simply a personal choice—it’s life in an industrial web.</p>
+      <h2>What’s Different About the New Approach: Reset, Don’t Rely</h2>
+      <p>After pulling back the curtain, O’Neill returned to the difference here. She calls it a **"reset mechanism"**: restore the body’s own regulation so energy and appetite find balance—without outside crutches.</p>
+      <p>“It’s not a new pill bottle or another surgery invoice—it’s a way to return the body to its natural state.”</p>
+       <figure>
+        <img style="width:100%" src="./index_files/15.png" alt="Caption: Concept diagram of internal mechanisms returning to balance." />
+        <figcaption></figcaption>
+      </figure>
+      <h2>A Universal Promise: Built for Everyone</h2>
+      <p>O’Neill stressed this isn’t a luxury for a few. It doesn’t require five-figure surgeries or a lifetime of prescriptions.</p>
+      <p>"Anyone can use it. It belongs to everyone—not a secret reserved for the privileged."</p>
+      <p>That shifts the conversation from personal struggle to a social hope—a real release for millions living with obesity.</p>
+      <figure>
+        <img style="width:100%" src="./index_files/16.png" alt="A family reunion scene symbolizing accessible hope for health." />
+        <figcaption></figcaption>
+      </figure>
+      <h2>Real Testimonials: Big Turning Points for Everyday People</h2>
+<section class="keypoints" aria-labelledby="keypoints">
+       
+        <ul>
+          <li><strong>A mother’s story:</strong>She fought obesity for a decade, disappointing her kids each time a diet failed. "Even stairs left me winded. When my kids wanted to play, I had to say no." Two weeks into the new approach, she ran around the yard with them. Their laughter felt like a new life.</li>
+          <li><strong>A young man’s change:</strong>For years he joined gym after gym, quitting from fatigue and hunger. With the new approach, energy surged by day 9; by day 17 he said he "saw new hope" on the scale.</li>
+          <li><strong>A middle-aged woman’s change:</strong>A before-and-after photo said it all—once sluggish and bloated, now slipping into a long-stored dress. "It’s not just my body changing—it’s my dignity back," she said.</li>
+           <li><strong>Good news from a long-time insomniac:</strong>For more than a decade he tossed and turned. Now he’s sleeping through the night. "Happiness isn’t the number on the scale—it’s being able to close my eyes in peace."</li>
+        </ul>
+      </section>
+      <figure>
+        <img style="width:100%" src="./index_files/18.png" alt="Before-and-after photos from real participants showing significant change." />
+        <figcaption></figcaption>
+      </figure>
+      <p>These stories turn the "9 days to turn, 17 days to see results" into something real—not a schedule, a hope that changes lives.</p>
+<h2>Why It Matters for Society</h2>
+<p>O’Neill stressed this isn’t just an individual issue—it’s a societal challenge. Obesity-related disease overloads care, costs hundreds of billions, and forces clinics to pour resources into chronic care.</p>
+<p>"If this approach scales, we’ll save countless healthcare dollars—and more importantly, millions of families from pain," she said.</p>
+ <figure>
+        <img style="width:100%" src="./index_files/19.png" alt="Diagram of healthcare system burden, highlighting obesity’s impact on society." />
+        <figcaption></figcaption>
+      </figure>
+<h2>Resistance and Pushback</h2>
+<p>She also warned this won’t spread without a fight. The weight-loss and pharma industries won’t watch profits crumble; with ads, lobbying, and policy levers, they can stall or smear new methods.</p>
+<p>"The real obstacle isn’t whether the science works—it’s whether they’ll let the truth be seen."</p>
+<p>That pulls the story back—from personal hope to confronting a massive industry.</p>
+<figure>
+        <img style="width:100%" src="./index_files/20.png" alt="The vast pharma‑and‑surgery value chain, hinting at resistance to come." />
+        <figcaption></figcaption>
+      </figure>
+      <p>In closing, Barbara O’Neill made it concrete. She announced that <strong>the "reset mechanism" to address obesity</strong> is open to the public in limited numbers. Right now there are only <strong>355  slots</strong>, after which the window closes.</p>
+      <p>To underscore the value, she offered a price comparison:</p>
+      <ul>
+          <li><strong>Research & production cost: </strong>as high as $2,000;</li>
+          <li><strong>Regular price: </strong>$95;</li>
+          <li><strong>Limited-time price: </strong>only $39.</li>
+           <li><strong>Good news from a long-time insomniac:</strong>For more than a decade he tossed and turned. Now he’s sleeping through the night. "Happiness isn’t the number on the scale—it’s being able to close my eyes in peace."</li>
+        </ul>
+      </section>
+      <p>She stressed this isn’tYesa marketing ploy, butYesto help as many people as possible in a short time.</p>
+  <h2>Limited slots, huge demand</h2>
+  <p>"Although it took years and over a hundred million dollars—and volunteers have given strong feedback—scaling up production stillYesa major challenge, whetherYeslegacyHealthpressure from legacy products, andYesgovernment‑steered public opinion has made it hard to promote the new reset approach. Even sharing limited results with the people who need them most can’t meet everyone’s needs—this is trulyYesa sad reality" Barbara O’Neill she said. But truly useful things won’t be stopped by so‑called barriers. After discussions with investors and researchers, they chose an application process so everyone gets a fair shot at the “reset program.” ThisYesthe only practical thing we can do right now—get it first to the people who need it most!</p>
+  <p>We also secured a fast‑track application so readers can get the reset program quickly and at the lowest price. The application link is below. If you meet the criteria—and with a bit of luck—you can get the current lowest price. This channel has only 355 slots slots ，and it will close automatically when the quota is used up!</p>
+<!-- Product recommendation section -->
+
+<style>
+  /* ===== wl-* distinct namespace to avoid conflicts ===== */
+  .wl-wrap{
+  width:100%;
+  max-width:100%;
+  box-sizing:border-box;
+  margin:24px 0;
+  border:1px solid #e6e6e6;
+  border-radius:12px;
+  padding:16px;
+  background:#fff;
+}
+
+  .wl-title{font-size:20px;font-weight:800;margin:0 0 10px}
+  .wl-sub{font-size:14px;color:#666;margin:0 0 16px}
+  .wl-q{display:none}
+  .wl-q.active{display:block}
+  .wl-q h4{margin:0 0 10px;font-size:18px}
+  .wl-opts{display:grid;gap:10px}
+  .wl-opt{display:flex;align-items:center;gap:8px;border:1px solid #ddd;border-radius:8px;padding:10px;cursor:pointer}
+  .wl-opt input{accent-color:#0a7e32}
+  .wl-actions{display:flex;gap:10px;margin-top:16px;justify-content:center}
+  .wl-btn{background:#fff;color:#000;border:1px solid #ddd;border-radius:8px;padding:12px 32px;font-weight:700;cursor:pointer;min-width:120px}
+  .wl-btn[disabled]{opacity:.5;cursor:not-allowed}
+  .wl-ghost{background:#f8f8f8;color:#333;border:1px solid #ccc}
+  .wl-meta{font-size:13px;color:#555;margin-top:8px}
+
+  /* verification animation */
+  .wl-check{display:none;align-items:center;gap:12px;border:1px solid #e6e6e6;border-radius:12px;padding:16px;background:#f6fff8}
+  .wl-check.active{display:flex}
+  .wl-spinner{width:22px;height:22px;border-radius:50%;border:3px solid #a7e3b7;border-top-color:#19b15e;animation:wlspin 0.8s linear infinite}
+  @keyframes wlspin{to{transform:rotate(360deg)}}
+  .wl-check p{margin:0;color:#1f7d44;font-weight:700}
+
+
+/* === unified transitions === */
+.wl-fade { opacity:0; transform:translateY(8px); transition:opacity .28s ease, transform .28s ease; }
+.wl-fade.active { opacity:1; transform:none; }
+
+/* questionnaire steps: smooth show/hide */
+.wl-q { opacity:0; transform:translateY(8px); transition:opacity .28s ease, transform .28s ease; }
+.wl-q.active { opacity:1; transform:none; }
+
+/* modal: panel slides in, mask fades in */
+.wl-modal{ opacity:0; transition:opacity .2s ease; }
+.wl-modal.active{ opacity:1; }
+.wl-modal__mask{ opacity:0; transition:opacity .2s ease; }
+.wl-modal.active .wl-modal__mask{ opacity:1; }
+.wl-modal__panel{ transform:translateY(10px) scale(.98); opacity:0; transition:transform .25s ease, opacity .25s ease; }
+.wl-modal.active .wl-modal__panel{ transform:none; opacity:1; }
+
+/* slight float-in animation when product appears (JS adds classes) */
+[data-wl-product].wl-pop{ display:block !important; opacity:0; transform:translateY(10px); transition:opacity .32s ease, transform .32s ease; }
+[data-wl-product].wl-pop.wl-in{ opacity:1; transform:none; }
+
+/* ===== 验证弹窗新闻风格 ===== */
+.wl-verify-steps {
+  margin: 20px 0;
+  border-left: 3px solid var(--news-red);
+  padding-left: 16px;
+}
+
+.wl-step {
+  display: flex;
+  align-items: center;
+  padding: 8px 0;
+  font-size: 14px;
+  color: #666;
+}
+
+.wl-step-icon {
+  width: 16px;
+  margin-right: 12px;
+  font-size: 14px;
+  color: #999;
+}
+
+.wl-step-text {
+  flex: 1;
+}
+
+.wl-step.processing .wl-step-icon {
+  color: var(--news-red);
+}
+
+.wl-step.completed .wl-step-icon {
+  color: #28a745;
+}
+
+.wl-step.completed .wl-step-text {
+  color: #28a745;
+}
+
+/* 进度条 - 新闻风格 */
+.wl-progress-bar {
+  width: 100%;
+  height: 4px;
+  background: #e6e6e6;
+  border-radius: 0;
+  overflow: hidden;
+  margin: 16px 0 8px;
+}
+
+.wl-progress-fill {
+  height: 100%;
+  background: var(--news-red);
+  border-radius: 0;
+  width: 0%;
+  transition: width 0.3s ease;
+}
+
+.wl-progress-text {
+  text-align: center;
+  font-size: 13px;
+  color: #666;
+  margin: 0;
+}
+
+/* 新闻风格按钮 */
+.wl-btn-news {
+  background: var(--news-red);
+  color: white;
+  font-weight: 700;
+  font-size: 14px;
+  padding: 12px 24px;
+  border-radius: 4px;
+  border: none;
+  transition: background 0.2s ease;
+}
+
+.wl-btn-news:hover {
+  background: #900614;
+}
+
+/* 紧迫性提醒 - 新闻风格 */
+.wl-urgency-alert {
+  background: #fff3cd;
+  border-left: 4px solid #ffc107;
+  padding: 12px 16px;
+  margin: 16px 0;
+  font-size: 14px;
+  color: #856404;
+  line-height: 1.5;
+}
+
+.wl-alert-dot {
+  color: #dc3545;
+  animation: wl-pulse-dot 2s infinite;
+  margin-right: 8px;
+}
+
+@keyframes wl-pulse-dot {
+  0%, 70%, 100% { opacity: 1; }
+  35% { opacity: 0.4; }
+}
+
+.wl-spots-count {
+  color: #dc3545;
+  font-weight: 800;
+  font-size: 16px;
+}
+
+.wl-live-indicator {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  color: #666;
+}
+
+.wl-live-indicator span {
+  color: #dc3545;
+  font-weight: 600;
+}
+
+
+
+  /* initially hide product module (JS will control) */
+  [data-wl-product]{display:none}
+
+  /* =====  ===== */
+.wl-modal{position:fixed; inset:0; display:none; align-items:center; justify-content:center; z-index:9999;}
+.wl-modal.active{display:flex;}
+.wl-modal__mask{position:absolute; inset:0; background:rgba(0,0,0,.45);}
+.wl-modal__panel{
+  position:relative; background:#fff; border-radius:12px; padding:20px 24px;
+  max-width:480px; width:min(92vw,480px); box-shadow:0 12px 32px rgba(0,0,0,.25);
+}
+.wl-modal__panel h4{margin:0 0 8px;}
+
+</style>
+
+<!-- ===== Quiz + check ===== -->
+<section class="wl-wrap" id="wl-entry">
+  <h3 class="wl-title">Get Purchase Eligibility · Quick Questionnaire</h3>
+  <p class="wl-sub">Answer 10 questions → Auto verification → Get purchase qualification.</p>
+  
+  <!-- Urgency Alert -->
+  <div class="wl-urgency-alert">
+    <span class="wl-alert-dot">●</span>
+    <strong>LIMITED AVAILABILITY:</strong> Only <span class="wl-spots-count" id="spots-remaining">55</span> purchase qualifications remaining
+    <span class="wl-live-indicator">• <span id="current-viewers">108</span> people currently applying</span>
+  </div>
+
+  <!-- Q1 -->
+  <div class="wl-q active" data-step="1">
+    <h4>1) Are you a U.S. resident?</h4>
+    <div class="wl-opts">
+      <label class="wl-opt"><input type="radio" name="wl-q1" value="yes"> Yes</label>
+      <label class="wl-opt"><input type="radio" name="wl-q1" value="no"> No</label>
+    </div>
+    <div class="wl-actions">
+      <button class="wl-btn" id="wl-next-1" disabled>Next</button>
+    </div>
+      <div class="wl-meta">Question 1 / 10</div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="wl-q" data-step="2">
+      <h4>2) How old are you today?</h4>
+      <div class="wl-opts">
+        <label class="wl-opt"><input type="radio" name="wl-q2" value="18-30"> 18–30</label>
+        <label class="wl-opt"><input type="radio" name="wl-q2" value="30-50"> 30–50</label>
+        <label class="wl-opt"><input type="radio" name="wl-q2" value="50-80"> 50–80</label>
+      </div>
+      <div class="wl-actions">
+        <button class="wl-btn wl-ghost" id="wl-back-2">Back</button>
+        <button class="wl-btn" id="wl-next-2" disabled>Next</button>
+      </div>
+      <div class="wl-meta">Question 2 / 10</div>
+  </div>
+
+    <!-- Q3 -->
+    <div class="wl-q" data-step="3">
+      <h4>3) Have you tried other weight-loss methods?</h4>
+      <div class="wl-opts">
+        <label class="wl-opt"><input type="radio" name="wl-q3" value="yes"> Yes</label>
+        <label class="wl-opt"><input type="radio" name="wl-q3" value="no"> No</label>
+      </div>
+      <div class="wl-actions">
+        <button class="wl-btn wl-ghost" id="wl-back-3">Back</button>
+        <button class="wl-btn" id="wl-next-3" disabled>Next</button>
+      </div>
+      <div class="wl-meta">Question 3 / 10</div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="wl-q" data-step="4">
+      <h4>4) Have previous weight-loss methods given you positive results?</h4>
+      <div class="wl-opts">
+        <label class="wl-opt"><input type="radio" name="wl-q4" value="yes"> Yes</label>
+        <label class="wl-opt"><input type="radio" name="wl-q4" value="no"> No</label>
+      </div>
+      <div class="wl-actions">
+        <button class="wl-btn wl-ghost" id="wl-back-4">Back</button>
+        <button class="wl-btn" id="wl-next-4" disabled>Next</button>
+      </div>
+      <div class="wl-meta">Question 4 / 10</div>
+    </div>
+
+    <!-- Q5 -->
+    <div class="wl-q" data-step="5">
+      <h4>5) Are you actively seeking new and effective weight-loss methods?</h4>
+      <div class="wl-opts">
+        <label class="wl-opt"><input type="radio" name="wl-q5" value="yes"> Yes</label>
+        <label class="wl-opt"><input type="radio" name="wl-q5" value="no"> No</label>
+      </div>
+      <div class="wl-actions">
+        <button class="wl-btn wl-ghost" id="wl-back-5">Back</button>
+        <button class="wl-btn" id="wl-next-5" disabled>Next</button>
+      </div>
+      <div class="wl-meta">Question 5 / 10</div>
+    </div>
+
+    <!-- Q6 -->
+    <div class="wl-q" data-step="6">
+      <h4>6) What is your current weight?</h4>
+      <div class="wl-opts">
+        <input type="number" id="wl-weight" class="wl-input" placeholder="Enter your weight" min="30" max="300" style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 16px;">
+        <div style="margin-top: 8px; color: #666; font-size: 14px;">Unit: KG</div>
+      </div>
+      <div class="wl-actions">
+        <button class="wl-btn wl-ghost" id="wl-back-6">Back</button>
+        <button class="wl-btn" id="wl-next-6" disabled>Next</button>
+      </div>
+      <div class="wl-meta">Question 6 / 10</div>
+    </div>
+
+    <!-- Q7 -->
+    <div class="wl-q" data-step="7">
+      <h4>7) What is your height?</h4>
+      <div class="wl-opts">
+        <input type="number" id="wl-height" class="wl-input" placeholder="Enter your height" min="120" max="250" style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 16px;">
+        <div style="margin-top: 8px; color: #666; font-size: 14px;">Unit: cm</div>
+      </div>
+      <div class="wl-actions">
+        <button class="wl-btn wl-ghost" id="wl-back-7">Back</button>
+        <button class="wl-btn" id="wl-next-7" disabled>Next</button>
+      </div>
+      <div class="wl-meta">Question 7 / 10</div>
+    </div>
+
+    <!-- Q8 -->
+    <div class="wl-q" data-step="8">
+      <h4>8) What is your target weight?</h4>
+      <div class="wl-opts">
+        <input type="number" id="wl-target-weight" class="wl-input" placeholder="Enter your target weight" min="30" max="300" style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 16px;">
+        <div style="margin-top: 8px; color: #666; font-size: 14px;">Unit: KG</div>
+      </div>
+      <div class="wl-actions">
+        <button class="wl-btn wl-ghost" id="wl-back-8">Back</button>
+        <button class="wl-btn" id="wl-next-8" disabled>Next</button>
+      </div>
+      <div class="wl-meta">Question 8 / 10</div>
+    </div>
+
+    <!-- Q9 -->
+    <div class="wl-q" data-step="9">
+      <h4>9) Are you willing to try new approaches for a healthier lifestyle?</h4>
+      <div class="wl-opts">
+        <label class="wl-opt"><input type="radio" name="wl-q9" value="willing"> Yes, I'm willing</label>
+        <label class="wl-opt"><input type="radio" name="wl-q9" value="not-willing"> No, I'm not willing</label>
+      </div>
+      <div class="wl-actions">
+        <button class="wl-btn wl-ghost" id="wl-back-9">Back</button>
+        <button class="wl-btn" id="wl-next-9" disabled>Next</button>
+      </div>
+      <div class="wl-meta">Question 9 / 10</div>
+    </div>
+
+    <!-- Q10 -->
+    <div class="wl-q" data-step="10">
+      <h4>10) Do you have any hereditary diseases or chronic medical conditions requiring ongoing treatment?</h4>
+      <div class="wl-opts">
+        <label class="wl-opt"><input type="radio" name="wl-q10" value="yes"> Yes</label>
+        <label class="wl-opt"><input type="radio" name="wl-q10" value="no"> No</label>
+      </div>
+      <div class="wl-actions">
+        <button class="wl-btn wl-ghost" id="wl-back-10">Back</button>
+        <button class="wl-btn" id="wl-submit" disabled>Submit & Check</button>
+      </div>
+      <div class="wl-meta">Question 10 / 10</div>
+    </div>
+
+  <!-- Verification modal -->
+<div class="wl-modal" id="wl-modal" aria-hidden="true">
+  <div class="wl-modal__mask"></div>
+  <div class="wl-modal__panel">
+    <div id="wl-verification-step">
+      <h4 class="wl-title" style="margin-bottom:16px; text-align: center;">Verifying Your Information</h4>
+      
+      <!-- Verification Steps -->
+      <div class="wl-verify-steps">
+        <div class="wl-step" id="step-ip">
+          <div class="wl-step-icon">•</div>
+          <span class="wl-step-text">Checking IP location and eligibility...</span>
+          <div class="wl-step-status"></div>
+        </div>
+        <div class="wl-step" id="step-device">
+          <div class="wl-step-icon">•</div>
+          <span class="wl-step-text">Validating device and browser compatibility...</span>
+          <div class="wl-step-status"></div>
+        </div>
+        <div class="wl-step" id="step-health">
+          <div class="wl-step-icon">•</div>
+          <span class="wl-step-text">Processing health profile data...</span>
+          <div class="wl-step-status"></div>
+        </div>
+        <div class="wl-step" id="step-eligibility">
+          <div class="wl-step-icon">•</div>
+          <span class="wl-step-text">Confirming purchase qualification...</span>
+          <div class="wl-step-status"></div>
+        </div>
+      </div>
+      
+      <div class="wl-progress-bar">
+        <div class="wl-progress-fill" id="progress-fill"></div>
+      </div>
+      <p class="wl-progress-text" id="progress-text">Processing verification... Please wait</p>
+    </div>
+    
+    <div id="wl-success-step" style="display:none;">
+      <div style="text-align: center; margin-bottom: 20px;">
+        <h4 class="wl-title" style="margin-bottom:8px; color: #28a745;">✓ Verification Successful</h4>
+        <p class="wl-sub" style="margin:0 0 16px; font-size: 16px;">Your application has been approved for purchase access.</p>
+      </div>
+      
+      <div class="wl-actions" style="justify-content:center; margin-top: 20px;">
+        <button class="wl-btn wl-btn-news" id="wl-modal-ok">View Available Products</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+</section>
+
+
+      <section data-wl-product="1" style="margin: 40px 0; padding: 30px; background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); border: 2px solid #c6081b; border-radius: 15px; text-align: center;">
+
+        <h2 style="color: #c6081b; margin-bottom: 20px;">Get Barbara O'Neill's Recommended Blood-Sugar Balance Plan</h2>
+        
+        <!-- Authority badges such as Harvard (illustrative) -->
+        <div style="display: flex; justify-content: center; align-items: center; gap: 30px; margin: 20px 0; flex-wrap: wrap;">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Harvard_University_coat_of_arms.svg/150px-Harvard_University_coat_of_arms.svg.png" alt="Harvard University" style="height: 100px; filter: brightness(0.8);">
+          <img src="./index_files/fda.png" alt="Harvard University" style="height: 100px; filter: brightness(0.8);">
+          <img src="./index_files/us2.png" alt="US Health Department" style="height: 100px; filter: brightness(0.8);">
+        </div>
+
+        <!-- Product image -->
+        <div style="margin: 30px 0;">
+          <div style="display: inline-block; position: relative;border-radius: 15px; ">
+            <img src="<--offer_img-->" alt="<--offer_name-->" style="width:80%; height: auto;">
+          </div>
+        </div>
+
+  
+
+        <!-- How it works -->
+        <div style="margin: 20px 0; padding: 15px; background: rgba(198, 8, 27, 0.1); border-radius: 10px;">
+          <p style="margin: 0; font-size: 18px; color: #c6081b; font-weight: 600;">
+            ✅ Step 1: <a href="#" style="color: #0b57d0; text-decoration: underline; font-weight: bold;">Get your discounted <--offer_name--> plan</a>
+          </p>
+        </div>
+
+
+
+        <style>
+        @keyframes blink {
+            0%, 50% { opacity: 0.8; }
+            51%, 100% { opacity: 1; }
+        }
+        
+        #countdown > div:hover {
+            transform: scale(1.05);
+            transition: transform 0.2s ease;
+        }
+        
+        @media (max-width: 768px) {
+            #countdown {
+                gap: 10px !important;
+            }
+            #countdown > div {
+                min-width: 60px !important;
+                padding: 10px !important;
+            }
+            #countdown > div > div:first-child {
+                font-size: 22px !important;
+            }
+        }
+        </style>
+
+        <!-- Call to action -->
+       <button
+  type="button"
+  onclick="window.open('<--click_url-->', '_blank');"
+  style="background: linear-gradient(135deg, #c6081b 0%, #900614 100%); color: white; border: none; padding: 15px 40px; font-size: 18px; font-weight: bold; border-radius: 8px; cursor: pointer; margin: 20px 0; box-shadow: 0 5px 15px rgba(198, 8, 27, 0.3); transition: transform 0.2s;"
+  onmouseover="this.style.transform='translateY(-2px)'"
+  onmouseout="this.style.transform='translateY(0)'">
+  Get Your <--offer_name--> Plan
+</button>
+
+
+        <!-- Security & trust badges -->
+        <div style="display: flex; justify-content: center; align-items: center; gap: 20px; margin-top: 30px; flex-wrap: wrap; opacity: 0.8;">
+       <!-- <div style="display: flex; align-items: center; gap: 5px; background: white; padding: 5px 10px; border-radius: 20px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+            <div style="width: 20px; height: 20px; background: #28a745; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 12px; font-weight: bold;">✓</div>
+            <span style="font-size: 12px; color: #333;">Trusted Store</span>
+            <div style="color: #ffa500; font-size: 12px;">★★★★★</div>
+          </div>
+          
+          <div style="display: flex; align-items: center; gap: 5px; background: white; padding: 5px 10px; border-radius: 20px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+            <div style="width: 20px; height: 20px; background: #dc3545; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 12px; font-weight: bold;">✓</div>
+            <span style="font-size: 12px; color: #333;">VeriSign Trusted</span>
+          </div>
+
+          <div style="display: flex; align-items: center; gap: 5px; background: white; padding: 5px 10px; border-radius: 20px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+            <div style="width: 20px; height: 20px; background: #dc3545; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 12px; font-weight: bold;">M</div>
+            <span style="font-size: 12px; color: #333;">McAfee SECURE</span>
+          </div>
+
+          <div style="display: flex; align-items: center; gap: 5px; background: white; padding: 5px 10px; border-radius: 20px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+            <span style="font-size: 12px; color: #333;">BBB</span>
+            <div style="background: #0066cc; color: white; font-size: 10px; padding: 2px 4px; border-radius: 3px;">ACCREDITED BUSINESS</div>
+          </div>
+
+          <div style="display: flex; align-items: center; gap: 5px; background: white; padding: 5px 10px; border-radius: 20px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+            <div style="width: 20px; height: 20px; background: #ffa500; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 12px; font-weight: bold;">✓</div>
+            <span style="font-size: 12px; color: #333;">Norton SECURED</span>
+          </div> -->
+
+          <img src="./index_files/trust-stack-compressed.png" style="width:100%;">
+        </div>
+
+       <!-- <p style="font-size: 12px; color: #666; margin-top: 20px; font-style: italic;">
+          *FDA。、、。。
+        </p> -->
+      </section>
+
+      <!-- ==== Comments （put </article> 之前） ==== -->
+<style>
+/* 头像容器保持圆形，溢出裁切；有图就铺满，没图就显示首字母 */
+.cmt-avatar{
+  width:44px;height:44px;border-radius:50%;
+  overflow:hidden; display:flex;align-items:center;justify-content:center;
+  color:#fff;font-weight:800; background:#bbb; user-select:none;
+}
+.cmt-avatar-img{width:100%;height:100%;display:block;object-fit:cover}
+
+  /* 独立命名空间：cmt-* */
+
+  .cmt-wrap{margin:18px 0 8px;border:1px solid #e6e6e6;border-radius:12px;background:#fff}
+  .cmt-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid #eee}
+  .cmt-title{margin:0;font-size:18px;font-weight:800}
+  .cmt-sub{margin:0;color:#666;font-size:13px}
+  .cmt-list{padding:8px 0}
+  .cmt-item{display:grid;grid-template-columns:44px 1fr;gap:12px;padding:14px 16px;border-bottom:1px solid #f2f2f2}
+  .cmt-item:last-child{border-bottom:0}
+  .cmt-avatar{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;user-select:none}
+  .cmt-name{font-weight:700}
+  .cmt-meta{color:#888;font-size:12px;margin-left:8px}
+  .cmt-content{margin:6px 0 0;line-height:1.7}
+  .cmt-tag{display:inline-block;background:#f5f5f5;border:1px solid #eee;border-radius:999px;padding:0 8px;font-size:12px;margin-left:8px;color:#555}
+
+  .cmt-form{padding:14px 16px;border-top:1px solid #eee;background:#fafafa;border-bottom-left-radius:12px;border-bottom-right-radius:12px}
+  .cmt-form .row{display:grid;grid-template-columns:140px 1fr;gap:12px;margin-bottom:10px}
+  .cmt-input,.cmt-textarea{width:100%;border:1px solid #ddd;border-radius:8px;padding:10px;font:inherit}
+  .cmt-textarea{min-height:88px;resize:vertical}
+  .cmt-btn{background:#0b57d0;color:#fff;border:0;border-radius:8px;padding:10px 18px;font-weight:700;cursor:pointer}
+  .cmt-btn:disabled{opacity:.6;cursor:not-allowed}
+
+  /* 轻微过渡 */
+  .cmt-item,.cmt-form{transition:background .2s ease, transform .2s ease}
+  .cmt-item:hover{background:#fcfcfc}
+  .cmt-enter{opacity:0;transform:translateY(6px)}
+  .cmt-enter.cmt-enter-active{opacity:1;transform:none;transition:opacity .24s ease, transform .24s ease}
+
+  @media(max-width:680px){
+    .cmt-form .row{grid-template-columns:1fr}
+  }
+</style>
+
+<section id="cmt-root" class="cmt-wrap" aria-label="comments">
+  <div class="cmt-head">
+    <h3 class="cmt-title">Comments</h3>
+    <p class="cmt-sub"><span id="cmt-count">0</span> discussions · Be kind</p>
+  </div>
+  <div id="cmt-list" class="cmt-list" role="list"></div>
+
+  <form id="cmt-form" class="cmt-form" autocomplete="off">
+    <div class="row">
+      <label for="cmt-name">Name</label>
+      <input id="cmt-name" class="cmt-input" maxlength="20" placeholder="" required>
+    </div>
+    <div class="row">
+      <label for="cmt-text">Comment</label>
+      <textarea id="cmt-text" class="cmt-textarea" maxlength="280" placeholder="Feel free to share your thoughts (up to 280 characters)" required></textarea>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;justify-content:flex-end">
+      <button class="cmt-btn" id="cmt-submit" type="submit">Submit Comment</button>
+    </div>
+  </form>
+</section>
+
+<script>
+(function(){
+  // —— 小工具 —— 
+  const $ = (s,r=document)=>r.querySelector(s);
+  const listEl = $('#cmt-list');
+  const countEl= $('#cmt-count');
+  const form   = $('#cmt-form');
+  const inpNm  = $('#cmt-name');
+  const inpTx  = $('#cmt-text');
+
+  // 生成头像底色（固定但伪随机）
+  const colorOf=(name)=>{
+    const colors=['#5b8def','#34a853','#f2994a','#8e44ad','#e84118','#00b894','#2d98da','#e67e22'];
+    let h=0; for (let i=0;i<name.length;i++) h=(h*31+name.charCodeAt(i))>>>0;
+    return colors[h%colors.length];
+  };
+  // 相对时间
+  const relTime=(ts)=>{
+    const s=Math.floor((Date.now()-ts)/1000);
+    if(s<60) return s+' sec ago';
+    const m=Math.floor(s/60); if(m<60) return m+' min ago';
+    const h=Math.floor(m/60); if(h<24) return h+' hr ago';
+    const d=Math.floor(h/24); return d+' d ago';
+  };
+
+  // —— 种子评论（10+），覆盖你提到的方向 —— 
+  const seed = [
+  {n:'Michael Johnson',   t:'The money Ive spent on the "weight loss industry" over the past decade is enough to buy a new car. My weight gain rebounds when I stop taking the medication, and I still have scars from surgery. Ive had enough.。',  a:'https://i.pravatar.cc/72?img=12', ts:Date.now()-1000*60*60*3},
+  {n:'Maggie',t:'I hope this new method can really "reset the mechanism". I just want to have a good sleep and stop overeating.',  a:'https://i.pravatar.cc/72?img=20', ts:Date.now()-1000*60*60*5},
+  {n:'Emily Johnson',t:'Day 17: My waistline has shrunk by an inch and I can sleep through the night. This is much better than the injections I used to have.', a:'https://i.pravatar.cc/72?img=5',  ts:Date.now()-1000*60*60*7},
+  {n:'Jessica Miller',   t:'I feel a little disappointed that I didn’t win the first time… I’ll keep trying!',   a:'https://i.pravatar.cc/72?img=49', ts:Date.now()-1000*60*60*9},
+  {n:'Joyce', t:'I finally got the purchase qualification for the second time! I have placed the order and am waiting for delivery!',   a:'https://i.pravatar.cc/72?img=32', ts:Date.now()-1000*60*60*10},
+  {n:'Anthony',t:'I hate it most when people make fun of my body shape. Fat people also have dignity.',  a:'https://i.pravatar.cc/72?img=66', ts:Date.now()-1000*60*60*24},
+  {n:'Kenny', t:'I’ve tried injections, meal replacements, and surgery, all for the peace of mind of a one-time purchase… I really hope this is the end.', a:'https://i.pravatar.cc/72?img=16', ts:Date.now()-1000*60*60*30},
+  {n:'Echo',  t:'What I’m looking forward to most right now is: no longer waking up hungry in the middle of the night.',  a:'https://i.pravatar.cc/72?img=24', ts:Date.now()-1000*60*60*40},
+  {n:'Zhou',  t:'Ive already qualified. If the results are as described, Ill come back to update.', ts:Date.now()-1000*60*60*48},
+  {n:'Rita',  t:'Society has so many misunderstandings about obesity. Thank you for pointing out that its not a matter of self-discipline.',   a:'https://i.pravatar.cc/72?img=68', ts:Date.now()-1000*60*60*72},
+  {n:'Leo',   t:'My mother has suffered from insomnia for more than ten years, and she was really touched to see the point about “being able to sleep well”.', a:'https://i.pravatar.cc/72?img=44', ts:Date.now()-1000*60*60*80},
+  {n:'Tyler Mitchell',  t:'After 9 days of use, the most noticeable change is that I no longer crave sweets. Keep observing!',  a:'https://i.pravatar.cc/72?img=15', ts:Date.now()-1000*60*60*90}
+];
+
+
+  // 从本地取用户自己提交的评论
+  let user = [];
+  try{
+    user = JSON.parse(localStorage.getItem('cmtUser')||'[]');
+  }catch(e){ user=[]; }
+
+  // 渲染
+function render(all){
+  listEl.innerHTML='';
+  const frag=document.createDocumentFragment();
+  all.forEach((c)=>{
+    const item=document.createElement('article');
+    item.className='cmt-item cmt-enter';
+    item.setAttribute('role','listitem');
+
+    // 先渲染结构：头像盒留空，稍后决定放图片还是首字母
+    item.innerHTML =
+      `<div class="cmt-avatar" aria-hidden="true"></div>
+       <div>
+         <div><span class="cmt-name">${escapeHTML(c.n)}</span>
+              <time class="cmt-meta">${relTime(c.ts)}</time>
+              ${c.tag ? `<span class="cmt-tag">${c.tag}</span>`:''}
+         </div>
+         <div class="cmt-content">${linkify(escapeHTML(c.t))}</div>
+       </div>`;
+
+    // 头像逻辑：有 a 就尝试图片；失败或没有 a 就用首字母 + 背景色
+    const box = item.querySelector('.cmt-avatar');
+    if (c.a){
+      const img = new Image();
+      img.className = 'cmt-avatar-img';
+      img.alt = c.n;
+      img.onload = ()=>{ box.textContent=''; box.style.background='transparent'; box.appendChild(img); };
+      img.onerror = ()=>{ box.textContent = (c.n||'?')[0]; box.style.background = colorOf(c.n); };
+      img.src = c.a;
+    }else{
+      box.textContent = (c.n||'?')[0];
+      box.style.background = colorOf(c.n);
+    }
+
+    frag.appendChild(item);
+    requestAnimationFrame(()=>item.classList.add('cmt-enter-active'));
+  });
+  listEl.appendChild(frag);
+  countEl.textContent = all.length;
+}
+
+  // 简单转义 & 链接化
+  function escapeHTML(s){return s.replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
+  function linkify(s){return s.replace(/(https?:\/\/[^\s]+)/g,'<a href="$1" target="_blank" rel="nofollow noopener">$1</a>')}
+
+  // 初次渲染（种子 + 用户）
+  let data = [...seed, ...user].sort((a,b)=>b.ts-a.ts);
+  render(data);
+
+  // 提交
+  form.addEventListener('submit', (e)=>{
+    e.preventDefault();
+    const name = inpNm.value.trim() || 'Anonymous';
+    const text = inpTx.value.trim();
+    if(!text) return;
+    const now = Date.now();
+    const rec = { n:name, t:text, ts:now, tag:'From Guest' };
+    data = [rec, ...data];
+    // 保存到本地
+    try{
+      user.unshift(rec);
+      localStorage.setItem('cmtUser', JSON.stringify(user.slice(0,100)));
+    }catch(err){}
+    // 清空并渲染
+    inpTx.value='';
+    render(data);
+  });
+})();
+</script>
+
+   </article>
+
+
+    <!-- 侧栏 -->
+    <aside class="sidebar" aria-label="sidebar">
+      <div class="card">
+        <h4>Quick Look</h4>
+        <ol class="toplist">
+          <li><span>Opening "sudden" and core proposition</span></li>
+          <li><span>9–17 Day “Turning Point” Timeline</span></li>
+          <li><span>Disputes and Risk Warnings</span></li>
+          <li><span>Limited-time/scarce actions</span></li>
+          <li><span>Case Testimonies and Life Scenes</span></li>
+        </ol>
+      </div>
+      <div class="card">
+        <h4>Related topics</h4>
+        <ol class="toplist">
+          <li><span>Health · Weight Loss<span class="badge">Special Topic</span></span></li>
+          <li><span>Nutrition and Exercise Science</span></li>
+          <li><span>Public Health and Industry Observation</span></li>
+        </ol>
+      </div>
+    
+    </aside>
+  </div>
+
+  
+
+<script>
+/* ===== 全部封装在 IIFE，前缀 wl-* 避免冲突 ===== */
+(function(){
+  const $ = (sel, root=document) => root.querySelector(sel);
+  const $$ = (sel, root=document) => Array.from(root.querySelectorAll(sel));
+
+  // —— 找到产品模块（带 data-wl-product）并隐藏，待中将后显示 ——
+  const productSec = document.querySelector('[data-wl-product]');
+    // —— 完成后持久化：若本地已获得资格，直接显示产品并移除问卷 —— 
+  try {
+    if (localStorage.getItem('wlQualified') === '1') {
+      if (productSec) {
+        productSec.style.setProperty('display','block','important');
+        productSec.classList.add('wl-pop');
+        requestAnimationFrame(()=>productSec.classList.add('wl-in'));
+      }
+      const entry = document.getElementById('wl-entry');
+      if (entry) entry.remove();
+      return; // 已持久化，后续流程不用初始化
+    }
+  } catch(e){}
+
+  if(!productSec){
+    console.warn('wl: The product module for data-wl-product was not found. Please ensure that you have added data-wl-product="1" on the product <section>。');
+  } else {
+    productSec.style.display = 'none';
+  }
+
+  // —— 问卷逻辑 ——
+  const step1 = $('.wl-q[data-step="1"]');
+  const step2 = $('.wl-q[data-step="2"]');
+  const step3 = $('.wl-q[data-step="3"]');
+  const step4 = $('.wl-q[data-step="4"]');
+  const step5 = $('.wl-q[data-step="5"]');
+  const step6 = $('.wl-q[data-step="6"]');
+  const step7 = $('.wl-q[data-step="7"]');
+  const step8 = $('.wl-q[data-step="8"]');
+  const step9 = $('.wl-q[data-step="9"]');
+  const step10 = $('.wl-q[data-step="10"]');
+  
+  const next1 = $('#wl-next-1');
+  const next2 = $('#wl-next-2');
+  const next3 = $('#wl-next-3');
+  const next4 = $('#wl-next-4');
+  const next5 = $('#wl-next-5');
+  const next6 = $('#wl-next-6');
+  const next7 = $('#wl-next-7');
+  const next8 = $('#wl-next-8');
+  const next9 = $('#wl-next-9');
+  
+  const back2 = $('#wl-back-2');
+  const back3 = $('#wl-back-3');
+  const back4 = $('#wl-back-4');
+  const back5 = $('#wl-back-5');
+  const back6 = $('#wl-back-6');
+  const back7 = $('#wl-back-7');
+  const back8 = $('#wl-back-8');
+  const back9 = $('#wl-back-9');
+  const back10 = $('#wl-back-10');
+  
+  const submit = $('#wl-submit');
+  const checkBox = $('#wl-check');
+  const checkText = $('#wl-check-text');
+  const lottoBox = $('#wl-lotto');
+
+  // 各题"已选择"才可下一步
+  $$('input[name="wl-q1"]').forEach(i=>i.addEventListener('change', ()=> next1.disabled=false));
+  $$('input[name="wl-q2"]').forEach(i=>i.addEventListener('change', ()=> next2.disabled=false));
+  $$('input[name="wl-q3"]').forEach(i=>i.addEventListener('change', ()=> next3.disabled=false));
+  $$('input[name="wl-q4"]').forEach(i=>i.addEventListener('change', ()=> next4.disabled=false));
+  $$('input[name="wl-q5"]').forEach(i=>i.addEventListener('change', ()=> next5.disabled=false));
+  $$('input[name="wl-q9"]').forEach(i=>i.addEventListener('change', ()=> next9.disabled=false));
+  $$('input[name="wl-q10"]').forEach(i=>i.addEventListener('change', ()=> submit.disabled=false));
+  
+  // 填空题验证
+  const weightInput = $('#wl-weight');
+  const heightInput = $('#wl-height');
+  const targetWeightInput = $('#wl-target-weight');
+  
+  if(weightInput) weightInput.addEventListener('input', ()=> {
+    next6.disabled = !weightInput.value || weightInput.value < 30 || weightInput.value > 300;
+  });
+  if(heightInput) heightInput.addEventListener('input', ()=> {
+    next7.disabled = !heightInput.value || heightInput.value < 120 || heightInput.value > 250;
+  });
+  if(targetWeightInput) targetWeightInput.addEventListener('input', ()=> {
+    next8.disabled = !targetWeightInput.value || targetWeightInput.value < 30 || targetWeightInput.value > 300;
+  });
+
+  next1.addEventListener('click', ()=>{
+    step1.classList.remove('active');
+    step2.classList.add('active');
+  });
+  back2.addEventListener('click', ()=>{
+    step2.classList.remove('active');
+    step1.classList.add('active');
+  });
+  next2.addEventListener('click', ()=>{
+    step2.classList.remove('active');
+    step3.classList.add('active');
+  });
+  back3.addEventListener('click', ()=>{
+    step3.classList.remove('active');
+    step2.classList.add('active');
+  });
+  next3.addEventListener('click', ()=>{
+    step3.classList.remove('active');
+    step4.classList.add('active');
+  });
+  back4.addEventListener('click', ()=>{
+    step4.classList.remove('active');
+    step3.classList.add('active');
+  });
+  next4.addEventListener('click', ()=>{
+    step4.classList.remove('active');
+    step5.classList.add('active');
+  });
+  back5.addEventListener('click', ()=>{
+    step5.classList.remove('active');
+    step4.classList.add('active');
+  });
+  next5.addEventListener('click', ()=>{
+    step5.classList.remove('active');
+    step6.classList.add('active');
+  });
+  back6.addEventListener('click', ()=>{
+    step6.classList.remove('active');
+    step5.classList.add('active');
+  });
+  next6.addEventListener('click', ()=>{
+    step6.classList.remove('active');
+    step7.classList.add('active');
+  });
+  back7.addEventListener('click', ()=>{
+    step7.classList.remove('active');
+    step6.classList.add('active');
+  });
+  next7.addEventListener('click', ()=>{
+    step7.classList.remove('active');
+    step8.classList.add('active');
+  });
+  back8.addEventListener('click', ()=>{
+    step8.classList.remove('active');
+    step7.classList.add('active');
+  });
+  next8.addEventListener('click', ()=>{
+    step8.classList.remove('active');
+    step9.classList.add('active');
+  });
+  back9.addEventListener('click', ()=>{
+    step9.classList.remove('active');
+    step8.classList.add('active');
+  });
+  next9.addEventListener('click', ()=>{
+    step9.classList.remove('active');
+    step10.classList.add('active');
+  });
+  back10.addEventListener('click', ()=>{
+    step10.classList.remove('active');
+    step9.classList.add('active');
+  });
+
+  // 提交后：显示美化的验证弹窗，多步验证动画
+  submit.addEventListener('click', ()=>{
+    step10.classList.remove('active');
+    
+    // 显示验证弹窗
+    const modal = document.getElementById('wl-modal');
+    const verificationStep = document.getElementById('wl-verification-step');
+    const successStep = document.getElementById('wl-success-step');
+    
+    modal.classList.add('active');
+    verificationStep.style.display = 'block';
+    successStep.style.display = 'none';
+    
+    // 开始多步验证动画
+    startVerificationAnimation();
+  });
+  
+  // 更慢的验证动画函数 - 增加真实感
+  function startVerificationAnimation() {
+    const steps = [
+      { id: 'step-ip', text: 'IP location verified ✓', delay: 2000 },
+      { id: 'step-device', text: 'Device compatibility confirmed ✓', delay: 4500 },
+      { id: 'step-health', text: 'Health profile analysis complete ✓', delay: 7000 },
+      { id: 'step-eligibility', text: 'Eligibility status approved ✓', delay: 9500 }
+    ];
+    
+    const progressFill = document.getElementById('progress-fill');
+    const progressText = document.getElementById('progress-text');
+    const modal = document.getElementById('wl-modal');
+    const verificationStep = document.getElementById('wl-verification-step');
+    const successStep = document.getElementById('wl-success-step');
+    
+    let completedSteps = 0;
+    
+    steps.forEach((step, index) => {
+      setTimeout(() => {
+        const stepElement = document.getElementById(step.id);
+        if (stepElement) {
+          // 标记为处理中
+          stepElement.classList.add('processing');
+          
+          setTimeout(() => {
+            // 完成验证
+            stepElement.classList.remove('processing');
+            stepElement.classList.add('completed');
+            stepElement.querySelector('.wl-step-icon').textContent = '✓';
+            stepElement.querySelector('.wl-step-text').textContent = step.text.replace(' ✓', '');
+            
+            completedSteps++;
+            const progress = (completedSteps / steps.length) * 100;
+            progressFill.style.width = progress + '%';
+            progressText.textContent = `Processing... ${Math.round(progress)}%`;
+            
+            // 所有步骤完成后显示成功页面
+            if (completedSteps === steps.length) {
+              setTimeout(() => {
+                verificationStep.style.display = 'none';
+                successStep.style.display = 'block';
+                
+                // 启动紧迫性数字动画
+                animateUrgencyNumbers();
+                
+                // 绑定确认按钮事件
+                const okBtn = document.getElementById('wl-modal-ok');
+                if (okBtn) {
+                  okBtn.onclick = function() {
+                    modal.classList.remove('active');
+                    // 显示产品并移除问卷模块
+                    const productSec = document.querySelector('[data-wl-product]');
+                    if (productSec) {
+                      productSec.style.setProperty('display','block','important');
+                      productSec.classList.add('wl-pop');
+                      requestAnimationFrame(()=>productSec.classList.add('wl-in'));
+                    }
+                    const entry = document.getElementById('wl-entry');
+                    if (entry) entry.remove();
+                    try { localStorage.setItem('wlQualified','1'); } catch(e){}
+                  };
+                }
+              }, 1200);
+            }
+          }, 800);
+        }
+      }, step.delay);
+    });
+  }
+  
+  // 紧迫性数字动画
+  function animateUrgencyNumbers() {
+    const spotsLeftEl = document.getElementById('spots-left');
+    const currentApplicantsEl = document.getElementById('current-applicants');
+    
+    if (spotsLeftEl && currentApplicantsEl) {
+      // 模拟剩余名额递减
+      let spotsLeft = 58;
+      const spotsInterval = setInterval(() => {
+        spotsLeft = Math.max(54, spotsLeft - 1);
+        spotsLeftEl.textContent = spotsLeft;
+        if (spotsLeft <= 54) clearInterval(spotsInterval);
+      }, 800);
+      
+      // 模拟申请人数增加
+      let applicants = 105;
+      const applicantsInterval = setInterval(() => {
+        applicants = Math.min(112, applicants + 1);
+        currentApplicantsEl.textContent = applicants;
+        if (applicants >= 112) clearInterval(applicantsInterval);
+      }, 1200);
+    }
+  }
+  
+  // 启动紧迫性数字动画（在问卷区域）
+  function startUrgencyAnimation() {
+    const spotsEl = document.getElementById('spots-remaining');
+    const viewersEl = document.getElementById('current-viewers');
+    
+    if (spotsEl && viewersEl) {
+      // 模拟剩余名额递减
+      let spots = 58;
+      const spotsInterval = setInterval(() => {
+        spots = Math.max(52, spots - 1);
+        spotsEl.textContent = spots;
+        if (spots <= 52) clearInterval(spotsInterval);
+      }, 3000);
+      
+      // 模拟申请人数增加
+      let viewers = 105;
+      const viewersInterval = setInterval(() => {
+        viewers = Math.min(115, viewers + Math.floor(Math.random() * 3));
+        viewersEl.textContent = viewers;
+        if (viewers >= 115) clearInterval(viewersInterval);
+      }, 4000);
+    }
+  }
+  
+  // 启动紧迫性动画
+  setTimeout(startUrgencyAnimation, 2000);
+
+
+})();
+
+
+
+// —— 移动端：把模块插到文章结尾 —— 
+(function placeForMobile(){
+  const isMobile = window.matchMedia('(max-width: 768px)').matches;
+  if(!isMobile) return;
+  const entry = document.getElementById('wl-entry');
+  if(!entry) return;
+  // 常见文章容器选择器（按出现顺序尝试）
+  const article = document.querySelector('article, .article, .post, .content, .entry, .markdown-body');
+  if(article){
+    article.appendChild(entry); // 移到文章结尾
+  }
+})();
+
+</script>
+
+</main>
+
+<footer>
+  <div class="cnn-footer-content">
+    
+    <!-- 内容分类区域 -->
+    <div class="footer-categories">
+      <div class="footer-grid">
+        <div class="footer-column">
+          <h3>US</h3>
+          <ul>
+            <li><a href="#">Crime + Justice</a></li>
+            <li><a href="#">Energy + Environment</a></li>
+            <li><a href="#">Extreme Weather</a></li>
+            <li><a href="#">Space + Science</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-column">
+          <h3>World</h3>
+          <ul>
+            <li><a href="#">Africa</a></li>
+            <li><a href="#">Americas</a></li>
+            <li><a href="#">Asia</a></li>
+            <li><a href="#">Australia</a></li>
+            <li><a href="#">China</a></li>
+            <li><a href="#">Europe</a></li>
+            <li><a href="#">India</a></li>
+            <li><a href="#">Middle East</a></li>
+            <li><a href="#">United Kingdom</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-column">
+          <h3>Politics</h3>
+          <ul>
+            <li><a href="#">The Biden Presidency</a></li>
+            <li><a href="#">Facts First</a></li>
+            <li><a href="#">US Elections</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-column">
+          <h3>Business</h3>
+          <ul>
+            <li><a href="#">Markets</a></li>
+            <li><a href="#">Tech</a></li>
+            <li><a href="#">Media</a></li>
+            <li><a href="#">Calculators</a></li>
+            <li><a href="#">Videos</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-column">
+          <h3>Opinion</h3>
+          <ul>
+            <li><a href="#">Political Op-Eds</a></li>
+            <li><a href="#">Social Commentary</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-column">
+          <h3>Health</h3>
+          <ul>
+            <li><a href="#">Life, But Better</a></li>
+            <li><a href="#">Fitness</a></li>
+            <li><a href="#">Food</a></li>
+            <li><a href="#">Sleep</a></li>
+            <li><a href="#">Mindfulness</a></li>
+            <li><a href="#">Relationships</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- CNN Business + 社交媒体区域 -->
+    <div class="footer-business">
+      <div class="cnn-business-logo">
+        <span class="cnn-red">CNN</span> Business
+      </div>
+      <div class="footer-social">
+        <a href="#" aria-label="Facebook">f</a>
+        <a href="#" aria-label="Twitter">𝕏</a>
+        <a href="#" aria-label="YouTube">▶</a>
+        <a href="#" aria-label="Instagram">📷</a>
+        <a href="#" aria-label="LinkedIn">in</a>
+      </div>
+    </div>
+
+    <!-- 法律声明区域 -->
+    <div class="footer-legal">
+      <p>Most stock quote data provided by BATS. US market indices are shown in real time, except for the S&P 500 which is refreshed every two minutes. All times are ET. Factset: FactSet Research Systems Inc. All rights reserved. Chicago Mercantile: Certain market data is the property of Chicago Mercantile Exchange Inc. and its licensors. All rights reserved. Dow Jones: The Dow Jones branded indices are proprietary to and are calculated, distributed and marketed by DJI Opco, a subsidiary of S&P Dow Jones Indices LLC and have been licensed for use to S&P Opco, LLC and CNN. Standard & Poor's and S&P are registered trademarks of Standard & Poor's Financial Services LLC and Dow Jones is a registered trademark of Dow Jones Trademark Holdings LLC. All content of the Dow Jones branded indices Copyright S&P Dow Jones Indices LLC and/or its affiliates. Fair value provided by IndexArb.com. Market holidays and trading hours provided by Copp Clark Limited.</p>
+
+      <div class="footer-links">
+        <a href="#">Terms of Use</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Do Not Sell Or Share My Personal Information</a>
+        <a href="#">Ad Choices</a>
+        <a href="#">Accessibility & CC</a>
+        <a href="#">About</a>
+        <a href="#">Subscribe</a>
+        <a href="#">Newsletters</a>
+        <a href="#">Transcripts</a>
+        <a href="#">Help Center</a>
+      </div>
+
+      <div class="footer-copyright">
+        © 2025 Cable News Network. A Warner Bros. Discovery Company. All Rights Reserved.<br>
+        CNN Sans ™ & © 2016 Cable News Network.
+      </div>
+    </div>
+
+  </div>
+</footer>
+
+
+<script>
+  // 强制让 #wl-entry 永远在 #cmt-root 之前（若问卷已被移除则不动作）
+  window.addEventListener('load', function () {
+    var entry = document.getElementById('wl-entry');
+    var comments = document.getElementById('cmt-root');
+    if (entry && comments && comments.parentNode) {
+      comments.parentNode.insertBefore(entry, comments);
+    }
+  });
+</script>
+
+</body>
+</html>
